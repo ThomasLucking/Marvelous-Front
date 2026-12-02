@@ -27,7 +27,7 @@ Import alias: `@/` → `src/`.
 ## Hard rules
 
 1. **Colour by Role only.** Ink shades plus the seven Piece colours, each with one Role (ADR 0002). Role colours are fills, rules and large type; small text on a Role fill uses its `--color-on-role-*` pair. No hex/oklch in atoms, molecules or organisms.
-2. **Atoms, molecules and organisms use semantic tokens only** (`--color-paper`, `--color-role-*`, `--color-shape-*`, …), never primitive tokens (`--ink-7`, `--piece-t`). A Theme re-maps primitives only. Each level only builds from the levels below it (see ARCHITECTURE.md §3).
+2. **Atoms, molecules and organisms use semantic tokens only** (`--color-paper`, `--color-role-*`, `--color-shape-*`, …), never primitive tokens (`--ink-7`, `--piece-t`). A Theme re-maps primitives only. Each level only builds from the levels below it (see ARCHITECTURE.md §3). Data types (`Shape`, `Link`…) are declared once, in `src/content/types.ts`; atoms and molecules `import type` them, never redeclare them.
 3. **No smooth motion**, except Drift on the logo strip. No CSS `transition`, tweens, springs or easing. Motion = stepped keyframes + Refresh timing (ADR 0001, ADR 0003).
 4. **Motion triggers are fixed:** Wake refresh on page load (Header + Hero only), Scanline draw when a picture first enters the viewport, Falling blocks ticks, Drift. Sections never Refresh on scroll. Hover/focus/press = instant Invert, never a Refresh.
 5. **`prefers-reduced-motion`:** no Flash, no movement (no Scanline, no Drift, static Falling blocks), instant swaps; static Ghosting stays.
