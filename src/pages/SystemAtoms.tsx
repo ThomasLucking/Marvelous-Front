@@ -14,7 +14,7 @@ import { clients } from "@/content/clients";
 import { projects } from "@/content/projects";
 import { skipLink } from "@/content/site";
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+export function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="type-label text-ink-muted">{title}</h3>

@@ -21,6 +21,9 @@ export type Article = {
   art: Shape[];
 };
 
+/** Card meta line: "author · read time". */
+export const articleMeta = (a: Article) => `${a.author} · ${a.readMinutes} min read`;
+
 export const articles: Article[] = [
   {
     category: "Design",

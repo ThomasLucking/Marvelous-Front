@@ -10,6 +10,9 @@ export const projectsHeading = {
 
 export const projectCta = "See the project";
 
+/** Card meta line: "client · year". */
+export const projectMeta = (p: Project) => `${p.client} · ${p.year}`;
+
 export type Project = {
   client: string;
   year: number;
