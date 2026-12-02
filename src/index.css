@@ -64,6 +64,28 @@
   --shadow-bevel-pressed: var(--shadow-bevel-pressed);
 }
 
+/* Breakpoints: 640 / 1024 / 1280 only (sm / lg / xl), as in pocs/v3. */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+/* Template: page container and 12-column grid (pocs/v3/base.css §4).
+   --page-margin and --gap-section grow at 1024px (tokens.css). */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
 /* Type scale: each --text-* token is a font shorthand, so one class sets
    weight, size, line-height and family together. */
 @utility type-display {
