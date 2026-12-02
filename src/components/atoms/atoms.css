@@ -140,6 +140,76 @@
     box-shadow: var(--shadow-bevel-pressed);
   }
 
+  /* ---- GeometricArt (spec 05, pocs/v3/shapes.css + .dithered frame) ----
+     Flat CSS shapes in an art box (4:3, or 8:5 with --wide).
+     Each .shape span carries its geometry as custom properties, % of the box:
+       --x / --y  top-left corner     --w  width
+       --h        height (default: square)   --rot  rotation
+     data-kind picks the shape, data-color (1–7) picks --color-shape-N. */
+  .art-frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-paper);
+    border: var(--rule) solid var(--color-ink);
+  }
+
+  .art {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+
+  .art--wide {
+    aspect-ratio: 8 / 5;
+  }
+
+  .shape {
+    position: absolute;
+    left: var(--x, 0);
+    top: var(--y, 0);
+    width: var(--w, 30%);
+    height: var(--h, auto);
+    aspect-ratio: 1;
+    background: var(--c, var(--color-ink));
+    rotate: var(--rot, 0deg);
+  }
+
+  .shape[data-color="1"] { --c: var(--color-shape-1); }
+  .shape[data-color="2"] { --c: var(--color-shape-2); }
+  .shape[data-color="3"] { --c: var(--color-shape-3); }
+  .shape[data-color="4"] { --c: var(--color-shape-4); }
+  .shape[data-color="5"] { --c: var(--color-shape-5); }
+  .shape[data-color="6"] { --c: var(--color-shape-6); }
+  .shape[data-color="7"] { --c: var(--color-shape-7); }
+
+  .shape[data-kind="circle"] {
+    border-radius: 50%;
+  }
+
+  /* Top half of a disc: give it --h at half its width */
+  .shape[data-kind="half"] {
+    border-radius: 999px 999px 0 0;
+  }
+
+  .shape[data-kind="quarter"] {
+    border-radius: 100% 0 0 0;
+  }
+
+  .shape[data-kind="triangle"] {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .shape[data-kind="diamond"] {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .shape[data-kind="ring"] {
+    border-radius: 50%;
+    background: transparent;
+    border: 0.9rem solid var(--c, var(--color-ink));
+  }
+
   /* ---- LogoPlaceholder -------------------------------------------------- */
   .logo {
     display: inline-flex;

@@ -1,5 +1,6 @@
 import {
   AccentWord,
+  GeometricArt,
   Grain,
   Label,
   LinkCta,
@@ -7,10 +8,11 @@ import {
   SkipLink,
   type ForcedState,
 } from "@/components/atoms";
+import { FORCED_STATES } from "@/constants/system";
+import { articles } from "@/content/articles";
 import { clients } from "@/content/clients";
+import { projects } from "@/content/projects";
 import { skipLink } from "@/content/site";
-
-const STATES: (ForcedState | undefined)[] = [undefined, "hover", "focus", "active"];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -25,7 +27,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 function StateRow({ render }: { render: (state?: ForcedState) => React.ReactNode }) {
   return (
     <ul className="flex flex-col gap-3">
-      {STATES.map((state) => (
+      {FORCED_STATES.map((state) => (
         <li key={state ?? "default"} className="flex items-center gap-4">
           <code className="type-small w-14 shrink-0 text-ink-muted">{state ?? "live"}</code>
           {render(state)}
@@ -89,6 +91,26 @@ export function SystemAtoms() {
           </li>
         </ul>
         <p className="type-small text-ink-muted">In Clients: live cell, then forced hover.</p>
+      </Block>
+
+      <Block title="GeometricArt 4/3 (projects)">
+        <ul className="grid grid-cols-2 gap-4">
+          {projects.map((p) => (
+            <li key={p.client}>
+              <GeometricArt ratio="4/3" shapes={p.art} />
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title="GeometricArt 8/5 (articles)">
+        <ul className="grid grid-cols-2 gap-4">
+          {articles.map((a) => (
+            <li key={a.title}>
+              <GeometricArt ratio="8/5" shapes={a.art} />
+            </li>
+          ))}
+        </ul>
       </Block>
 
       <Block title="Grain">
