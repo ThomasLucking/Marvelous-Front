@@ -34,6 +34,7 @@ Import alias: `@/` → `src/`.
 6. **Pictures:** cards use Geometric art (CSS shapes), the Hero uses Falling blocks. Any photo is dithered at build time, once per Theme. Client logos are placeholders, never real marks.
 7. **Square corners** (`--radius-block: 0`); the ServiceRow toggle is the one circle. Hover styles only inside `@media (hover: hover)`.
 8. New domain term or design decision → update `docs/CONTEXT.md` or add an ADR.
+9. **Every constant lives in `src/constants/`.** Module-level `const` values (lookup tables, class maps, magic numbers, state lists) go in a file there, named by topic (`themes.ts`, `geometric-art.ts`…), and are imported via `@/constants/…`. Never declare one at the top of a component, page or hook. Copy and content data stay in `src/content/`; values computed at runtime are not constants.
 
 ## Git workflow
 
