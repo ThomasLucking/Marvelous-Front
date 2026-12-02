@@ -2,7 +2,7 @@
 
 Static HTML/CSS proofs of concept that test how strongly the e-ink look should show on an agency front page. They are experiments: nothing here changes the spec in [`design-system.md`](design-system.md) until a Variant wins.
 
-> **Winner (2026-12-02): the v3 Control** (`pocs-v3/`, no `?v=`), with all three Themes. It is now the spec and the reference build: see [ADR 0002](adr/0002-colour-by-role.md) and [ADR 0003](adr/0003-wake-only-refresh-scanline-drift.md). Variants A, B and C and the v1/v2 pages stay as history.
+> **Winner (2026-12-02): the v3 Control** (`pocs/v3/`, no `?v=`), with all three Themes. It is now the spec and the reference build: see [ADR 0002](adr/0002-colour-by-role.md) and [ADR 0003](adr/0003-wake-only-refresh-scanline-drift.md). Variants A, B and C and the v1/v2 pages stay as history.
 
 ## Fixed across every Variant (v1 and v2)
 
@@ -27,11 +27,11 @@ What changes is how much e-ink shows.
 
 ## How they are built
 
-- `poc/index.html` + `poc/base.css` = the Control. Written once.
-- `poc/variants/<a|b|c>.css` override semantic tokens and a few rules only. No markup changes: if a Variant needs different markup, it is a new template, not a Variant.
+- `pocs/v1/index.html` + `pocs/v1/base.css` = the Control. Written once.
+- `pocs/v1/variants/<a|b|c>.css` override semantic tokens and a few rules only. No markup changes: if a Variant needs different markup, it is a new template, not a Variant.
 - Pick a Variant with `?v=a`. Review by screenshot, side by side with the Control.
 
-## v2 (`pocs-v2/`)
+## v2 (`pocs/v2/`)
 
 Review of v1: the section Refresh on scroll read as the site lagging, and the client strip felt static next to the original site. v2 keeps every Variant's Ink shades and look (A, B, C as above) and changes these fixed rules for all four pages:
 
@@ -44,10 +44,10 @@ Review of v1: the section Refresh on scroll read as the site lagging, and the cl
 
 Drift is the one smooth motion in v2: a deliberate, strip-only exception to [ADR 0001](adr/0001-eink-motion-model.md), tested here before anything changes in the spec. Scanline draw stays Stepped motion.
 
-- Serve: `cd pocs-v2 && python3 -m http.server 4174`, then `/`, `?v=a`, `?v=b`, `?v=c`.
-- Media: `bun pocs-v2/scripts/dither.ts`.
+- Serve: `cd pocs/v2 && python3 -m http.server 4174`, then `/`, `?v=a`, `?v=b`, `?v=c`.
+- Media: `bun pocs/v2/scripts/dither.ts`.
 
-## v3 (`pocs-v3/`): Tetromino
+## v3 (`pocs/v3/`): Tetromino
 
 Same as v2 (markup, Variants A/B/C, Wake refresh, Scanline draw, Drift). What changes is colour: Ink shades plus 7 piece colours, each given one element role. This broke the old hard rule 1 (no colour) on purpose, and won: ADR 0002 replaces that rule.
 
@@ -69,8 +69,8 @@ Role colours are fills, rules and large type only; small text always sits on a f
 - Hero media is a canvas (`tetromino.js`) instead of the dithered still: blocks drop one row per `--motion-fall` tick (200ms) and a greedy autoplayer stacks them. The cells a piece leaves keep a Ghosting outline for one tick; a full row takes a Flash frame and clears; when the stack reaches the top, the whole board Flashes and clears. All stepped (ADR 0001). It pauses off-screen; with `prefers-reduced-motion` it shows one static stack.
 - Project and article card pictures are **Geometric art** (`shapes.css`) instead of dithered PNGs: each card holds a `.art` box of positioned `.shape` spans (`--x`, `--y`, `--w`, `--h`, `--c`, `--rot`) filled with `--color-shape-1..7`, which map to the `--piece-*` colours. The pictures follow the theme with no extra media, and they appear with the same Scanline draw as images.
 - ServiceRow is a **card**: Surface fill, 1px Ink-faint border, square corners. Closed it shows number · title · round toggle (service Role fill + Bevel); open it shows the description as a bold lead and the paragraph on the left, "What you get" with three arrowed deliverables on the right. See `design-system.md` §4.
-- ServiceRow numbers use **Jersey 10** (pixel font, SIL OFL 1.1), self-hosted in `pocs-v3/fonts/` with its licence, via `--font-numeral`. The Accent word keeps the serif italic.
-- Serve: `cd pocs-v3 && python3 -m http.server 4175`, then `/`, `?theme=arcade`, `?theme=cartridge`, plus `&v=a|b|c`.
+- ServiceRow numbers use **Jersey 10** (pixel font, SIL OFL 1.1), self-hosted in `pocs/v3/fonts/` with its licence, via `--font-numeral`. The Accent word keeps the serif italic.
+- Serve: `cd pocs/v3 && python3 -m http.server 4175`, then `/`, `?theme=arcade`, `?theme=cartridge`, plus `&v=a|b|c`.
 
 ## Picking a winner
 

@@ -1,6 +1,6 @@
 # Wake-only Refresh, Scanline draw, Drift and Falling blocks
 
-Amends [ADR 0001](0001-eink-motion-model.md). Decided 2026-12-02, when the POC v3 Control (`pocs-v3/`) became the spec. The changes were first tested in POC v2 (`docs/poc-variants.md`).
+Amends [ADR 0001](0001-eink-motion-model.md). Decided 2026-12-02, when the POC v3 Control (`pocs/v3/`) became the spec. The changes were first tested in POC v2 (`docs/poc-variants.md`).
 
 1. **Refresh triggers.** Only the Wake refresh remains: the Header and Hero go Ghost → Flash → Drawn → Clearing → Settled once on page load. Sections no longer Refresh when they scroll into view: text and layout are always drawn.
 2. **Scanline draw.** A picture (Dithered media or Geometric art) draws once, top to bottom in `--scanline-bands` (8) jumps over `--motion-scanline` (640ms), the first time it enters the viewport. Stepped motion.

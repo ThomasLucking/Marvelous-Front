@@ -1,6 +1,6 @@
 # Colour by role: Ink shades plus seven Piece colours
 
-Supersedes the "no colour" rule (Paper and Ink only) for the whole site. Decided 2026-12-02, when the POC v3 Control (`pocs-v3/`) became the spec.
+Supersedes the "no colour" rule (Paper and Ink only) for the whole site. Decided 2026-12-02, when the POC v3 Control (`pocs/v3/`) became the spec.
 
 Text, rules and Paper stay in Ink shades. On top of them the page uses seven **Piece colours** (`--piece-i/o/t/s/z/j/l`), and each one gets exactly one element **Role** (`--color-role-nav`, `-accent`, `-service`, `-article`, `-alert`, `-project`, `-cta`). A Role colour is used only for fills, rules and large type. Small text never sits on a Role colour by itself: it goes on a Role fill with that Role's `--color-on-role-*` pair, which is whichever of dark or light text has the higher contrast. Card pictures are Geometric art in the Piece colours instead of Dithered media.
 
