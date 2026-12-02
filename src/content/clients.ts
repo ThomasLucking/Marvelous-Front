@@ -1,4 +1,4 @@
-import type { Accented } from "./types";
+import type { Accented, ClientLogo } from "./types";
 
 /**
  * Clients section copy (pocs/v3/index.html, .clients).
@@ -11,13 +11,6 @@ export const clientsHeading = {
 
 export const clientsRegionLabel = "Client logos (placeholders)";
 export const clientsNote = "Placeholder marks · drifts left to right · pauses on hover and focus";
-
-export type ClientLogo = {
-  name: string;
-  style: "plain" | "serif" | "caps" | "heavy";
-  /** Decorative glyph before the name (aria-hidden). */
-  mark?: string;
-};
 
 export const clients: ClientLogo[] = [
   { name: "Ostra", style: "plain", mark: "◐" },
