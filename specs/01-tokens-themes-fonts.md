@@ -24,4 +24,4 @@
 - [ ] Setting `data-theme="arcade"` on `<html>` in devtools turns the page dark with no other change.
 - [ ] Jersey 10 loads (Network tab) and the licence file ships.
 
-**Not here:** the Theme switch control (15). Any component (04+).
+**Not here:** the Theme switch control (16). Any component (04+).

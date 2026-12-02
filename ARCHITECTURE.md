@@ -6,7 +6,7 @@ Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-sy
 
 **Reference build:** `pocs/v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
 
-> **Status:** only the scaffold exists today (`main.tsx`, a placeholder `App.tsx`, shadcn `button.tsx`). Everything marked _planned_ below is the target layout derived from the design system.
+> **Status:** the static page is built spec by spec ([`specs/`](specs/README.md)); specs 01–09 are on `main`, 10–16 are open PRs. Everything marked _planned_ below is not on `main` yet.
 
 ---
 
@@ -22,7 +22,7 @@ build: "Build time (only if photos are added)" {
 }
 
 app: "Runtime (browser)" {
-  tokens: "tokens.css\n(Tailwind @theme)\nInk shades, Piece colours, Roles,\nsizes, timings · 3 Themes via data-theme"
+  tokens: "tokens.css + index.css @theme\nInk shades, Piece colours, Roles,\nsizes, timings · 3 Themes via data-theme"
   atoms: "Atoms\nsmallest pieces: link, Accent word,\nGeometric art, Falling blocks"
   molecules: "Molecules\natoms grouped: Card, SectionHeading"
   organisms: "Organisms\nfull page sections: Hero, Footer…"
@@ -53,29 +53,29 @@ build.dither -> app.atoms: "static assets in public/\n(used by DitheredImage)" {
 
 ```
 src/
-├── main.tsx                 entry: mounts <App/> in StrictMode
-├── App.tsx                  front page composition
-├── index.css                Tailwind + shadcn imports, base layer
+├── main.tsx                 entry: mounts <App/> in StrictMode; `/system` → System
+├── App.tsx                  the Page: FrontPage + real copy
+├── index.css                Tailwind + fonts, `@theme` mapping of the semantic tokens
+├── styles/tokens.css        design tokens: primitive + semantic, 3 Themes
 ├── lib/
 │   └── utils.ts             cn() class merger
-└── components/
-    └── ui/                  shadcn primitives (button.tsx)
-
-planned:
-├── styles/tokens.css        design tokens: primitive + semantic, 3 Themes
 ├── components/
 │   ├── atoms/               LinkCta, AccentWord, GeometricArt,
-│   │                        FallingBlocks, LogoPlaceholder, Grain,
-│   │                        Label, SkipLink
+│   │                        LogoPlaceholder, Grain, Label, SkipLink
 │   ├── molecules/           SectionHeading, Card, ServiceRow
-│   ├── organisms/           Header, Hero, Services, Projects, Articles,
-│   │                        Clients, CtaBanner, Footer
-│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift (behaviour wrappers)
+│   └── organisms/           Header, Hero, Services, Projects, Articles
 ├── templates/FrontPage.tsx  section order + grid, no copy
-├── hooks/                   useRefresh, useReducedMotion, useInViewOnce, useTheme
-├── content/                 static copy (FR/EN), services, projects, articles
+├── content/                 static copy (EN), services, projects, articles; types.ts
 ├── constants/               every module-level constant (lookup tables, class maps, magic numbers)
 └── pages/System.tsx         /system showcase: tokens, atoms, molecules, organisms
+
+planned:
+├── components/
+│   ├── atoms/               FallingBlocks (spec 14)
+│   ├── molecules/           ThemeSwitch (spec 16)
+│   ├── organisms/           Clients, CtaBanner, Footer (spec 10)
+│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift (specs 11–13)
+└── hooks/                   useRefresh, useReducedMotion, useInViewOnce, useTheme (specs 11, 12, 15)
 ```
 
 ## 3. Layers
@@ -87,7 +87,7 @@ Each layer may only depend on the ones below it.
 | Page | `App.tsx`: Template + real copy | template, content |
 | Template | FrontPage: section order + grid | organisms |
 | Organisms | Header, Hero, Services… (full sections) | molecules, atoms, behaviour wrappers, content |
-| Molecules | SectionHeading, Card, ServiceRow (atoms grouped) | atoms, semantic tokens, content types |
+| Molecules | SectionHeading, Card, ServiceRow, ThemeSwitch (atoms grouped) | atoms, semantic tokens, content types |
 | Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink | semantic tokens, content types |
 | Behaviour wrappers | WakeRefresh, ScanlineDraw, Drift (add motion, draw nothing) | hooks, semantic tokens, Motion |
 | Hooks | Refresh state machine, reduced motion, first-in-view, Theme | React, Motion |
@@ -122,7 +122,7 @@ What moves, and nothing else:
 | Motion | Source | Fires |
 |---|---|---|
 | Wake refresh | page load | once, Header + Hero |
-| Scanline draw | `IntersectionObserver` per picture | once per picture (inside the Hero: when its Wake refresh reaches Drawn) |
+| Scanline draw | `IntersectionObserver` per picture | once per card picture (the Hero canvas has no Scanline draw) |
 | Drift | CSS animation on the logo track | continuous, paused on hover/focus |
 | Falling blocks | timer, `--motion-fall` (200ms) | one row per tick while the Hero is on screen |
 
@@ -149,8 +149,7 @@ App
 
 ## 6. Known gaps (scaffold → target)
 
-1. `src/index.css` holds default shadcn tokens (oklch, `.dark`, chart/sidebar colours). Replace with the v3 tokens: `pocs/v3/tokens.css` (Themes, Pieces, Roles) on top of the spacing, type and motion tokens in `pocs/v3/base.css`.
-2. Font is Geist; the spec calls for Montserrat, Instrument Serif italic (Accent word) and Jersey 10 (numerals, self-hosted from `pocs/v3/fonts/` with its OFL licence).
-3. No Theme switch yet: the POC uses `?theme=`; the app needs a control that sets `data-theme`.
-4. No dither step in the build yet (only needed once photos are added).
-5. No GitHub Pages deploy config (`base` in `vite.config.ts`, workflow).
+1. No motion yet: Wake refresh, Scanline draw, Drift and Falling blocks (specs 11–14).
+2. No Theme switch yet: the POC uses `?theme=`; the app needs `useTheme` and a control that sets `data-theme` (specs 15–16).
+3. No dither step in the build yet (only needed once photos are added).
+4. No GitHub Pages deploy config (`base` in `vite.config.ts`, workflow) (spec 15).

@@ -9,7 +9,7 @@
 **Build:**
 - `src/hooks/useInViewOnce.ts`.
 - `src/components/wrappers/ScanlineDraw.tsx`: wraps a picture frame; hidden until triggered, then plays the stepped clip + beam once.
-- Wrap every Card's GeometricArt. Inside the Hero the trigger is WakeRefresh reaching Drawn, not the viewport.
+- Wrap every Card's GeometricArt. The Hero has no Scanline draw: its picture is the Falling blocks canvas (14), and the POC's scanline keyframes only target `img` and `.art`.
 
 **Rules:**
 - Trigger: threshold 0.25, root margin `100000px 0 0 0`, so a picture skipped by a fast scroll or an anchor jump still draws (above the viewport counts as seen).

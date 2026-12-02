@@ -8,7 +8,7 @@ A single agency front page (section layout modelled on marvelous.digital/en, own
 - [`docs/design-system.md`](docs/design-system.md): design tokens, atomic levels (atoms → molecules → organisms → template → page), Refresh lifecycle.
 - [`docs/adr/`](docs/adr/): 0001 why motion is stepped · 0002 colour by Role and the three Themes · 0003 Wake-only Refresh, Scanline draw, Drift, Falling blocks.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): how the app is laid out.
-- [`specs/`](specs/README.md): the port cut into 15 numbered specs, in build order. Work one spec at a time; its "Done when" list is the check.
+- [`specs/`](specs/README.md): the port cut into 16 numbered specs, in build order. Work one spec at a time; its "Done when" list is the check.
 - [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`pocs/v1/`, `pocs/v2/`, `pocs/v3/`). **`pocs/v3/` with no `?v=` is the reference build**: port from it.
 
 ## Stack
@@ -44,4 +44,4 @@ Import alias: `@/` → `src/`.
 
 ## Current state
 
-Scaffold only: `src/App.tsx` is a placeholder, `src/index.css` still holds the default shadcn tokens and Geist font. The v3 design (tokens, three Themes, fonts) is decided and lives in `pocs/v3/`; it is not in `src/` yet (see ARCHITECTURE.md §6).
+Specs 01–09 are on `main`: tokens, Themes and fonts (`src/styles/tokens.css`), the `/system` page, the template, the atoms, the molecules, and the Header, Hero, Services, Projects and Articles sections, all static. Specs 10–16 are open PRs (#36–#43), one per spec: the last sections, motion (11–14) and ship (15–16). §6 of ARCHITECTURE.md lists what `main` still lacks.
