@@ -1,7 +1,10 @@
 import { cn } from "@/lib/utils";
-import type { ClientLogo } from "@/content/clients";
 
-type LogoPlaceholderProps = ClientLogo & {
+type LogoPlaceholderProps = {
+  name: string;
+  style: "plain" | "serif" | "caps" | "heavy";
+  /** Decorative glyph before the name (aria-hidden). */
+  mark?: string;
   /** In Clients: sits in a cell that takes the accent Role fill on hover. */
   cell?: boolean;
   state?: "hover";
