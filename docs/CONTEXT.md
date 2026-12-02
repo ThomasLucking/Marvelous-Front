@@ -62,12 +62,36 @@ _Avoid_: Marquee, carousel, slider
 Movement in a few discrete jumps instead of a smooth glide, the only kind of motion the page uses.
 _Avoid_: Easing, tween, smooth animation
 
-## Design system tiers
+## Design system levels (atomic design)
 
 **Primitive token**:
 A raw named value (a specific grey, a size, a duration) with no meaning attached.
 _Avoid_: Base variable, raw value
 
 **Semantic token**:
-A named role (for example "text on Paper", "Refresh duration") that points to a Primitive token. Components may use only Semantic tokens.
+A named role (for example "text on Paper", "Refresh duration") that points to a Primitive token. Atoms, Molecules and Organisms may use only Semantic tokens.
 _Avoid_: Alias token, theme variable
+
+**Atom**:
+The smallest UI piece that can't be split further (for example LinkCta, AccentWord, DitheredImage).
+_Avoid_: Primitive component, element
+
+**Molecule**:
+A few Atoms grouped into one unit with one job (for example SectionHeading, Card, ServiceRow).
+_Avoid_: Composite, widget
+
+**Organism**:
+A full page section built from Molecules and Atoms (for example Hero, Services, Footer).
+_Avoid_: Section component, block
+
+**Template**:
+The page skeleton: which Organisms appear, in what order, on the grid. No real content.
+_Avoid_: Layout, wireframe
+
+**Page**:
+A Template filled with real content. Here: the front page.
+_Avoid_: Screen, view
+
+**Behaviour wrapper**:
+A component that draws nothing itself and only adds e-ink motion to what it wraps (RefreshRegion, PageTurn). Sits outside the atomic levels.
+_Avoid_: HOC, provider
