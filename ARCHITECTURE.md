@@ -1,8 +1,10 @@
 # Architecture
 
-A static, single-page React app. No backend, no router beyond the `/system` check page, no data fetching: all content is local and all media is pre-processed at build time.
+A static, single-page React app. No backend, no router beyond the `/system` check page, no data fetching: all content is local and any photo is pre-processed at build time.
 
-Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-system.md`](docs/design-system.md). Motion decision: [ADR 0001](docs/adr/0001-eink-motion-model.md).
+Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-system.md`](docs/design-system.md). Decisions: [ADR 0001](docs/adr/0001-eink-motion-model.md) (stepped motion), [ADR 0002](docs/adr/0002-colour-by-role.md) (colour by Role, 3 Themes), [ADR 0003](docs/adr/0003-wake-only-refresh-scanline-drift.md) (Wake-only Refresh, Scanline draw, Drift, Falling blocks).
+
+**Reference build:** `pocs-v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
 
 > **Status:** only the scaffold exists today (`main.tsx`, a placeholder `App.tsx`, shadcn `button.tsx`). Everything marked _planned_ below is the target layout derived from the design system.
 
@@ -13,15 +15,15 @@ Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-sy
 ```d2
 direction: right
 
-build: "Build time" {
+build: "Build time (only if photos are added)" {
   media: "Source images / videos"
-  dither: "Dither step\n(1-bit / 4-grey PNG)"
+  dither: "Dither step\n(4-grey PNG, one per Theme)"
   media -> dither
 }
 
 app: "Runtime (browser)" {
-  tokens: "tokens.css\n(Tailwind @theme)\nnamed values: greys, sizes, timings"
-  atoms: "Atoms\nsmallest pieces: link, image, Accent word"
+  tokens: "tokens.css\n(Tailwind @theme)\nInk shades, Piece colours, Roles,\nsizes, timings · 3 Themes via data-theme"
+  atoms: "Atoms\nsmallest pieces: link, Accent word,\nGeometric art, Falling blocks"
   molecules: "Molecules\natoms grouped: Card, SectionHeading"
   organisms: "Organisms\nfull page sections: Hero, Footer…"
   wrappers: "Behaviour wrappers\nadd e-ink motion, draw nothing"
@@ -39,12 +41,12 @@ app: "Runtime (browser)" {
   organisms -> sys
 }
 
-build.dither -> app.atoms: "static assets in public/\n(used by DitheredImage)"
+build.dither -> app.atoms: "static assets in public/\n(used by DitheredImage)" {style.stroke-dash: 4}
 ```
 
 - **Vite** bundles the app; **Bun** runs scripts and installs deps.
 - **Tailwind v4** reads tokens from CSS variables (`@theme`), so tokens are the single source of styling.
-- **Motion** is used only for stepped keyframes and Refresh timing.
+- **Motion** is used only for stepped keyframes and Refresh timing. Drift is plain CSS.
 - Output is a static `dist/`, intended for GitHub Pages.
 
 ## 2. Folder layout
@@ -60,16 +62,16 @@ src/
     └── ui/                  shadcn primitives (button.tsx)
 
 planned:
-├── styles/tokens.css        design tokens: primitive + semantic
+├── styles/tokens.css        design tokens: primitive + semantic, 3 Themes
 ├── components/
-│   ├── atoms/               LinkCta, AccentWord, DitheredImage,
-│   │                        LogoPlaceholder, Grain
+│   ├── atoms/               LinkCta, AccentWord, GeometricArt,
+│   │                        FallingBlocks, LogoPlaceholder, Grain
 │   ├── molecules/           SectionHeading, Card, ServiceRow
 │   ├── organisms/           Header, Hero, Services, Projects, Articles,
 │   │                        Clients, CtaBanner, Footer
-│   └── wrappers/            RefreshRegion, PageTurn (behaviour wrappers)
+│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift (behaviour wrappers)
 ├── templates/FrontPage.tsx  section order + grid, no copy
-├── hooks/                   useRefresh, useReducedMotion, usePageTurn
+├── hooks/                   useRefresh, useReducedMotion, useInViewOnce, useTheme
 ├── content/                 static copy (FR/EN), services, projects, articles
 └── pages/System.tsx         /system showcase: tokens, atoms, molecules, organisms
 ```
@@ -84,16 +86,16 @@ Each layer may only depend on the ones below it.
 | Template | FrontPage: section order + grid | organisms |
 | Organisms | Header, Hero, Services… (full sections) | molecules, atoms, behaviour wrappers, content |
 | Molecules | SectionHeading, Card, ServiceRow (atoms grouped) | atoms, semantic tokens |
-| Atoms | LinkCta, AccentWord, DitheredImage, LogoPlaceholder, Grain | semantic tokens |
-| Behaviour wrappers | RefreshRegion, PageTurn (add motion, draw nothing) | hooks, semantic tokens, Motion |
-| Hooks | Refresh state machine, reduced motion, Page-turn timer | React, Motion |
-| Design tokens | Primitive → Semantic | nothing |
+| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain | semantic tokens |
+| Behaviour wrappers | WakeRefresh, ScanlineDraw, Drift (add motion, draw nothing) | hooks, semantic tokens, Motion |
+| Hooks | Refresh state machine, reduced motion, first-in-view, Theme | React, Motion |
+| Design tokens | Theme → Primitive → Semantic | nothing |
 
-Atoms, molecules and organisms never read primitive tokens. A future Night theme re-maps semantic tokens only.
+Atoms, molecules and organisms never read primitive tokens (`--ink-*`, `--piece-*`). A Theme (`data-theme` on `<html>`: none = Bauhaus Light, `arcade`, `cartridge`) re-maps primitives only, so no component changes per Theme. Canvas code (FallingBlocks) reads semantic tokens at draw time, so it follows the Theme too.
 
 ## 4. The Refresh engine
 
-The one piece of real logic. `RefreshRegion` (a behaviour wrapper) wraps an organism and runs the lifecycle from design-system §3:
+The one piece of real logic. `WakeRefresh` (a behaviour wrapper) wraps the Header and Hero and runs the lifecycle from design-system §3 once, on page load:
 
 ```d2
 direction: right
@@ -109,20 +111,20 @@ Ghost -> Flash: "outline in Ink-faint"
 Flash -> Drawn: "--motion-flash 120ms"
 Drawn -> Clearing: "--motion-ghost-hold 600ms"
 Clearing -> Settled: "--motion-steps jumps"
-Settled -> Ghost: "Page-turn only" {style.stroke-dash: 4}
 ```
 
-Triggers, and nothing else:
+What moves, and nothing else:
 
-| Trigger | Source | Fires |
+| Motion | Source | Fires |
 |---|---|---|
-| Wake refresh | page load | once |
-| Scroll-in | `IntersectionObserver` per organism | once per organism |
-| Page-turn tick | interval, `--motion-page-turn` (2s) | repeatedly, paused on hover/focus |
+| Wake refresh | page load | once, Header + Hero |
+| Scanline draw | `IntersectionObserver` per picture | once per picture (inside the Hero: when its Wake refresh reaches Drawn) |
+| Drift | CSS animation on the logo track | continuous, paused on hover/focus |
+| Falling blocks | timer, `--motion-fall` (200ms) | one row per tick while the Hero is on screen |
 
-Hover, focus and touch press do **not** go through this engine: they are an instant Invert done in CSS.
+Sections do not Refresh on scroll. Hover, focus and touch press do **not** go through this engine: they are an instant Invert done in CSS.
 
-With `prefers-reduced-motion`, the engine jumps Blank → Settled, keeps the static Ghost and skips the Flash.
+With `prefers-reduced-motion`, the engine jumps Blank → Settled, keeps the static Ghost and skips the Flash; pictures appear at once, Drift stops and Falling blocks show one static stack.
 
 ## 5. Front page template
 
@@ -131,19 +133,20 @@ Page (`App`) → Template (`FrontPage`) → organisms, with the molecules and at
 ```
 App
 └── FrontPage (template)
-    ├── Header        nav · FR/EN
-    ├── Hero          display heading + Accent word · Dithered media
-    ├── Services      RefreshRegion › SectionHeading + 6 × ServiceRow
-    ├── Projects      RefreshRegion › SectionHeading + 6 × Card + LinkCta
-    ├── Articles      RefreshRegion › SectionHeading + 4 × Card
-    ├── Clients       RefreshRegion › PageTurn of placeholder logos
-    ├── CtaBanner     RefreshRegion › "Let's begin your *…* journey"
+    ├── Header        WakeRefresh › nav · FR/EN
+    ├── Hero          WakeRefresh › display heading + Accent word · FallingBlocks
+    ├── Services      SectionHeading + 6 × ServiceRow card
+    ├── Projects      SectionHeading + 6 × Card (ScanlineDraw › GeometricArt) + LinkCta
+    ├── Articles      SectionHeading + 4 × Card (ScanlineDraw › GeometricArt)
+    ├── Clients       SectionHeading + Drift › placeholder logos
+    ├── CtaBanner     "Let's begin your *…* journey"
     └── Footer        address · contact · legal · socials
 ```
 
 ## 6. Known gaps (scaffold → target)
 
-1. `src/index.css` holds default shadcn tokens (oklch, `.dark`, chart/sidebar colours). Replace with the e-ink design tokens.
-2. Font is Geist; the spec calls for Montserrat + a serif italic.
-3. No dither step in the build yet.
-4. No GitHub Pages deploy config (`base` in `vite.config.ts`, workflow).
+1. `src/index.css` holds default shadcn tokens (oklch, `.dark`, chart/sidebar colours). Replace with the v3 tokens: `pocs-v3/tokens.css` (Themes, Pieces, Roles) on top of the spacing, type and motion tokens in `pocs-v3/base.css`.
+2. Font is Geist; the spec calls for Montserrat, Instrument Serif italic (Accent word) and Jersey 10 (numerals, self-hosted from `pocs-v3/fonts/` with its OFL licence).
+3. No Theme switch yet: the POC uses `?theme=`; the app needs a control that sets `data-theme`.
+4. No dither step in the build yet (only needed once photos are added).
+5. No GitHub Pages deploy config (`base` in `vite.config.ts`, workflow).

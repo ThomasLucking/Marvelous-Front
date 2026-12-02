@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Margin: digital agency (POC pocs-v3: Tetromino)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Montserrat:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="roles.css" />
+    <link rel="stylesheet" href="shapes.css" />
+    <script>
+      // JS on: Refresh states may hide content until drawn.
+      document.documentElement.classList.add("js");
+      // Variant picker: ?v=a|b|c loads variants/<v>.css on top of the Control.
+      (function () {
+        var v = new URLSearchParams(location.search).get("v");
+        if (!/^[abc]$/.test(v || "")) return;
+        document.documentElement.dataset.variant = v;
+        document.write('<link rel="stylesheet" href="variants/' + v + '.css" />');
+      })();
+    </script>
+    <script>
+      // Theme picker: ?theme=arcade|cartridge sets data-theme and swaps every
+      // media/*.png to its theme's build-time dither (media/<theme>/*.png).
+      (function () {
+        var t = new URLSearchParams(location.search).get("theme");
+        if (!/^(arcade|cartridge)$/.test(t || "")) return;
+        document.documentElement.dataset.theme = t;
+        document.addEventListener("DOMContentLoaded", function () {
+          document.querySelectorAll('img[src^="media/"]').forEach(function (img) {
+            img.src = img.getAttribute("src").replace("media/", "media/" + t + "/");
+          });
+        });
+      })();
+    </script>
+    <script src="refresh.js" defer></script>
+    <script src="tetromino.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Header -->
+    <header class="header" data-refresh="wake">
+      <div class="container header__bar">
+        <a class="brand" href="#" data-ghost>Margin<span class="accent">.</span></a>
+        <nav class="nav" aria-label="Main">
+          <ul data-ghost>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#articles">Journal</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="lang" aria-label="Language" role="group" data-ghost>
+            <a href="#" lang="fr" hreflang="fr">FR</a>
+            <a href="#" aria-current="true">EN</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" data-refresh="wake" aria-labelledby="hero-title">
+        <div class="container grid">
+          <div class="hero__copy">
+            <p class="label" data-ghost>Digital agency · Lausanne</p>
+            <h1 id="hero-title" data-ghost>Digital products, built to <span class="accent">last</span>.</h1>
+            <p class="hero__lede" data-ghost>
+              We design and build websites, apps and online shops for brands that would rather be read than shouted at.
+              Strategy, design and code, under one roof.
+            </p>
+            <div class="hero__actions">
+              <a class="link-cta link-cta--solid" href="#contact" data-ghost>Start a project</a>
+              <a class="link-cta" href="#projects" data-ghost>See our work</a>
+            </div>
+          </div>
+          <figure class="hero__media">
+            <div class="dithered" data-ghost>
+              <canvas class="tetromino-fall" width="480" height="360" role="img" aria-label="Coloured blocks falling and stacking, one row at a time"></canvas>
+            </div>
+            <figcaption class="label">Fig. 1: falling blocks, stepped</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="section services" aria-labelledby="services-title">
+        <div class="container grid">
+          <div class="section-heading" data-ghost>
+            <h2 id="services-title">Our <span class="accent">services</span></h2>
+            <p class="label">Six disciplines, one team</p>
+          </div>
+          <ul class="services__list">
+            <li>
+              <details class="service-row">
+                <summary>
+                  <span class="service-row__num">01</span>
+                  <span class="service-row__title">Strategy</span>
+                  <span class="service-row__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="service-row__panel">
+                  <div class="service-row__body">
+                    <p class="service-row__desc">Workshops, audits and roadmaps that turn a vague brief into a plan.</p>
+                    <p>We start with two days in a room with your team: what the product is for, who uses it, and what success looks like in numbers. You leave with a roadmap the whole company can read on one page.</p>
+                  </div>
+                  <div class="service-row__get">
+                    <p class="label" id="service-01-get">What you get</p>
+                    <ul class="service-row__deliverables" aria-labelledby="service-01-get"><li>Discovery workshop</li><li>Analytics &amp; UX audit</li><li>12-month product roadmap</li></ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="service-row">
+                <summary>
+                  <span class="service-row__num">02</span>
+                  <span class="service-row__title">UX &amp; UI design</span>
+                  <span class="service-row__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="service-row__panel">
+                  <div class="service-row__body">
+                    <p class="service-row__desc">Research, wireframes and interfaces, tested with real people.</p>
+                    <p>We interview your users, sketch the flows that matter, and test clickable prototypes before anyone writes code. The interface ships with a component library your developers can reuse.</p>
+                  </div>
+                  <div class="service-row__get">
+                    <p class="label" id="service-02-get">What you get</p>
+                    <ul class="service-row__deliverables" aria-labelledby="service-02-get"><li>User interviews &amp; testing</li><li>Wireframes &amp; prototypes</li><li>Design system in Figma</li></ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="service-row">
+                <summary>
+                  <span class="service-row__num">03</span>
+                  <span class="service-row__title">Web development</span>
+                  <span class="service-row__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="service-row__panel">
+                  <div class="service-row__body">
+                    <p class="service-row__desc">Fast, accessible websites and web apps on a stack you can maintain.</p>
+                    <p>Sites that load in under a second, pass WCAG 2.2 AA, and run on tools your own team can pick up. We hand over the code, the docs and the keys.</p>
+                  </div>
+                  <div class="service-row__get">
+                    <p class="label" id="service-03-get">What you get</p>
+                    <ul class="service-row__deliverables" aria-labelledby="service-03-get"><li>Marketing sites &amp; CMS</li><li>Web apps &amp; dashboards</li><li>Accessibility audit (WCAG 2.2)</li></ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="service-row">
+                <summary>
+                  <span class="service-row__num">04</span>
+                  <span class="service-row__title">Mobile apps</span>
+                  <span class="service-row__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="service-row__panel">
+                  <div class="service-row__body">
+                    <p class="service-row__desc">iOS and Android apps from one codebase, published and supported.</p>
+                    <p>One codebase, two stores. We handle store listings, review rejections and the first year of OS updates, so the app keeps working after launch day.</p>
+                  </div>
+                  <div class="service-row__get">
+                    <p class="label" id="service-04-get">What you get</p>
+                    <ul class="service-row__deliverables" aria-labelledby="service-04-get"><li>iOS &amp; Android build</li><li>Store publishing</li><li>Push &amp; offline support</li></ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="service-row">
+                <summary>
+                  <span class="service-row__num">05</span>
+                  <span class="service-row__title">E-commerce</span>
+                  <span class="service-row__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="service-row__panel">
+                  <div class="service-row__body">
+                    <p class="service-row__desc">Online shops that load quickly and check out cleanly.</p>
+                    <p>Shops built around the checkout: fewer steps, clear delivery costs, and payment methods your customers already use. Connected to your stock and accounting from day one.</p>
+                  </div>
+                  <div class="service-row__get">
+                    <p class="label" id="service-05-get">What you get</p>
+                    <ul class="service-row__deliverables" aria-labelledby="service-05-get"><li>Shop setup &amp; migration</li><li>Checkout optimisation</li><li>Stock &amp; ERP integration</li></ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="service-row">
+                <summary>
+                  <span class="service-row__num">06</span>
+                  <span class="service-row__title">Care &amp; hosting</span>
+                  <span class="service-row__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="service-row__panel">
+                  <div class="service-row__body">
+                    <p class="service-row__desc">Updates, monitoring and Swiss hosting, with a person on the phone.</p>
+                    <p>We host in Switzerland, patch security updates within 48 hours, and watch uptime around the clock. When something breaks, you call a person who knows your site.</p>
+                  </div>
+                  <div class="service-row__get">
+                    <p class="label" id="service-06-get">What you get</p>
+                    <ul class="service-row__deliverables" aria-labelledby="service-06-get"><li>Swiss hosting &amp; backups</li><li>Security updates in 48h</li><li>Uptime monitoring</li></ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section projects" aria-labelledby="projects-title">
+        <div class="container grid">
+          <div class="section-heading" data-ghost>
+            <h2 id="projects-title">Selected <span class="accent">work</span></h2>
+            <a class="link-cta" href="#">All projects</a>
+          </div>
+
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art" aria-hidden="true"><span class="shape shape--circle" style="--x:6%;--y:14%;--w:44%;--c:var(--color-shape-2)"></span><span class="shape" style="--x:54%;--y:10%;--w:26%;--h:80%;--c:var(--color-shape-3)"></span><span class="shape shape--circle" style="--x:60%;--y:72%;--w:10%;--c:var(--color-shape-1)"></span><span class="shape" style="--x:34%;--y:66%;--w:14%;--c:var(--color-shape-4)"></span></div></div>
+            <p class="card__meta">Ostra Health · 2026</p>
+            <h3 class="card__title">A booking app patients finish in under a minute</h3>
+            <ul class="card__tags"><li>Mobile</li><li>UX</li></ul>
+            <span class="link-cta">See the project</span>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art" aria-hidden="true"><span class="shape shape--half" style="--x:44%;--y:14%;--w:40%;--h:27%;--c:var(--color-shape-6)"></span><span class="shape shape--triangle" style="--x:-6%;--y:28%;--w:62%;--h:72%;--c:var(--color-shape-3)"></span><span class="shape shape--triangle" style="--x:36%;--y:41%;--w:72%;--h:59%;--c:var(--color-shape-7)"></span></div></div>
+            <p class="card__meta">Pale Fjord Travel · 2026</p>
+            <h3 class="card__title">A travel site that sells the quiet season</h3>
+            <ul class="card__tags"><li>Web</li><li>Brand</li></ul>
+            <span class="link-cta">See the project</span>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art" aria-hidden="true"><span class="shape shape--triangle" style="--x:18%;--y:6%;--w:64%;--h:30%;--c:var(--color-shape-1)"></span><span class="shape" style="--x:22%;--y:38%;--w:56%;--h:14%;--c:var(--color-shape-6)"></span><span class="shape" style="--x:22%;--y:56%;--w:56%;--h:14%;--c:var(--color-shape-4)"></span><span class="shape" style="--x:22%;--y:74%;--w:56%;--h:14%;--c:var(--color-shape-2)"></span></div></div>
+            <p class="card__meta">Halden Architects · 2025</p>
+            <h3 class="card__title">Portfolio for a studio that builds in timber</h3>
+            <ul class="card__tags"><li>Web</li><li>CMS</li></ul>
+            <span class="link-cta">See the project</span>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art" aria-hidden="true"><span class="shape shape--quarter" style="--x:10%;--y:22%;--w:40%;--c:var(--color-shape-5)"></span><span class="shape shape--quarter" style="--x:50%;--y:22%;--w:40%;--c:var(--color-shape-1)"></span><span class="shape shape--circle" style="--x:42%;--y:12%;--w:16%;--c:var(--color-shape-2)"></span></div></div>
+            <p class="card__meta">Mondo Type Foundry · 2025</p>
+            <h3 class="card__title">A type shop with live specimen testing</h3>
+            <ul class="card__tags"><li>E-commerce</li></ul>
+            <span class="link-cta">See the project</span>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art" aria-hidden="true"><span class="shape" style="--x:8%;--y:8%;--w:84%;--h:84%;--c:var(--color-shape-4)"></span><span class="shape shape--ring" style="--x:22%;--y:12%;--w:56%;--c:var(--color-shape-2)"></span><span class="shape shape--circle" style="--x:44%;--y:42%;--w:12%;--c:var(--color-shape-1)"></span><span class="shape" style="--x:78%;--y:16%;--w:4%;--h:56%;--rot:14deg;--c:var(--color-shape-3)"></span></div></div>
+            <p class="card__meta">Verso Audio · 2025</p>
+            <h3 class="card__title">Launch site for a turntable made to be repaired</h3>
+            <ul class="card__tags"><li>Web</li><li>Launch</li></ul>
+            <span class="link-cta">See the project</span>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art" aria-hidden="true"><span class="shape" style="--x:8%;--y:56%;--w:12%;--h:36%;--c:var(--color-shape-7)"></span><span class="shape" style="--x:26%;--y:32%;--w:12%;--h:60%;--c:var(--color-shape-3)"></span><span class="shape" style="--x:44%;--y:46%;--w:12%;--h:46%;--c:var(--color-shape-5)"></span><span class="shape" style="--x:62%;--y:16%;--w:12%;--h:76%;--c:var(--color-shape-6)"></span><span class="shape shape--circle" style="--x:78%;--y:8%;--w:14%;--c:var(--color-shape-2)"></span></div></div>
+            <p class="card__meta">Kilnworks Energy · 2024</p>
+            <h3 class="card__title">An energy dashboard the board actually reads</h3>
+            <ul class="card__tags"><li>Data</li><li>UI</li></ul>
+            <span class="link-cta">See the project</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Articles -->
+      <section id="articles" class="section articles" aria-labelledby="articles-title">
+        <div class="container grid">
+          <div class="section-heading" data-ghost>
+            <h2 id="articles-title">From the <span class="accent">journal</span></h2>
+            <a class="link-cta" href="#">All articles</a>
+          </div>
+
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art art--wide" aria-hidden="true"><span class="shape shape--circle" style="--x:10%;--y:10%;--w:40%;--c:var(--color-shape-7)"></span><span class="shape" style="--x:29%;--y:22%;--w:2%;--h:32%;--c:var(--color-shape-1)"></span><span class="shape shape--triangle" style="--x:58%;--y:14%;--w:32%;--h:72%;--rot:180deg;--c:var(--color-shape-6)"></span></div></div>
+            <p class="label">Design</p>
+            <h3 class="card__title">Why slow pages lose more than speed</h3>
+            <p class="card__meta">Léa Martin · 5 min read</p>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art art--wide" aria-hidden="true"><span class="shape" style="--x:8%;--y:30%;--w:18%;--c:var(--color-shape-4)"></span><span class="shape" style="--x:30%;--y:30%;--w:18%;--c:var(--color-shape-3)"></span><span class="shape" style="--x:52%;--y:30%;--w:18%;--c:var(--color-shape-5)"></span><span class="shape" style="--x:74%;--y:30%;--w:18%;--c:var(--color-shape-2)"></span><span class="shape shape--circle" style="--x:78%;--y:36%;--w:10%;--c:var(--color-shape-1)"></span></div></div>
+            <p class="label">Team</p>
+            <h3 class="card__title">Our first year as a four-day-week studio</h3>
+            <p class="card__meta">Noah Keller · 7 min read</p>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art art--wide" aria-hidden="true"><span class="shape shape--circle" style="--x:6%;--y:20%;--w:28%;--c:var(--color-shape-1)"></span><span class="shape" style="--x:38%;--y:20%;--w:26%;--c:var(--color-shape-2)"></span><span class="shape shape--triangle" style="--x:68%;--y:16%;--w:28%;--h:64%;--c:var(--color-shape-3)"></span></div></div>
+            <p class="label">Accessibility</p>
+            <h3 class="card__title">WCAG 2.2 in plain words, for clients</h3>
+            <p class="card__meta">Sara Rossi · 9 min read</p>
+          </a>
+          <a class="card" href="#" data-ghost>
+            <div class="dithered"><div class="art art--wide" aria-hidden="true"><span class="shape shape--diamond" style="--x:4%;--y:56%;--w:18%;--c:var(--color-shape-7)"></span><span class="shape shape--diamond" style="--x:22%;--y:45%;--w:18%;--c:var(--color-shape-4)"></span><span class="shape shape--diamond" style="--x:40%;--y:34%;--w:18%;--c:var(--color-shape-2)"></span><span class="shape shape--diamond" style="--x:58%;--y:23%;--w:18%;--c:var(--color-shape-6)"></span><span class="shape shape--diamond" style="--x:76%;--y:12%;--w:18%;--c:var(--color-shape-1)"></span></div></div>
+            <p class="label">E-commerce</p>
+            <h3 class="card__title">Five checkout fixes that pay for themselves</h3>
+            <p class="card__meta">Léa Martin · 4 min read</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Clients: Page-turn logo strip (placeholder marks, not real brands) -->
+      <section class="section clients" aria-labelledby="clients-title">
+        <div class="container grid">
+          <div class="section-heading" data-ghost>
+            <h2 id="clients-title">They <span class="accent">trust</span> us</h2>
+          </div>
+          <div class="clients__drift" aria-label="Client logos (placeholders)" role="region" tabindex="0">
+            <div class="clients__track">
+              <ul class="clients__set">
+                <li class="clients__cell"><span class="logo"><span class="logo__mark" aria-hidden="true">◐</span>Ostra</span></li>
+                <li class="clients__cell"><span class="logo logo--serif">Pale Fjord</span></li>
+                <li class="clients__cell"><span class="logo logo--caps">Halden</span></li>
+                <li class="clients__cell"><span class="logo logo--heavy"><span class="logo__mark" aria-hidden="true">▲</span>verso</span></li>
+                <li class="clients__cell"><span class="logo"><span class="logo__mark" aria-hidden="true">◼</span>Kilnworks</span></li>
+                <li class="clients__cell"><span class="logo logo--serif">Mondo</span></li>
+                <li class="clients__cell"><span class="logo logo--caps">Brightlane</span></li>
+                <li class="clients__cell"><span class="logo logo--heavy"><span class="logo__mark" aria-hidden="true">●</span>quill</span></li>
+                <li class="clients__cell"><span class="logo"><span class="logo__mark" aria-hidden="true">◇</span>Atlas Row</span></li>
+                <li class="clients__cell"><span class="logo logo--serif">Norrland</span></li>
+                <li class="clients__cell"><span class="logo logo--caps">Fieldnote</span></li>
+                <li class="clients__cell"><span class="logo logo--heavy"><span class="logo__mark" aria-hidden="true">■</span>tern</span></li>
+              </ul>
+              <!-- Second copy makes the loop seamless; hidden from assistive tech -->
+              <ul class="clients__set" aria-hidden="true">
+                <li class="clients__cell"><span class="logo"><span class="logo__mark" aria-hidden="true">◐</span>Ostra</span></li>
+                <li class="clients__cell"><span class="logo logo--serif">Pale Fjord</span></li>
+                <li class="clients__cell"><span class="logo logo--caps">Halden</span></li>
+                <li class="clients__cell"><span class="logo logo--heavy"><span class="logo__mark" aria-hidden="true">▲</span>verso</span></li>
+                <li class="clients__cell"><span class="logo"><span class="logo__mark" aria-hidden="true">◼</span>Kilnworks</span></li>
+                <li class="clients__cell"><span class="logo logo--serif">Mondo</span></li>
+                <li class="clients__cell"><span class="logo logo--caps">Brightlane</span></li>
+                <li class="clients__cell"><span class="logo logo--heavy"><span class="logo__mark" aria-hidden="true">●</span>quill</span></li>
+                <li class="clients__cell"><span class="logo"><span class="logo__mark" aria-hidden="true">◇</span>Atlas Row</span></li>
+                <li class="clients__cell"><span class="logo logo--serif">Norrland</span></li>
+                <li class="clients__cell"><span class="logo logo--caps">Fieldnote</span></li>
+                <li class="clients__cell"><span class="logo logo--heavy"><span class="logo__mark" aria-hidden="true">■</span>tern</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="clients__note label">Placeholder marks · drifts left to right · pauses on hover and focus</p>
+        </div>
+      </section>
+
+      <!-- CTA banner -->
+      <section id="contact" class="section" aria-labelledby="cta-title">
+        <div class="container grid">
+          <div class="cta" data-ghost>
+            <h2 id="cta-title">Let's begin your <span class="accent">digital</span> journey</h2>
+            <p>Tell us what you want to build. We reply within one working day.</p>
+            <a class="link-cta link-cta--solid" href="mailto:hello@margin.example">hello@margin.example</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container grid">
+        <address class="footer__col">
+          <p class="label">Studio</p>
+          <span>Rue de l'Encre 12</span>
+          <span>1003 Lausanne</span>
+        </address>
+        <div class="footer__col">
+          <p class="label">Contact</p>
+          <a href="mailto:hello@margin.example">hello@margin.example</a>
+          <a href="tel:+41210000000">+41 21 000 00 00</a>
+        </div>
+        <div class="footer__col">
+          <p class="label">Legal</p>
+          <a href="#">Privacy</a>
+          <a href="#">Imprint</a>
+        </div>
+        <div class="footer__col">
+          <p class="label">Follow</p>
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+        </div>
+        <p class="footer__legal card__meta">© 2026 Margin. A proof of concept: brand, clients and work are invented.</p>
+      </div>
+    </footer>
+  </body>
+</html>

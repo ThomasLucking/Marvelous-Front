@@ -1,0 +1,142 @@
+/* ==========================================================================
+   pocs-v3: Tetromino palette. Loaded after base.css.
+   Breaks hard rule 1 (no colour) on purpose: Ink shades + 7 piece colours,
+   each given one element role. Plain :root instead of Tailwind @theme (POC
+   is static CSS). Themes: ?theme=arcade | ?theme=cartridge.
+   ========================================================================== */
+
+/* Jersey 10 (SIL OFL 1.1, fonts/Jersey10-OFL.txt): pixel numerals, self-hosted */
+@font-face {
+  font-family: "Jersey 10";
+  src: url("fonts/Jersey10-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- 1. Primitives: surface & Ink (default: Bauhaus Light) -------------- */
+:root {
+  --ink-0: #f2f0ea; /* Paper */
+  --ink-1: #f9f8f4; /* Raised surface (ServiceRow card) */
+  --ink-3: #d5d1c7; /* Grid lines / Ghost outline */
+  --ink-7: #9c978b; /* Flash frame */
+  --ink-11: #545149; /* Muted Ink, 7.0:1 on Paper */
+  --ink-15: #141414; /* Ink, 16.2:1 on Paper */
+
+  /* ---- 2. Primitives: the 7 pieces ------------------------------------- */
+  --piece-i: #0097a7;
+  --piece-o: #f2c200;
+  --piece-t: #7e3af2;
+  --piece-s: #16a34a;
+  --piece-z: #e12d39;
+  --piece-j: #2563eb;
+  --piece-l: #ea580c;
+
+  --on-piece-dark: #141414;
+  --on-piece-light: #f2f0ea;
+
+  --font-jersey: "Jersey 10", ui-monospace, monospace;
+
+  /* Hero falling blocks: one row per tick (stepped, ADR 0001) */
+  --dur-200: 200ms;
+  --motion-fall: var(--dur-200);
+
+  /* ---- 6. Structural ---------------------------------------------------- */
+  --radius-block: 0px;
+  --bevel-light: rgb(255 255 255 / 0.35);
+  --bevel-dark: rgb(0 0 0 / 0.25);
+  --shadow-bevel: inset 2px 2px 0 var(--bevel-light), inset -2px -2px 0 var(--bevel-dark);
+  /* Pressed: the same bevel flipped, so the block reads pushed in (instant swap) */
+  --shadow-bevel-pressed: inset 2px 2px 0 var(--bevel-dark), inset -2px -2px 0 var(--bevel-light);
+}
+
+/* ---- 3. Semantic: core surfaces (same mapping as the spec) -------------- */
+:root {
+  --color-paper: var(--ink-0);
+  --color-surface: var(--ink-1); /* ServiceRow card */
+  --color-ink: var(--ink-15);
+  --color-ink-muted: var(--ink-11);
+  --color-ink-faint: var(--ink-3);
+  --color-flash: var(--ink-7);
+
+  --font-numeral: var(--font-jersey); /* ServiceRow numbers */
+
+  /* ---- 4. Semantic: element roles ---------------------------------------- */
+  --color-role-nav: var(--piece-i); /* Header rule, FR/EN, nav fill, focus */
+  --color-role-accent: var(--piece-o); /* Accent word, Clients highlight */
+  --color-role-service: var(--piece-t); /* ServiceRow 01–06 */
+  --color-role-article: var(--piece-s); /* Article tags & hover */
+  --color-role-alert: var(--piece-z); /* Skip link (no badges on the page yet) */
+  --color-role-project: var(--piece-j); /* Project tags & hover */
+  --color-role-cta: var(--piece-l); /* LinkCta, CTA banner */
+
+  /* ---- 5. Text on a role fill: whichever pair has the higher contrast ----
+     Light theme: T and J take light text; I, O, S, L take dark.
+     Z is under 4.5:1 with both (dark 4.1:1), used only at label size+bold. */
+  --color-on-role-nav: var(--on-piece-dark); /* 5.3:1 */
+  --color-on-role-accent: var(--on-piece-dark); /* 11.0:1 */
+  --color-on-role-service: var(--on-piece-light); /* 4.9:1 */
+  --color-on-role-article: var(--on-piece-dark); /* 5.6:1 */
+  --color-on-role-alert: var(--on-piece-dark); /* 4.1:1 */
+  --color-on-role-project: var(--on-piece-light); /* 4.5:1 */
+  --color-on-role-cta: var(--on-piece-dark); /* 5.2:1 (light text: 3.1:1) */
+
+  /* ---- 7. Semantic: geometric card art (one per piece) ---------------- */
+  --color-shape-1: var(--piece-z);
+  --color-shape-2: var(--piece-o);
+  --color-shape-3: var(--piece-j);
+  --color-shape-4: var(--piece-s);
+  --color-shape-5: var(--piece-t);
+  --color-shape-6: var(--piece-l);
+  --color-shape-7: var(--piece-i);
+}
+
+/* ---- Theme: Classic Arcade Matrix (high-contrast dark) ------------------ */
+[data-theme="arcade"] {
+  --ink-0: #0d0f14;
+  --ink-1: #161a22;
+  --ink-3: #1d2230;
+  --ink-7: #3e475e;
+  --ink-11: #9aa3b8;
+  --ink-15: #f2f4f8;
+
+  --piece-i: #00e5ff;
+  --piece-o: #ffe600;
+  --piece-t: #b347ff;
+  --piece-s: #22e568;
+  --piece-z: #ff3b4e;
+  --piece-j: #3b7bff;
+  --piece-l: #ff8a00;
+
+  --on-piece-dark: #0d0f14;
+  --on-piece-light: #f2f4f8;
+
+  /* Dark text passes on every arcade piece (4.8–15.1:1); light text fails */
+  --color-on-role-service: var(--on-piece-dark);
+  --color-on-role-project: var(--on-piece-dark);
+}
+
+/* ---- Theme: Warm Cartridge (softened dark) ------------------------------ */
+[data-theme="cartridge"] {
+  --ink-0: #1a1921;
+  --ink-1: #232129;
+  --ink-3: #2c2a38;
+  --ink-7: #4e4a63;
+  --ink-11: #a6a1b5;
+  --ink-15: #eae6df;
+
+  --piece-i: #5bc0eb;
+  --piece-o: #fde74c;
+  --piece-t: #b57edc;
+  --piece-s: #59cd90;
+  --piece-z: #ee6352;
+  --piece-j: #5c7aea;
+  --piece-l: #f79d65;
+
+  --on-piece-dark: #1a1921;
+  --on-piece-light: #eae6df;
+
+  /* Dark text passes on every cartridge piece (4.5–13.9:1); light text fails */
+  --color-on-role-service: var(--on-piece-dark);
+  --color-on-role-project: var(--on-piece-dark);
+}

@@ -1,6 +1,6 @@
 # E-ink Agency Front Page
 
-A single agency front page, modelled on the section structure of marvelous.digital/en but with its own brand. It is rendered as an e-ink display: paper and ink only, and it moves the way an e-ink screen does.
+A single agency front page, modelled on the section structure of marvelous.digital/en but with its own brand. It is rendered as an e-ink display: Paper, Ink and seven Piece colours, each with one Role, and it moves the way an e-ink screen does.
 
 ## Visual language
 
@@ -9,32 +9,52 @@ The background surface of the page, the unlit e-ink sheet.
 _Avoid_: Background, canvas, white
 
 **Ink**:
-Any mark drawn on Paper: text, borders, illustrations. Ink is grey or black, never coloured.
+Any mark drawn on Paper: text, borders, rules. Ink is grey or black, never coloured; colour comes only from Piece colours.
 _Avoid_: Foreground, text colour, black
 
 **Ink shades**:
-The only Ink tones roles may use: Ink (text), Ink-muted (secondary text), Ink-faint (borders and Ghosting) and Flash-grey (Refresh flash), all picked from a 16-step panel grey ramp.
+The Ink tones: Ink (text), Ink-muted (secondary text), Ink-faint (borders and Ghosting) and Flash-grey (Refresh flash). Each Theme sets its own values.
 _Avoid_: Grey-500, secondary colour
+
+**Surface**:
+A panel raised slightly off Paper (one step lighter in the light Theme, lighter than Paper in the dark ones), used for the ServiceRow cards.
+_Avoid_: Card background, elevated layer
+
+**Piece colour**:
+One of the seven saturated colours named after the seven tetromino pieces (I, O, T, S, Z, J, L). The only colours on the page besides Ink shades.
+_Avoid_: Brand colour, accent colour, palette
+
+**Role**:
+The one job a Piece colour does on the page: nav (I), accent (O), service (T), article (S), alert (Z), project (J), cta (L). A Role colour is a fill, rule or large type, never small text on its own (see [ADR 0002](adr/0002-colour-by-role.md)).
+_Avoid_: Section colour, colour category
+
+**Bevel**:
+The light top-left and dark bottom-right inner edge on every Role fill, so it reads as a block. Pressing flips it so the block reads pushed in. Ink fills have no Bevel.
+_Avoid_: Shadow, 3D effect, emboss
 
 **Grain**:
 The faint static noise on Paper that makes it read as a panel rather than a screen.
 _Avoid_: Texture, noise overlay
 
 **Accent word**:
-The single word in a heading set in serif italic (for example "Our *services*"), the page's second typographic voice.
+The single word in a heading set in serif italic on an accent Role fill (for example "Our *services*"), the page's second typographic voice.
 _Avoid_: Emphasis, highlight, italic word
 
-**Paper theme**:
-The only theme that ships: dark Ink on light Paper. A future inverted **Night theme** swaps the two.
-_Avoid_: Light mode, dark mode
+**Theme**:
+A full set of Paper, Ink shade and Piece colour values. Three ship: **Bauhaus Light** (default, dark Ink on light Paper), **Arcade** (high-contrast dark) and **Cartridge** (softened dark). A Theme changes primitive tokens only.
+_Avoid_: Light mode, dark mode, skin
 
 **Invert**:
-The instant swap of an element to Paper-on-Ink, used for hover and focus. It is a state, not a Refresh.
+The instant swap of an element's fill for hover, focus and press: to its Role colour with a Bevel, or to Paper-on-Ink where it has no Role. It is a state, not a Refresh.
 _Avoid_: Hover effect, highlight
 
 **Dithered media**:
-Any photo, thumbnail or video reduced to a few Ink greys with a dither pattern, so it sits on Paper like e-ink output.
+Any photo or video reduced to a few Ink shades with a dither pattern at build time, once per Theme, so it sits on Paper like e-ink output. The front page currently has none: its pictures are Geometric art and Falling blocks.
 _Avoid_: Greyscale image, filtered image
+
+**Geometric art**:
+A card picture built from a few flat shapes (circle, half or quarter disc, square, bar, triangle, diamond, ring) filled with Piece colours: the picture on every project and article card. It is drawn in CSS, so it changes colour with the Theme and needs no image files.
+_Avoid_: Illustration, icon, clip art
 
 ## E-ink behaviour
 
@@ -47,7 +67,7 @@ The brief mid-grey frame a region shows during a Refresh, before its new content
 _Avoid_: Blink, flicker, inversion
 
 **Wake refresh**:
-The one full-page Refresh on first load. Apart from it, Refreshes happen only when a section first scrolls into view and on each Page-turn step.
+The Refresh of the Header and Hero on first load, and the only Refresh on the page (sections do not Refresh on scroll, see [ADR 0003](adr/0003-wake-only-refresh-scanline-drift.md)).
 _Avoid_: Intro animation, splash
 
 **Ghosting**:
@@ -55,19 +75,23 @@ A faint Ink-faint trace left on Paper around a Refresh. For a section it is the 
 _Avoid_: Afterimage, trail, echo
 
 **Page-turn**:
-Content that advances one slot at a time with a small Refresh, like turning e-reader pages (for example the client logo strip in the spec; POC v2 tests Drift instead).
+Content that advances one slot at a time with a small Refresh, like turning e-reader pages. Retired by ADR 0003: the client logo strip uses Drift. Kept as a term for the POC v1 history.
 _Avoid_: Marquee, carousel, slider
 
 **Scanline draw**:
-The way a Dithered media item appears on a page: drawn top to bottom in a few visible bands behind a moving line, like an analog screen painting the image. It plays once per item and is Stepped motion.
+The way a Dithered media item or Geometric art appears on a page: drawn top to bottom in a few visible bands behind a moving line, like an analog screen painting the image. It plays once per item and is Stepped motion.
 _Avoid_: Image reveal, fade-in, wipe
 
 **Drift**:
-The continuous left-to-right movement of the client logo strip, the one smooth motion tested in POC v2. It stops while the reader points at or focuses the strip, and for readers who ask for less motion.
+The continuous left-to-right movement of the client logo strip, the one smooth motion on the page (ADR 0003). It stops while the reader points at or focuses the strip, and for readers who ask for less motion.
 _Avoid_: Marquee, ticker, carousel
 
+**Falling blocks**:
+The Hero picture: a canvas where Piece-coloured blocks drop one row per tick and stack, a full row Flashes and clears, and a full board Flashes and restarts. Stepped motion.
+_Avoid_: Tetris, game, animation loop
+
 **Stepped motion**:
-Movement in a few discrete jumps instead of a smooth glide, the only kind of motion the page uses.
+Movement in a few discrete jumps instead of a smooth glide, the kind of motion the page uses everywhere except Drift.
 _Avoid_: Easing, tween, smooth animation
 
 ## Exploration
@@ -91,7 +115,7 @@ A named role (for example "text on Paper", "Refresh duration") that points to a 
 _Avoid_: Alias token, theme variable
 
 **Atom**:
-The smallest UI piece that can't be split further (for example LinkCta, AccentWord, DitheredImage).
+The smallest UI piece that can't be split further (for example LinkCta, AccentWord, GeometricArt).
 _Avoid_: Primitive component, element
 
 **Molecule**:
@@ -111,5 +135,5 @@ A Template filled with real content. Here: the front page.
 _Avoid_: Screen, view
 
 **Behaviour wrapper**:
-A component that draws nothing itself and only adds e-ink motion to what it wraps (RefreshRegion, PageTurn). Sits outside the atomic levels.
+A component that draws nothing itself and only adds e-ink motion to what it wraps (WakeRefresh, ScanlineDraw, Drift). Sits outside the atomic levels.
 _Avoid_: HOC, provider

@@ -1,14 +1,14 @@
 # CLAUDE.md
 
-A single agency front page (section layout modelled on marvelous.digital/en, own brand) rendered as an **e-ink display**: Paper and Ink only, moving like an e-ink panel.
+A single agency front page (section layout modelled on marvelous.digital/en, own brand) rendered as an **e-ink display**: Paper, Ink and seven Piece colours (one Role each), moving like an e-ink panel. The spec is the POC v3 Control in `pocs-v3/`, with three Themes.
 
 ## Read first
 
-- [`docs/CONTEXT.md`](docs/CONTEXT.md): glossary. Use its terms (Paper, Ink, Refresh, Ghosting, Page-turn…) in code and docs, not the `_Avoid_` ones.
+- [`docs/CONTEXT.md`](docs/CONTEXT.md): glossary. Use its terms (Paper, Ink, Role, Theme, Refresh, Drift…) in code and docs, not the `_Avoid_` ones.
 - [`docs/design-system.md`](docs/design-system.md): design tokens, atomic levels (atoms → molecules → organisms → template → page), Refresh lifecycle.
-- [`docs/adr/0001-eink-motion-model.md`](docs/adr/0001-eink-motion-model.md): why motion is stepped.
+- [`docs/adr/`](docs/adr/): 0001 why motion is stepped · 0002 colour by Role and the three Themes · 0003 Wake-only Refresh, Scanline draw, Drift, Falling blocks.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): how the app is laid out.
-- [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`poc/`, `pocs-v2/`) being compared against the spec.
+- [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`poc/`, `pocs-v2/`, `pocs-v3/`). **`pocs-v3/` with no `?v=` is the reference build**: port from it.
 
 ## Stack
 
@@ -25,13 +25,14 @@ Import alias: `@/` → `src/`.
 
 ## Hard rules
 
-1. **No colour.** Only Ink shades from the semantic tokens. No hex/oklch in atoms, molecules or organisms.
-2. **Atoms, molecules and organisms use semantic tokens only** (`--color-paper`, `--color-ink`, …), never primitive tokens (`--ink-7`). Each level only builds from the levels below it (see ARCHITECTURE.md §3).
-3. **No smooth motion.** No CSS `transition`, tweens, springs or easing. Motion = stepped keyframes + Refresh timing only (ADR 0001).
-4. **Refresh triggers are fixed:** page load, section first enters viewport, Page-turn tick. Hover/focus = instant Invert, never a Refresh.
-5. **`prefers-reduced-motion`:** no Flash, no movement, instant swaps; static Ghosting stays.
-6. **Media is dithered at build time.** Client logos are placeholders, never real marks.
-7. New domain term or design decision → update `docs/CONTEXT.md` or add an ADR.
+1. **Colour by Role only.** Ink shades plus the seven Piece colours, each with one Role (ADR 0002). Role colours are fills, rules and large type; small text on a Role fill uses its `--color-on-role-*` pair. No hex/oklch in atoms, molecules or organisms.
+2. **Atoms, molecules and organisms use semantic tokens only** (`--color-paper`, `--color-role-*`, `--color-shape-*`, …), never primitive tokens (`--ink-7`, `--piece-t`). A Theme re-maps primitives only. Each level only builds from the levels below it (see ARCHITECTURE.md §3).
+3. **No smooth motion**, except Drift on the logo strip. No CSS `transition`, tweens, springs or easing. Motion = stepped keyframes + Refresh timing (ADR 0001, ADR 0003).
+4. **Motion triggers are fixed:** Wake refresh on page load (Header + Hero only), Scanline draw when a picture first enters the viewport, Falling blocks ticks, Drift. Sections never Refresh on scroll. Hover/focus/press = instant Invert, never a Refresh.
+5. **`prefers-reduced-motion`:** no Flash, no movement (no Scanline, no Drift, static Falling blocks), instant swaps; static Ghosting stays.
+6. **Pictures:** cards use Geometric art (CSS shapes), the Hero uses Falling blocks. Any photo is dithered at build time, once per Theme. Client logos are placeholders, never real marks.
+7. **Square corners** (`--radius-block: 0`); the ServiceRow toggle is the one circle. Hover styles only inside `@media (hover: hover)`.
+8. New domain term or design decision → update `docs/CONTEXT.md` or add an ADR.
 
 ## Git workflow
 
@@ -40,4 +41,4 @@ Import alias: `@/` → `src/`.
 
 ## Current state
 
-Scaffold only: `src/App.tsx` is a placeholder, `src/index.css` still holds the default shadcn tokens and Geist font. The e-ink tokens (Montserrat, Ink ramp) are not in code yet.
+Scaffold only: `src/App.tsx` is a placeholder, `src/index.css` still holds the default shadcn tokens and Geist font. The v3 design (tokens, three Themes, fonts) is decided and lives in `pocs-v3/`; it is not in `src/` yet (see ARCHITECTURE.md §6).

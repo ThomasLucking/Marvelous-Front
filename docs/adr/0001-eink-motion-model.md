@@ -1,5 +1,7 @@
 # Motion follows e-ink physics, not smooth easing
 
+> **Amended by [ADR 0003](0003-wake-only-refresh-scanline-drift.md)** (2026-12-02): only the Wake refresh remains, pictures use Scanline draw, and the logo strip uses Drift (the one smooth motion) instead of Page-turn. Everything else below still holds.
+
 All motion is Stepped motion. Content appears through a Refresh (a ~120ms grey Refresh flash, then Ghosting that clears in steps) and never through smooth tweens or springs. Refreshes happen only on the Wake refresh, when a section first scrolls into view, and on each Page-turn step. We chose this because the page imitates an e-ink display, and smooth easing on an e-ink look feels wrong. Motion is used only for stepped keyframes and Refresh timing.
 
 ## Considered Options
