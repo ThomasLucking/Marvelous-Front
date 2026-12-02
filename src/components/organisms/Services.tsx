@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Label } from "@/components/atoms";
 import { SectionHeading, ServiceRow } from "@/components/molecules";
 import { deliverablesLabel, services, servicesHeading } from "@/content/services";
@@ -5,7 +6,7 @@ import { deliverablesLabel, services, servicesHeading } from "@/content/services
 /** Services: SectionHeading + Label, then the six ServiceRows in one full-width list. */
 export function Services() {
   const { id, title, label } = servicesHeading;
-  const titleId = `${id}-title`;
+  const titleId = useId();
   return (
     <section id={id} aria-labelledby={titleId}>
       <div className="page-container page-grid">

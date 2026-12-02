@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { LinkCta } from "@/components/atoms";
 import { Card, SectionHeading } from "@/components/molecules";
 import { projectCta, projectMeta, projects, projectsHeading } from "@/content/projects";
@@ -5,7 +6,7 @@ import { projectCta, projectMeta, projects, projectsHeading } from "@/content/pr
 /** Projects: SectionHeading + "All projects", then 6 project Cards (3 / 2 / 1 columns). */
 export function Projects() {
   const { id, title, link } = projectsHeading;
-  const titleId = `${id}-title`;
+  const titleId = useId();
   return (
     <section id={id} className="projects" aria-labelledby={titleId}>
       <div className="page-container page-grid">
