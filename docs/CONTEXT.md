@@ -62,6 +62,16 @@ _Avoid_: Marquee, carousel, slider
 Movement in a few discrete jumps instead of a smooth glide, the only kind of motion the page uses.
 _Avoid_: Easing, tween, smooth animation
 
+## Exploration
+
+**Variant**:
+One proof-of-concept version of the front page that keeps the agency structure fixed and changes only how strongly the e-ink look shows. Each Variant is compared against the documented spec (the Control). A Variant is an experiment, not a shipping theme.
+_Avoid_: Theme, skin, version
+
+**Control**:
+The Variant built exactly to the documented spec, used as the baseline the other Variants are judged against.
+_Avoid_: Default, original
+
 ## Design system levels (atomic design)
 
 **Primitive token**:
