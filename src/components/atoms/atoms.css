@@ -140,6 +140,23 @@
     box-shadow: var(--shadow-bevel-pressed);
   }
 
+  /* ---- GeometricArt (spec 05, pocs/v3/shapes.css + .dithered frame) ----
+     An SVG of flat shapes; its viewBox sets the ratio (4:3 or 8:5) and
+     each shape fills with --color-shape-N (fill-shape-N classes). */
+  .art-frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-paper);
+    border: var(--rule) solid var(--color-ink);
+  }
+
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-paper);
+  }
+
   /* ---- LogoPlaceholder -------------------------------------------------- */
   .logo {
     display: inline-flex;
