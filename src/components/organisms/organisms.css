@@ -130,4 +130,34 @@
       display: none;
     }
   }
+
+  /* ---- Services, Projects, Articles (spec 09) -------------------------- */
+  .services__list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-stack-sm);
+  }
+
+  .projects .card {
+    grid-column: span 4;
+  }
+
+  .articles .card {
+    grid-column: span 3;
+  }
+
+  @media (max-width: 1023px) {
+    .projects .card,
+    .articles .card {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .projects .card,
+    .articles .card {
+      grid-column: 1 / -1;
+    }
+  }
 }
