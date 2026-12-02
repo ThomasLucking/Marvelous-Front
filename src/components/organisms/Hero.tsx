@@ -1,10 +1,10 @@
-import { AccentWord, Label, LinkCta } from "@/components/atoms";
+import { AccentWord, FallingBlocks, Label, LinkCta } from "@/components/atoms";
 import { WakeRefresh } from "@/components/wrappers";
 import { hero } from "@/content/site";
 
 /**
- * Hero, static: Label, h1 with one Accent word, lede, two LinkCta, and an empty
- * picture frame (Falling blocks fill it in spec 14). Copy 7 columns, picture 5.
+ * Hero: Label, h1 with one Accent word, lede, two LinkCta, and a picture
+ * frame holding the Falling blocks. Copy 7 columns, picture 5.
  * `data-ghost` marks what gets a Ghost outline in the Wake refresh.
  */
 export function Hero() {
@@ -33,12 +33,9 @@ export function Hero() {
             </div>
           </div>
           <figure className="hero__media">
-            <div
-              className="hero__frame"
-              role="img"
-              aria-label={picture.label}
-              data-ghost
-            />
+            <div className="hero__frame" data-ghost>
+              <FallingBlocks label={picture.label} />
+            </div>
             <figcaption>
               <Label as="span">{picture.caption}</Label>
             </figcaption>

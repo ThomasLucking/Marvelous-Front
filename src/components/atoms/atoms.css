@@ -210,6 +210,14 @@
     border: 0.9rem solid var(--c, var(--color-ink));
   }
 
+  /* ---- FallingBlocks (spec 14): crisp canvas, sized by its frame ------ */
+  .falling-blocks {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
   /* ---- LogoPlaceholder -------------------------------------------------- */
   .logo {
     display: inline-flex;
