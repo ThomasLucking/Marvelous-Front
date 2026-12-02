@@ -6,7 +6,7 @@
 
 **Build:**
 - `src/hooks/useTheme.ts`: reads `?theme=` first, then saved choice (`localStorage`), sets `data-theme` on `<html>` before first paint (inline script in `index.html`, so there is no wrong-Theme flash).
-- A Theme control. Placement is an open decision: Header next to FR/EN or Footer. It switches instantly (no Refresh).
+- The Theme control itself is spec 16 (segmented, in the Header next to FR/EN).
 - `vite.config.ts` `base` for the Pages path, and a GitHub Actions workflow: `bun install` → `bun run build` → deploy `dist/`.
 - `/system` must work on Pages too (404.html fallback or hash route).
 
@@ -16,8 +16,8 @@
 - Dithered media per Theme only matters once photos exist (the page has none now; skip).
 
 **Done when:**
-- [ ] `?theme=arcade` and the control both work; a reload keeps the choice.
+- [ ] `?theme=arcade` works; a choice made through `useTheme` survives a reload.
 - [ ] No flash of the light Theme when loading in a dark one.
 - [ ] The Pages URL serves `/` and `/system`.
 
-**Not here:** new Themes (that is an ADR, not a spec).
+**Not here:** the Theme control (16). New Themes (that is an ADR, not a spec).

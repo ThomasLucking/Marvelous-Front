@@ -25,6 +25,7 @@ Build top to bottom. Each spec only needs the ones above it.
 | 13 | [Drift](13-drift.md) | Motion | 10 | 30 min |
 | 14 | [Falling blocks](14-falling-blocks.md) | Motion | 08 | 4–6 h |
 | 15 | [Theme switch and deploy](15-theme-switch-deploy.md) | Ship | all | 2–3 h |
+| 16 | [Theme switch control](16-theme-switch-control.md) | Ship | 08, 15 | 1–2 h |
 
 Total: roughly 4–5 working days.
 
