@@ -16,3 +16,11 @@ export type Shape = {
   color: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   rot?: number;
 };
+
+/** One placeholder client mark, never a real brand. */
+export type ClientLogo = {
+  name: string;
+  style: "plain" | "serif" | "caps" | "heavy";
+  /** Decorative glyph before the name (aria-hidden). */
+  mark?: string;
+};

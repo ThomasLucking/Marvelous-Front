@@ -86,11 +86,13 @@ Each layer may only depend on the ones below it.
 | Page | `App.tsx`: Template + real copy | template, content |
 | Template | FrontPage: section order + grid | organisms |
 | Organisms | Header, Hero, Services… (full sections) | molecules, atoms, behaviour wrappers, content |
-| Molecules | SectionHeading, Card, ServiceRow (atoms grouped) | atoms, semantic tokens |
-| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink | semantic tokens |
+| Molecules | SectionHeading, Card, ServiceRow (atoms grouped) | atoms, semantic tokens, content types |
+| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink | semantic tokens, content types |
 | Behaviour wrappers | WakeRefresh, ScanlineDraw, Drift (add motion, draw nothing) | hooks, semantic tokens, Motion |
 | Hooks | Refresh state machine, reduced motion, first-in-view, Theme | React, Motion |
 | Design tokens | Theme → Primitive → Semantic | nothing |
+
+"Content types" means `import type` from `@/content/types` only (e.g. `Shape`, `Link`), never copy or data: each data shape is declared once, in `src/content/types.ts`, and components reuse it instead of redeclaring it.
 
 Atoms, molecules and organisms never read primitive tokens (`--ink-*`, `--piece-*`). A Theme (`data-theme` on `<html>`: none = Bauhaus Light, `arcade`, `cartridge`) re-maps primitives only, so no component changes per Theme. Canvas code (FallingBlocks) reads semantic tokens at draw time, so it follows the Theme too.
 
