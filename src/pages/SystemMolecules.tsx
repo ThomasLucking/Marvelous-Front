@@ -1,5 +1,6 @@
+import { useId } from "react";
 import { Label, LinkCta } from "@/components/atoms";
-import { Card, SectionHeading } from "@/components/molecules";
+import { Card, SectionHeading, ServiceRow } from "@/components/molecules";
 import { FORCED_STATES } from "@/constants/system";
 import { articleMeta, articles, articlesHeading } from "@/content/articles";
 import {
@@ -8,15 +9,18 @@ import {
   projects,
   projectsHeading,
 } from "@/content/projects";
+import { deliverablesLabel, services } from "@/content/services";
 import { Block } from "./SystemAtoms";
-import { useId } from "react";
-/** Spec 06: SectionHeading, then one project and one article Card in every state. */
+
+/** Specs 06–07: SectionHeading, Card and ServiceRow in every state. */
 export function SystemMolecules() {
   const project = projects[0];
   const article = articles[0];
+  const [service, openService] = services;
+
   return (
     <>
-      <Block title="SectionHeading + LinkCta">
+      <Block title="SectionHeading + LinkCta / Label">
         <SectionHeadingDemo />
       </Block>
 
@@ -62,6 +66,21 @@ export function SystemMolecules() {
           ))}
         </ul>
       </Block>
+
+      <Block title="ServiceRow">
+        <ul className="flex flex-col gap-3">
+          {FORCED_STATES.map((state) => (
+            <li key={state ?? "live"} className="flex flex-col gap-1">
+              <code className="type-small text-ink-muted">{state ?? "live"}</code>
+              <ServiceRow {...service} deliverablesLabel={deliverablesLabel} state={state} />
+            </li>
+          ))}
+          <li className="flex flex-col gap-1">
+            <code className="type-small text-ink-muted">open</code>
+            <ServiceRow {...openService} deliverablesLabel={deliverablesLabel} open />
+          </li>
+        </ul>
+      </Block>
     </>
   );
 }
@@ -81,7 +100,7 @@ function SectionHeadingDemo() {
         }
       />
       <SectionHeading
-        id={`${id}-projects`}
+        id={`${id}-articles`}
         title={articlesHeading.title}
         aside={<Label as="span">{articlesHeading.link.label}</Label>}
       />

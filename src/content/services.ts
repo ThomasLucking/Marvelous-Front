@@ -1,4 +1,4 @@
-import type { Accented } from "./types";
+import type { Accented, Service } from "./types";
 
 /** Services section copy (pocs/v3/index.html, #services). */
 
@@ -10,54 +10,46 @@ export const servicesHeading = {
 
 export const deliverablesLabel = "What you get";
 
-export type Service = {
-  num: string;
-  title: string;
-  desc: string;
-  body: string;
-  deliverables: string[];
-};
-
 export const services: Service[] = [
   {
     num: "01",
     title: "Strategy",
-    desc: "Workshops, audits and roadmaps that turn a vague brief into a plan.",
+    lead: "Workshops, audits and roadmaps that turn a vague brief into a plan.",
     body: "We start with two days in a room with your team: what the product is for, who uses it, and what success looks like in numbers. You leave with a roadmap the whole company can read on one page.",
     deliverables: ["Discovery workshop", "Analytics & UX audit", "12-month product roadmap"],
   },
   {
     num: "02",
     title: "UX & UI design",
-    desc: "Research, wireframes and interfaces, tested with real people.",
+    lead: "Research, wireframes and interfaces, tested with real people.",
     body: "We interview your users, sketch the flows that matter, and test clickable prototypes before anyone writes code. The interface ships with a component library your developers can reuse.",
     deliverables: ["User interviews & testing", "Wireframes & prototypes", "Design system in Figma"],
   },
   {
     num: "03",
     title: "Web development",
-    desc: "Fast, accessible websites and web apps on a stack you can maintain.",
+    lead: "Fast, accessible websites and web apps on a stack you can maintain.",
     body: "Sites that load in under a second, pass WCAG 2.2 AA, and run on tools your own team can pick up. We hand over the code, the docs and the keys.",
     deliverables: ["Marketing sites & CMS", "Web apps & dashboards", "Accessibility audit (WCAG 2.2)"],
   },
   {
     num: "04",
     title: "Mobile apps",
-    desc: "iOS and Android apps from one codebase, published and supported.",
+    lead: "iOS and Android apps from one codebase, published and supported.",
     body: "One codebase, two stores. We handle store listings, review rejections and the first year of OS updates, so the app keeps working after launch day.",
     deliverables: ["iOS & Android build", "Store publishing", "Push & offline support"],
   },
   {
     num: "05",
     title: "E-commerce",
-    desc: "Online shops that load quickly and check out cleanly.",
+    lead: "Online shops that load quickly and check out cleanly.",
     body: "Shops built around the checkout: fewer steps, clear delivery costs, and payment methods your customers already use. Connected to your stock and accounting from day one.",
     deliverables: ["Shop setup & migration", "Checkout optimisation", "Stock & ERP integration"],
   },
   {
     num: "06",
     title: "Care & hosting",
-    desc: "Updates, monitoring and Swiss hosting, with a person on the phone.",
+    lead: "Updates, monitoring and Swiss hosting, with a person on the phone.",
     body: "We host in Switzerland, patch security updates within 48 hours, and watch uptime around the clock. When something breaks, you call a person who knows your site.",
     deliverables: ["Swiss hosting & backups", "Security updates in 48h", "Uptime monitoring"],
   },
