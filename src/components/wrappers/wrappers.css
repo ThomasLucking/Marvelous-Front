@@ -126,4 +126,46 @@
       content: none;
     }
   }
+
+  /* ---- Drift (spec 13): the client logo strip --------------------------
+     The ONE smooth, linear animation on the site (ADR 0003). Everything else
+     is stepped (ADR 0001): do not copy this rule anywhere else.
+     The track holds the set twice, so -50% → 0 loops with no seam. */
+  .drift {
+    display: flex;
+    width: max-content;
+    animation: drift var(--motion-drift) linear infinite;
+  }
+
+  /* Pauses while anything inside its parent has focus, and on hover */
+  :focus-within > .drift {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    :hover > .drift {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Logos travel left → right: start shifted by one set, end at 0 */
+  @keyframes drift {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  /* Reduced motion: still; the strip scrolls sideways by hand */
+  @media (prefers-reduced-motion: reduce) {
+    .drift {
+      animation: none;
+    }
+
+    :has(> .drift) {
+      overflow-x: auto;
+    }
+  }
 }

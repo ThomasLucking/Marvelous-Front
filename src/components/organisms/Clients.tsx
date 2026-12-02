@@ -1,5 +1,6 @@
 import { Label, LogoPlaceholder } from "@/components/atoms";
 import { SectionHeading } from "@/components/molecules";
+import { Drift } from "@/components/wrappers";
 import { clients, clientsHeading, clientsNote, clientsRegionLabel } from "@/content/clients";
 
 function ClientSet({ hidden }: { hidden?: boolean }) {
@@ -16,7 +17,7 @@ function ClientSet({ hidden }: { hidden?: boolean }) {
 
 /**
  * Clients: a strip of 12 placeholder logos. The set is rendered twice in one
- * track (second copy aria-hidden) so Drift (spec 13) can loop it seamlessly.
+ * track (second copy aria-hidden) so Drift can loop it with no seam.
  */
 export function Clients() {
   return (
@@ -25,10 +26,10 @@ export function Clients() {
         <SectionHeading id="clients-title" title={clientsHeading.title} />
         {/* Focusable so keyboard users can pause the Drift */}
         <div className="clients__drift" role="region" aria-label={clientsRegionLabel} tabIndex={0}>
-          <div className="clients__track">
+          <Drift>
             <ClientSet />
             <ClientSet hidden />
-          </div>
+          </Drift>
         </div>
         <div className="clients__note">
           <Label>{clientsNote}</Label>
