@@ -10,27 +10,32 @@ Stack: React + Vite + Bun + Tailwind v4 + Motion. Tokens live as CSS variables i
 
 Components never reach past the semantic tier.
 
-```mermaid
-flowchart LR
-  subgraph P[Tier 1 · Primitive tokens]
-    direction TB
-    g["--ink-0 … --ink-15<br/>(16-step grey ramp)"]
-    s["--space-1 … --space-32<br/>(4px base)"]
-    f["--font-sans: Montserrat<br/>--font-serif: serif italic"]
-    d["--dur-80 / 120 / 600 / 2000"]
-  end
-  subgraph S[Tier 2 · Semantic tokens]
-    direction TB
-    c["--color-paper · --color-ink<br/>--color-ink-muted · --color-ink-faint<br/>--color-flash"]
-    t["--text-display … --text-label"]
-    m["--motion-flash · --motion-ghost-hold<br/>--motion-steps · --motion-page-turn"]
-  end
-  subgraph C[Tier 3 · Components]
-    direction TB
-    k["SectionHeading · LinkCta · Card<br/>ServiceRow · PageTurn · RefreshRegion"]
-  end
-  P --> S --> C
-  N["Night theme (later):<br/>re-maps Tier 2 only"] -.-> S
+```d2
+direction: right
+
+P: "Tier 1 · Primitive tokens" {
+  direction: down
+  g: "--ink-0 … --ink-15\n(16-step grey ramp)"
+  s: "--space-1 … --space-32\n(4px base)"
+  f: "--font-sans: Montserrat\n--font-serif: serif italic"
+  d: "--dur-80 / 120 / 600 / 2000"
+}
+
+S: "Tier 2 · Semantic tokens" {
+  direction: down
+  c: "--color-paper · --color-ink\n--color-ink-muted · --color-ink-faint\n--color-flash"
+  t: "--text-display … --text-label"
+  m: "--motion-flash · --motion-ghost-hold\n--motion-steps · --motion-page-turn"
+}
+
+C: "Tier 3 · Components" {
+  k: "SectionHeading · LinkCta · Card\nServiceRow · PageTurn · RefreshRegion"
+}
+
+N: "Night theme (later):\nre-maps Tier 2 only"
+
+P -> S -> C
+N -> S: {style.stroke-dash: 4}
 ```
 
 ## 2. Foundations
@@ -76,49 +81,81 @@ No colour exists. Everything else is off-limits to components.
 
 ## 3. Refresh lifecycle
 
-```mermaid
-stateDiagram-v2
-  [*] --> Blank
-  Blank --> Ghost: trigger (Wake / scroll-in / Page-turn tick)
-  Ghost --> Flash: layout outline in Ink-faint
-  Flash --> Drawn: --motion-flash (120ms grey)
-  Drawn --> Clearing: --motion-ghost-hold (600ms)
-  Clearing --> Settled: ghost cleared in --motion-steps
-  Settled --> Ghost: Page-turn only (next item)
-  Settled --> [*]
+```d2
+direction: down
 
-  note right of Blank
-    prefers-reduced-motion:
-    Blank → Settled instantly,
-    static Ghost kept, no Flash
-  end note
+start: "" {shape: circle; width: 20; style.fill: black}
+end: "" {shape: circle; width: 20; style.fill: black; style.double-border: true}
+
+start -> Blank
+Blank -> Ghost: "trigger (Wake / scroll-in / Page-turn tick)"
+Ghost -> Flash: "layout outline in Ink-faint"
+Flash -> Drawn: "--motion-flash (120ms grey)"
+Drawn -> Clearing: "--motion-ghost-hold (600ms)"
+Clearing -> Settled: "ghost cleared in --motion-steps"
+Settled -> Ghost: "Page-turn only (next item)"
+Settled -> end
+
+note: "prefers-reduced-motion:\nBlank → Settled instantly,\nstatic Ghost kept, no Flash" {
+  shape: page
+}
+note -- Blank: {style.stroke-dash: 4}
 ```
 
 Triggers, and nothing else:
 
-```mermaid
-flowchart LR
-  W[Page load] -->|once| R((Refresh))
-  V[Section enters viewport] -->|once per section| R
-  T[Page-turn tick, every 2s] -->|paused on hover/focus| R
-  H[Hover / focus / touch press] --> I[Invert: instant state, NOT a Refresh]
+```d2
+direction: right
+
+W: "Page load"
+V: "Section enters viewport"
+T: "Page-turn tick, every 2s"
+H: "Hover / focus / touch press"
+R: "Refresh" {shape: circle}
+I: "Invert: instant state, NOT a Refresh"
+
+W -> R: "once"
+V -> R: "once per section"
+T -> R: "paused on hover/focus"
+H -> I
 ```
 
 ## 4. Component map (front page)
 
-```mermaid
-flowchart TB
-  Page --> Header["Header<br/>nav · FR/EN"]
-  Page --> Hero["Hero<br/>display + Accent word · Dithered media"]
-  Page --> Services["Services<br/>6 × ServiceRow (01–06)"]
-  Page --> Projects["Projects<br/>6 × Card · LinkCta"]
-  Page --> Articles["Articles<br/>4 × Card (tag, author, read time)"]
-  Page --> Clients["Clients<br/>PageTurn of placeholder logos"]
-  Page --> Cta["CTA banner<br/>'Let's begin your *…* journey'"]
-  Page --> Footer["Footer<br/>address · contact · legal · socials"]
+```d2
+direction: down
 
-  Services & Projects & Articles & Clients & Cta -.wrapped in.-> RR[RefreshRegion]
-  Services & Projects & Articles -.headed by.-> SH[SectionHeading]
+Page
+
+Header: "Header\nnav · FR/EN"
+Hero: "Hero\ndisplay + Accent word · Dithered media"
+Services: "Services\n6 × ServiceRow (01–06)"
+Projects: "Projects\n6 × Card · LinkCta"
+Articles: "Articles\n4 × Card (tag, author, read time)"
+Clients: "Clients\nPageTurn of placeholder logos"
+Cta: "CTA banner\n'Let's begin your *…* journey'"
+Footer: "Footer\naddress · contact · legal · socials"
+
+Page -> Header
+Page -> Hero
+Page -> Services
+Page -> Projects
+Page -> Articles
+Page -> Clients
+Page -> Cta
+Page -> Footer
+
+RR: RefreshRegion
+SH: SectionHeading
+
+Services -> RR: "wrapped in" {style.stroke-dash: 4}
+Projects -> RR: "wrapped in" {style.stroke-dash: 4}
+Articles -> RR: "wrapped in" {style.stroke-dash: 4}
+Clients -> RR: "wrapped in" {style.stroke-dash: 4}
+Cta -> RR: "wrapped in" {style.stroke-dash: 4}
+Services -> SH: "headed by" {style.stroke-dash: 4}
+Projects -> SH: "headed by" {style.stroke-dash: 4}
+Articles -> SH: "headed by" {style.stroke-dash: 4}
 ```
 
 ## 5. Component states
