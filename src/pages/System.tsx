@@ -5,6 +5,7 @@ import {
   THEMES,
   TYPE_SCALE,
 } from "@/constants/themes";
+import { SystemAtoms } from "./SystemAtoms";
 
 function BlockTitle({ children }: { children: string }) {
   return <h3 className="type-label text-ink-muted">{children}</h3>;
@@ -89,6 +90,9 @@ function ThemeColumn({ id, name }: (typeof THEMES)[number]) {
           </li>
         </ul>
       </div>
+
+      <h2 className="type-h3 border-t border-ink-faint pt-6">Atoms</h2>
+      <SystemAtoms />
     </section>
   );
 }
