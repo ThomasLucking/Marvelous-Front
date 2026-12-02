@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Organisms, ported from pocs/v3/base.css §7–8 and pocs/v3/roles.css.
+   Semantic tokens only. Invert is instant (ADR 0001).
+   ========================================================================== */
+
+@layer components {
+  /* ---- Header (spec 08): 2px nav Role rule ------------------------------ */
+  .header {
+    padding-block: var(--gap-stack);
+    border-bottom: var(--rule-strong) solid var(--color-role-nav);
+  }
+
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-stack);
+  }
+
+  .brand {
+    font: var(--text-h3);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-stack);
+  }
+
+  .nav ul {
+    display: flex;
+    gap: var(--gap-inline);
+  }
+
+  .nav a,
+  .lang a {
+    display: inline-block;
+    padding: var(--gap-inline) var(--gap-stack-sm);
+    font: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .lang {
+    display: flex;
+    border: var(--rule) solid var(--color-role-nav);
+  }
+
+  /* Nav and FR/EN: nav Role fill + Bevel; the current language stays filled */
+  .nav a:is(:active, :focus-visible),
+  .lang a:is(:active, :focus-visible),
+  .lang a[aria-current] {
+    background: var(--color-role-nav);
+    color: var(--color-on-role-nav);
+    box-shadow: var(--shadow-bevel);
+  }
+
+  @media (hover: hover) {
+    .nav a:hover,
+    .lang a:hover {
+      background: var(--color-role-nav);
+      color: var(--color-on-role-nav);
+      box-shadow: var(--shadow-bevel);
+    }
+  }
+
+  /* Pressed: the Bevel flips. Last, so it wins over hover/focus. */
+  .nav a:active,
+  .lang a:active {
+    box-shadow: var(--shadow-bevel-pressed);
+  }
+
+  /* ---- Hero (spec 08): copy 7 columns, picture 5 ----------------------- */
+  .hero {
+    padding-block: var(--gap-stack-lg) 0;
+  }
+
+  .hero__copy {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-stack);
+    align-self: center;
+  }
+
+  .hero h1 {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .hero__lede {
+    max-width: 34em;
+    color: var(--color-ink-muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-stack-sm);
+  }
+
+  .hero__media {
+    grid-column: 8 / -1;
+    align-self: center;
+  }
+
+  /* Picture frame: Paper fill, 1px Ink border, 4:3 like the 480×360 canvas */
+  .hero__frame {
+    aspect-ratio: 4 / 3;
+    background: var(--color-paper);
+    border: var(--rule) solid var(--color-ink);
+  }
+
+  .hero__media figcaption {
+    margin-top: var(--gap-inline);
+  }
+
+  @media (max-width: 1023px) {
+    .hero__copy,
+    .hero__media {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .nav ul {
+      display: none;
+    }
+  }
+}

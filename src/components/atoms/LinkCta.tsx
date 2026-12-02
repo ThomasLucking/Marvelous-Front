@@ -9,20 +9,22 @@ type LinkCtaProps = {
   /** cta Role fill + Bevel; Inverts to an Ink block. */
   solid?: boolean;
   state?: ForcedState;
+  /** Gets a Ghost outline in the Wake refresh. */
+  ghost?: boolean;
 };
 
 /** Label text in a 2px Ink border with "→" after. Invert: cta Role fill + Bevel. */
-export function LinkCta({ children, href, solid, state }: LinkCtaProps) {
+export function LinkCta({ children, href, solid, state, ghost }: LinkCtaProps) {
   const classes = cn("link-cta", solid && "link-cta--solid");
   if (href === undefined) {
     return (
-      <span className={classes} data-state={state}>
+      <span className={classes} data-state={state} data-ghost={ghost || undefined}>
         {children}
       </span>
     );
   }
   return (
-    <a className={classes} href={href} data-state={state}>
+    <a className={classes} href={href} data-state={state} data-ghost={ghost || undefined}>
       {children}
     </a>
   );
