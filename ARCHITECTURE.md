@@ -74,6 +74,7 @@ planned:
 ├── templates/FrontPage.tsx  section order + grid, no copy
 ├── hooks/                   useRefresh, useReducedMotion, useInViewOnce, useTheme
 ├── content/                 static copy (FR/EN), services, projects, articles
+├── constants/               every module-level constant (lookup tables, class maps, magic numbers)
 └── pages/System.tsx         /system showcase: tokens, atoms, molecules, organisms
 ```
 
