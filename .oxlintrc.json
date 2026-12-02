@@ -1,8 +1,69 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
+  "jsPlugins": ["@shadcn/lint"],
+  "settings": {
+    "shadcn": {
+      "componentImports": [
+        "^@/components/(atoms|molecules|organisms|wrappers)(/|$)",
+        "^@/templates(/|$)"
+      ],
+      "note": "E-ink design system: docs/design-system.md (tokens, atomic levels). Motion: docs/adr/0001-eink-motion-model.md."
+    }
+  },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+
+    "shadcn/no-raw-colors": [
+      "error",
+      {
+        "allow": [],
+        "deny": ["*-white", "*-black"],
+        "message": "\"{{className}}\" is not an Ink shade. No colour exists: use a semantic token (paper, ink, ink-muted, ink-faint, flash). {{suggestions}}"
+      }
+    ],
+    "shadcn/no-arbitrary-values": [
+      "error",
+      {
+        "allow": ["layout"],
+        "message": "\"{{className}}\" is off-token. Use a semantic token or the 4px spacing scale: {{suggestions|see docs/design-system.md §2}}."
+      }
+    ],
+    "shadcn/no-inline-styles": [
+      "error",
+      {
+        "message": "Inline {{property|style}} is not allowed. Use semantic-token classes; motion goes through RefreshRegion / PageTurn (stepped, ADR 0001)."
+      }
+    ],
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "message": {
+          "motion": "No smooth motion on {{component}} (ADR 0001): no transition, tweens or easing. Wrap the organism in RefreshRegion instead.",
+          "color": "{{component}} owns its Ink. Hover/focus is an instant Invert inside the component, not a caller class.",
+          "default": "{{component}} owns its {{category}}. Use a variant ({{variants|none defined}}) or add one in the component's own level."
+        }
+      }
+    ],
+    "shadcn/require-static-classes": "error",
+    "shadcn/no-unknown-classes": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/require-static-classes": "off"
+      }
+    },
+    {
+      "files": ["src/components/atoms/**"],
+      "rules": {
+        "shadcn/no-restyle": "off"
+      }
+    }
+  ]
 }
