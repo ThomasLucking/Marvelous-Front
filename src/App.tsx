@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import { Header, Hero } from "@/components/organisms";
 import { FrontPage } from "@/templates/FrontPage";
 
 /** Stand-in for an organism until specs 08–10 build the real ones. */
@@ -23,8 +24,8 @@ function Placeholder({
 function App() {
   return (
     <FrontPage
-      header={<Placeholder as="header" label="Header" />}
-      hero={<Placeholder label="Hero" />}
+      header={<Header />}
+      hero={<Hero />}
       services={<Placeholder label="Services" />}
       projects={<Placeholder label="Projects" />}
       articles={<Placeholder label="Articles" />}
