@@ -2,17 +2,17 @@
 
 Vocabulary: see [`CONTEXT.md`](./CONTEXT.md). Why motion works this way: [ADR 0001](./adr/0001-eink-motion-model.md), amended by [ADR 0003](./adr/0003-wake-only-refresh-scanline-drift.md). Why there is colour: [ADR 0002](./adr/0002-colour-by-role.md).
 
-**Reference build:** the POC v3 Control, `pocs/v3/` with no `?v=` (serve it and compare). Where this spec and the reference disagree, fix the spec or the reference, never ship the difference.
+**Reference build:** the POC v3 Control, `pocs/v3/` with no `?v=` (serve it and compare). Where this spec and the reference disagree, the reference wins and this spec gets fixed, unless the reference breaks a hard rule in `CLAUDE.md`: then the rule wins. Order: hard rules > reference > spec.
 
-Stack: React + Vite + Bun + Tailwind v4 + Motion. Tokens live as CSS variables in `tokens.css` (Tailwind `@theme`).
+Stack: React + Vite + Bun + Tailwind v4 + Motion. Tokens live as CSS variables in `src/styles/tokens.css`; `src/index.css` maps the semantic ones into Tailwind `@theme`.
 
 Structure follows **Atomic design** (Brad Frost): small parts combine into bigger ones.
 
 | Level | Plain meaning | Here |
 |---|---|---|
 | **Design tokens** | Named raw values (a colour, a size, a duration) | `--piece-t`, `--color-role-service`, `--motion-flash` |
-| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, LogoPlaceholder, Grain, Label, SkipLink |
-| **Molecules** | A few atoms working as one unit | SectionHeading, Card, ServiceRow |
+| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink |
+| **Molecules** | A few atoms working as one unit | SectionHeading, Card, ServiceRow, ThemeSwitch |
 | **Organisms** | A full page section built from molecules | Hero, Services, Footer |
 | **Templates** | The page skeleton: which organisms, in what order | Front page layout |
 | **Pages** | A template filled with real content | The front page itself |
@@ -46,11 +46,11 @@ S: "Semantic tokens\n(raw values given a job)" {
 TH: "Themes\nBauhaus Light (default) · Arcade · Cartridge\nre-map primitives only"
 
 A: "Atoms\n(smallest UI pieces)" {
-  k: "LinkCta · AccentWord · Grain\nGeometricArt · LogoPlaceholder · FallingBlocks"
+  k: "LinkCta · AccentWord · Grain · Label\nGeometricArt · LogoPlaceholder · FallingBlocks\nSkipLink"
 }
 
 M: "Molecules\n(atoms grouped into one unit)" {
-  k: "SectionHeading · Card · ServiceRow"
+  k: "SectionHeading · Card · ServiceRow\nThemeSwitch"
 }
 
 O: "Organisms\n(full page sections)" {
@@ -229,7 +229,7 @@ direction: down
 
 Page: "Front page (Template)\nthe page skeleton"
 
-Header: "Header\ntop bar: nav · FR/EN switch · nav Role rule"
+Header: "Header\ntop bar: nav · FR/EN switch · Theme switch · nav Role rule"
 Hero: "Hero\nbig headline + Accent word · Falling blocks"
 Services: "Services\n6 × ServiceRow card (01–06), expandable"
 Projects: "Projects\n6 × Card with Geometric art · LinkCta"

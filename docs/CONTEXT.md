@@ -71,7 +71,7 @@ The Refresh of the Header and Hero on first load, and the only Refresh on the pa
 _Avoid_: Intro animation, splash
 
 **Ghosting**:
-A faint Ink-faint trace left on Paper around a Refresh. For a section it is the outline of its own layout (shown before the flash, cleared shortly after in Stepped motion); for a Page-turn it is the previous item.
+A faint Ink-faint trace left on Paper around a Refresh. In the Wake refresh it is the outline of the Header and Hero layout (shown before the flash, cleared shortly after in Stepped motion); in Falling blocks it is the cells a piece just left, for one tick.
 _Avoid_: Afterimage, trail, echo
 
 **Page-turn**:

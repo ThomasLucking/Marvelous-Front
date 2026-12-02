@@ -51,7 +51,7 @@ Drift is the one smooth motion in v2: a deliberate, strip-only exception to [ADR
 
 Same as v2 (markup, Variants A/B/C, Wake refresh, Scanline draw, Drift). What changes is colour: Ink shades plus 7 piece colours, each given one element role. This broke the old hard rule 1 (no colour) on purpose, and won: ADR 0002 replaces that rule.
 
-- `base.css` is v2's with two fixes: `:hover` only applies under `@media (hover: hover)` (a tap no longer leaves a fill stuck on), and Ghost hides bevels and the canvas too. `tokens.css` sets the 5 Ink primitives (`--ink-0/3/7/11/15`), the 7 `--piece-*` colours, `--color-role-*`, `--shadow-bevel` and `--shadow-bevel-pressed`. `roles.css` applies the roles: every role fill carries the bevel, `:active` flips it to the pressed bevel, Ink fills have none.
+- `base.css` is v2's with two fixes: `:hover` only applies under `@media (hover: hover)` (a tap no longer leaves a fill stuck on), and Ghost hides bevels and the canvas too. `tokens.css` sets the 6 Ink primitives (`--ink-0/1/3/7/11/15`), the 7 `--piece-*` colours, `--color-role-*`, `--shadow-bevel` and `--shadow-bevel-pressed`. `roles.css` applies the roles: every role fill carries the bevel, `:active` flips it to the pressed bevel, Ink fills have none.
 - Themes: default Bauhaus Light, `?theme=arcade` (high-contrast dark), `?theme=cartridge` (softened dark). Combines with `?v=`. The hero-1bit image still has a build-time dithered copy per theme in `media/<theme>/`.
 
 | Role | Piece | Used on |
@@ -74,4 +74,4 @@ Role colours are fills, rules and large type only; small text always sits on a f
 
 ## Picking a winner
 
-A winning Variant's tokens move into `src/index.css`. If it changes a documented rule (for example dropping the Refresh flash), update `design-system.md` and `CONTEXT.md` and add an ADR. Done for v3 on 2026-12-02 (ADR 0002, ADR 0003); moving the tokens into `src/` is still to do.
+A winning Variant's tokens move into `src/styles/tokens.css`. If it changes a documented rule (for example dropping the Refresh flash), update `design-system.md` and `CONTEXT.md` and add an ADR. Done for v3 on 2026-12-02 (ADR 0002, ADR 0003); the tokens moved into `src/` in spec 01.

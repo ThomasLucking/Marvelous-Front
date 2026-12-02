@@ -9,7 +9,7 @@
 **Build:**
 - `src/hooks/useReducedMotion.ts` (live: reacts when the setting changes).
 - `src/hooks/useRefresh.ts`: the state machine. Reads `--motion-flash`, `--motion-ghost-hold`, `--motion-steps` from CSS at run time.
-- `src/components/wrappers/WakeRefresh.tsx`: draws nothing, sets `data-state` on what it wraps, exposes "reached Drawn" (for 12).
+- `src/components/wrappers/WakeRefresh.tsx`: draws nothing, sets `data-state` on what it wraps.
 
 **Timeline** (flash = 120ms):
 
@@ -18,7 +18,7 @@
 | Blank | until JS runs | hidden (only when JS is on: no JS = drawn) |
 | Ghost | 1 × flash | all colour/border/bevel transparent, canvas hidden, Ink-faint outline on marked elements |
 | Flash | 1 × flash | mid-grey `--color-flash` cover over the region |
-| Drawn | ghost-hold (600ms) | content visible, outlines still on. Pictures start Scanline draw |
+| Drawn | ghost-hold (600ms) | content visible, outlines still on |
 | Clearing | steps × flash | outlines drop out in 3 jumps (`steps()`) |
 | Settled | — | static |
 

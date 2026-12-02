@@ -58,12 +58,10 @@
   --font-jersey: "Jersey 10", ui-monospace, monospace;
 
   /* Durations */
-  --dur-80: 80ms;
   --dur-120: 120ms;
   --dur-200: 200ms;
   --dur-600: 600ms;
   --dur-640: 640ms;
-  --dur-2000: 2000ms;
   --dur-45000: 45000ms;
 
   /* Static panel noise: grey-only, alpha from fractal noise */

@@ -12,7 +12,6 @@
 
 **Rules:**
 - Three values only: none (Bauhaus Light), `arcade`, `cartridge`.
-- The control is a Role element like any other: nav Role, instant Invert.
 - Dithered media per Theme only matters once photos exist (the page has none now; skip).
 
 **Done when:**
