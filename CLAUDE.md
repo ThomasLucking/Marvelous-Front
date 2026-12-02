@@ -38,6 +38,7 @@ Import alias: `@/` → `src/`.
 ## Git workflow
 
 - **Doc changes go on their own branch.** Before the first edit to `docs/`, `CLAUDE.md` or `ARCHITECTURE.md`, run `git switch -c docs/<short-topic>` from `main` (skip if already on a fitting `docs/` branch). The owner reviews the branch diff against `main`.
+- **Each spec gets its own branch.** When asked to implement a spec, first run `git switch -c feat/<spec-file-name>` from `main` (e.g. `specs/01-tokens-themes-fonts.md` → `feat/01-tokens-themes-fonts`). Skip if already on that branch.
 - Commit or push only when asked.
 
 ## Current state
