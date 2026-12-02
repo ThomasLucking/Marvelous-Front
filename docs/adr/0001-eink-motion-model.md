@@ -1,0 +1,14 @@
+# Motion follows e-ink physics, not smooth easing
+
+All motion is Stepped motion. Content appears through a Refresh (a ~120ms grey Refresh flash, then Ghosting that clears in steps) and never through smooth tweens or springs. Refreshes happen only on the Wake refresh, when a section first scrolls into view, and on each Page-turn step. We chose this because the page imitates an e-ink display, and smooth easing on an e-ink look feels wrong. Motion is used only for stepped keyframes and Refresh timing.
+
+## Considered Options
+
+- **E-ink look, smooth motion**: rejected because it breaks the e-ink metaphor at the first scroll.
+- **Full black inversion flash**: rejected because a large high-contrast flash is a photosensitivity risk and tiring, so we use a mid-grey flash.
+- **Refresh on hover**: rejected because too many flashes are tiring. Hover and focus use an instant Invert instead.
+
+## Consequences
+
+- With `prefers-reduced-motion`, the page drops the flash and all movement and shows content with instant swaps. Static Ghosting stays.
+- A contributor who adds a smooth `transition` or spring is breaking this decision, not polishing the page.
