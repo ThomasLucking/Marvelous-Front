@@ -2,7 +2,7 @@
 
 Vocabulary: see [`CONTEXT.md`](./CONTEXT.md). Why motion works this way: [ADR 0001](./adr/0001-eink-motion-model.md), amended by [ADR 0003](./adr/0003-wake-only-refresh-scanline-drift.md). Why there is colour: [ADR 0002](./adr/0002-colour-by-role.md).
 
-**Reference build:** the POC v3 Control, `pocs-v3/` with no `?v=` (serve it and compare). Where this spec and the reference disagree, fix the spec or the reference, never ship the difference.
+**Reference build:** the POC v3 Control, `pocs/v3/` with no `?v=` (serve it and compare). Where this spec and the reference disagree, fix the spec or the reference, never ship the difference.
 
 Stack: React + Vite + Bun + Tailwind v4 + Motion. Tokens live as CSS variables in `tokens.css` (Tailwind `@theme`).
 

@@ -1,9 +1,9 @@
 // Build-time Dithered media for the POC (CLAUDE.md hard rule 6).
 // Draws procedural greyscale scenes, then reduces each to 4 Ink greys with an
-// 8x8 Bayer ordered dither and writes RGBA PNGs to poc/media/.
+// 8x8 Bayer ordered dither and writes RGBA PNGs to pocs/v1/media/.
 // The lightest grey is written as transparent so Paper and Grain show through.
 //
-// Run: bun poc/scripts/dither.ts
+// Run: bun pocs/v1/scripts/dither.ts
 
 import { deflateSync } from "node:zlib";
 import { mkdirSync, writeFileSync } from "node:fs";

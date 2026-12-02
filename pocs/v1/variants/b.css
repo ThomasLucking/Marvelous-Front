@@ -1,0 +1,41 @@
+/* Variant B: Device (high e-ink).
+   Spec Flash with a longer Ghosting hold and more steps. The Hero and the
+   Clients strip are 1-bit: Ink or Paper only, no greys, and their Ghosting and
+   Flash are dither patterns. Project and article images stay 4-grey. */
+
+:root {
+  --dur-1400: 1400ms;
+  --motion-ghost-hold: var(--dur-1400);
+  --motion-steps: 5;
+
+  /* 1px checkerboard = 50% Ink, the 1-bit way to draw a grey */
+  --dither-50: repeating-conic-gradient(var(--color-ink) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+/* ---- 1-bit regions: Hero + Clients strip -------------------------------- */
+.hero,
+.clients {
+  --color-ink-muted: var(--color-ink);
+  --color-ink-faint: var(--color-ink);
+}
+
+.hero .dithered img {
+  content: url("../media/hero-1bit.png");
+}
+
+/* Dither-pattern Ghosting: dotted Ink outline instead of a faint grey line */
+:is(.hero, .clients):is([data-state="ghost"], [data-state="flash"], [data-state="drawn"], [data-state="clearing"]) [data-ghost] {
+  outline-style: dotted;
+}
+
+/* Page-turn Ghosting: the previous logo drawn through a checkerboard mask */
+.clients__slot .logo--ghost,
+.clients [data-state="ghost"] .logo--ghost {
+  color: var(--color-ink) !important;
+  mask: repeating-conic-gradient(var(--color-ink) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+/* Dithered Flash in 1-bit regions (no mid-grey available) */
+:is(.hero, .clients, .clients__slot)[data-state="flash"]::after {
+  background: var(--dither-50);
+}

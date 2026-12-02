@@ -4,7 +4,7 @@ A static, single-page React app. No backend, no router beyond the `/system` chec
 
 Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-system.md`](docs/design-system.md). Decisions: [ADR 0001](docs/adr/0001-eink-motion-model.md) (stepped motion), [ADR 0002](docs/adr/0002-colour-by-role.md) (colour by Role, 3 Themes), [ADR 0003](docs/adr/0003-wake-only-refresh-scanline-drift.md) (Wake-only Refresh, Scanline draw, Drift, Falling blocks).
 
-**Reference build:** `pocs-v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
+**Reference build:** `pocs/v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
 
 > **Status:** only the scaffold exists today (`main.tsx`, a placeholder `App.tsx`, shadcn `button.tsx`). Everything marked _planned_ below is the target layout derived from the design system.
 
@@ -145,8 +145,8 @@ App
 
 ## 6. Known gaps (scaffold → target)
 
-1. `src/index.css` holds default shadcn tokens (oklch, `.dark`, chart/sidebar colours). Replace with the v3 tokens: `pocs-v3/tokens.css` (Themes, Pieces, Roles) on top of the spacing, type and motion tokens in `pocs-v3/base.css`.
-2. Font is Geist; the spec calls for Montserrat, Instrument Serif italic (Accent word) and Jersey 10 (numerals, self-hosted from `pocs-v3/fonts/` with its OFL licence).
+1. `src/index.css` holds default shadcn tokens (oklch, `.dark`, chart/sidebar colours). Replace with the v3 tokens: `pocs/v3/tokens.css` (Themes, Pieces, Roles) on top of the spacing, type and motion tokens in `pocs/v3/base.css`.
+2. Font is Geist; the spec calls for Montserrat, Instrument Serif italic (Accent word) and Jersey 10 (numerals, self-hosted from `pocs/v3/fonts/` with its OFL licence).
 3. No Theme switch yet: the POC uses `?theme=`; the app needs a control that sets `data-theme`.
 4. No dither step in the build yet (only needed once photos are added).
 5. No GitHub Pages deploy config (`base` in `vite.config.ts`, workflow).

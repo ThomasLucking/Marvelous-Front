@@ -1,9 +1,9 @@
 // Build-time Dithered media for the POC (CLAUDE.md hard rule 6).
 // Draws procedural greyscale scenes, then reduces each to 4 Ink greys with an
-// 8x8 Bayer ordered dither and writes RGBA PNGs to pocs-v3/media/.
+// 8x8 Bayer ordered dither and writes RGBA PNGs to pocs/v1/media/.
 // The lightest grey is written as transparent so Paper and Grain show through.
 //
-// Run: bun pocs-v3/scripts/dither.ts
+// Run: bun pocs/v1/scripts/dither.ts
 
 import { deflateSync } from "node:zlib";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -11,13 +11,13 @@ import { join } from "node:path";
 
 const OUT = join(import.meta.dir, "..", "media");
 
-// Tetromino: Paper (transparent), #9c978b, #545149, Ink.
+// 4-grey palette, picked from the 16-step Ink ramp (base.css): ink-0 (transparent), ink-5, ink-10, ink-15.
 type Rgba = [number, number, number, number];
 const PALETTE: Rgba[] = [
-  [0xf2, 0xf0, 0xea, 0],
-  [0x9c, 0x97, 0x8b, 255],
-  [0x54, 0x51, 0x49, 255],
-  [0x14, 0x14, 0x14, 255],
+  [0xed, 0xeb, 0xe6, 0],
+  [0xa4, 0xa2, 0x9f, 255],
+  [0x5a, 0x5a, 0x58, 255],
+  [0x11, 0x11, 0x11, 255],
 ];
 
 // 1-bit palette (Variant B "Device"): Paper (transparent) and Ink only.

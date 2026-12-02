@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A single agency front page (section layout modelled on marvelous.digital/en, own brand) rendered as an **e-ink display**: Paper, Ink and seven Piece colours (one Role each), moving like an e-ink panel. The spec is the POC v3 Control in `pocs-v3/`, with three Themes.
+A single agency front page (section layout modelled on marvelous.digital/en, own brand) rendered as an **e-ink display**: Paper, Ink and seven Piece colours (one Role each), moving like an e-ink panel. The spec is the POC v3 Control in `pocs/v3/`, with three Themes.
 
 ## Read first
 
@@ -8,7 +8,8 @@ A single agency front page (section layout modelled on marvelous.digital/en, own
 - [`docs/design-system.md`](docs/design-system.md): design tokens, atomic levels (atoms → molecules → organisms → template → page), Refresh lifecycle.
 - [`docs/adr/`](docs/adr/): 0001 why motion is stepped · 0002 colour by Role and the three Themes · 0003 Wake-only Refresh, Scanline draw, Drift, Falling blocks.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): how the app is laid out.
-- [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`poc/`, `pocs-v2/`, `pocs-v3/`). **`pocs-v3/` with no `?v=` is the reference build**: port from it.
+- [`specs/`](specs/README.md): the port cut into 15 numbered specs, in build order. Work one spec at a time; its "Done when" list is the check.
+- [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`pocs/v1/`, `pocs/v2/`, `pocs/v3/`). **`pocs/v3/` with no `?v=` is the reference build**: port from it.
 
 ## Stack
 
@@ -41,4 +42,4 @@ Import alias: `@/` → `src/`.
 
 ## Current state
 
-Scaffold only: `src/App.tsx` is a placeholder, `src/index.css` still holds the default shadcn tokens and Geist font. The v3 design (tokens, three Themes, fonts) is decided and lives in `pocs-v3/`; it is not in `src/` yet (see ARCHITECTURE.md §6).
+Scaffold only: `src/App.tsx` is a placeholder, `src/index.css` still holds the default shadcn tokens and Geist font. The v3 design (tokens, three Themes, fonts) is decided and lives in `pocs/v3/`; it is not in `src/` yet (see ARCHITECTURE.md §6).
