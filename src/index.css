@@ -8,6 +8,7 @@
 @import "./components/atoms/atoms.css";
 @import "./components/molecules/molecules.css";
 @import "./components/organisms/organisms.css";
+@import "./components/wrappers/wrappers.css";
 
 /* Tailwind reads the semantic tokens only. Each default namespace is reset
    first, so palette colours (bg-red-500), stock fonts and rounded corners
