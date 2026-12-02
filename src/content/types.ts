@@ -24,3 +24,13 @@ export type ClientLogo = {
   /** Decorative glyph before the name (aria-hidden). */
   mark?: string;
 };
+
+/** One service in the Services section (spec 07). */
+export type Service = {
+  num: string;
+  title: string;
+  /** Bold first line of the open panel. */
+  lead: string;
+  body: string;
+  deliverables: string[];
+};

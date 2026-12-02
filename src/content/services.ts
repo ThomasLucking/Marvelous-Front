@@ -1,4 +1,4 @@
-import type { Accented } from "./types";
+import type { Accented, Service } from "./types";
 
 /** Services section copy (pocs/v3/index.html, #services). */
 
@@ -9,14 +9,6 @@ export const servicesHeading = {
 };
 
 export const deliverablesLabel = "What you get";
-
-export type Service = {
-  num: string;
-  title: string;
-  lead: string;
-  body: string;
-  deliverables: string[];
-};
 
 export const services: Service[] = [
   {

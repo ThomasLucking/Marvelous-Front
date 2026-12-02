@@ -1,13 +1,8 @@
 import { useId } from "react";
 import { Label, type ForcedState } from "@/components/atoms";
+import type { Service } from "@/content/types";
 
-type ServiceRowProps = {
-  num: string;
-  title: string;
-  /** Bold first line of the open panel. */
-  lead: string;
-  body: string;
-  deliverables: string[];
+type ServiceRowProps = Service & {
   /** The "What you get" Label that names the deliverables list. */
   deliverablesLabel: string;
   /** Start open. Several rows can be open at once. */
