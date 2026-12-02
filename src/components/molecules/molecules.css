@@ -119,4 +119,161 @@
   .card:is(:active, [data-state="active"]) {
     box-shadow: var(--shadow-bevel-pressed);
   }
+
+  /* ---- ServiceRow (spec 07): native details/summary, opens instantly ----
+     Closed: number · title · round toggle. Open: lead + body on the left,
+     "What you get" list on the right, both under the title. */
+  .service-row {
+    --service-num-col: 3.5rem;
+    --service-pad: clamp(var(--gap-stack-sm), 2vw, var(--gap-stack));
+    background: var(--color-surface);
+    border: var(--rule) solid var(--color-ink-faint);
+  }
+
+  .service-row > summary {
+    display: grid;
+    grid-template-columns: var(--service-num-col) minmax(0, 1fr) auto;
+    gap: var(--gap-grid);
+    align-items: center;
+    padding: var(--service-pad);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .service-row > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Jersey 10's figures sit small next to Montserrat: a size of their own */
+  .service-row__num {
+    font-family: var(--font-numeral);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-role-service);
+  }
+
+  .service-row__title {
+    font: var(--text-service);
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* The page's one circle */
+  .service-row__toggle {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    /* Transparent edge: forced-colours mode drops the fill but still draws the circle */
+    border: var(--rule) solid transparent;
+    background: var(--color-role-service);
+    color: var(--color-on-role-service);
+    box-shadow: var(--shadow-bevel);
+    font: 600 1.375rem / 1 var(--font-sans);
+  }
+
+  .service-row__toggle::before {
+    content: "+";
+  }
+
+  .service-row[open] .service-row__toggle::before {
+    content: "−";
+  }
+
+  /* Hover/focus/press: instant Invert of the toggle to Ink, the card stays put */
+  .service-row > summary:is(:active, :focus-visible, [data-state]) .service-row__toggle {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: none;
+  }
+
+  .service-row > summary:is(:focus-visible, [data-state="focus"]) {
+    outline: var(--focus-ring) solid var(--color-role-nav);
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  .service-row:has(> summary[data-state="hover"]) {
+    border-color: var(--color-role-service);
+  }
+
+  @media (hover: hover) {
+    .service-row > summary:hover .service-row__toggle {
+      background: var(--color-ink);
+      color: var(--color-paper);
+      box-shadow: none;
+    }
+
+    .service-row:has(> summary:hover) {
+      border-color: var(--color-role-service);
+    }
+  }
+
+  /* Pressed: the Bevel flips. After hover/focus so it wins. */
+  .service-row > summary:is(:active, [data-state="active"]) .service-row__toggle {
+    box-shadow: var(--shadow-bevel-pressed);
+  }
+
+  .service-row__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap-stack);
+    padding: 0 var(--service-pad) var(--service-pad)
+      calc(var(--service-pad) + var(--service-num-col) + var(--gap-grid));
+  }
+
+  .service-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-stack-sm);
+  }
+
+  .service-row__lead {
+    font: 600 clamp(1.125rem, 1rem + 0.4vw, 1.375rem) / 1.35 var(--font-sans);
+    max-width: 24em;
+  }
+
+  .service-row__body p:not(.service-row__lead) {
+    color: var(--color-ink-muted);
+    max-width: 36em;
+  }
+
+  .service-row__get .label {
+    padding-bottom: var(--gap-stack-sm);
+    border-bottom: var(--rule) solid var(--color-ink-faint);
+  }
+
+  .service-row__deliverables li {
+    display: flex;
+    gap: var(--gap-stack-sm);
+    padding-block: var(--gap-stack-sm);
+    border-bottom: var(--rule) solid var(--color-ink-faint);
+    font: 600 1rem / 1.4 var(--font-sans);
+  }
+
+  .service-row__deliverables li::before {
+    content: "→";
+    color: var(--color-role-service);
+  }
+
+  @media (max-width: 1023px) {
+    .service-row__panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap-stack);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .service-row {
+      --service-num-col: 2.5rem;
+    }
+
+    .service-row__toggle {
+      width: 2.5rem;
+    }
+
+    .service-row__panel {
+      padding-left: var(--service-pad);
+    }
+  }
 }
