@@ -1,39 +1,36 @@
+import { useId } from "react";
 import { Label, LinkCta } from "@/components/atoms";
 import { Card, SectionHeading, ServiceRow } from "@/components/molecules";
 import { FORCED_STATES } from "@/constants/system";
 import { articleMeta, articles, articlesHeading } from "@/content/articles";
-import { projectCta, projectMeta, projects, projectsHeading } from "@/content/projects";
+import {
+  projectCta,
+  projectMeta,
+  projects,
+  projectsHeading,
+} from "@/content/projects";
 import { deliverablesLabel, services } from "@/content/services";
 import { Block } from "./SystemAtoms";
 
-const project = projects[0];
-const article = articles[0];
-const [service, openService] = services;
-
 /** Specs 06–07: SectionHeading, Card and ServiceRow in every state. */
 export function SystemMolecules() {
+  const project = projects[0];
+  const article = articles[0];
+  const [service, openService] = services;
+
   return (
     <>
       <Block title="SectionHeading + LinkCta / Label">
-        <div className="flex flex-col gap-8">
-          <SectionHeading
-            id="system-projects-title"
-            title={projectsHeading.title}
-            aside={<LinkCta href={projectsHeading.link.href}>{projectsHeading.link.label}</LinkCta>}
-          />
-          <SectionHeading
-            id="system-articles-title"
-            title={articlesHeading.title}
-            aside={<Label as="span">{articlesHeading.link.label}</Label>}
-          />
-        </div>
+        <SectionHeadingDemo />
       </Block>
 
       <Block title="Card project (J)">
         <ul className="grid grid-cols-2 gap-8 p-3">
           {FORCED_STATES.map((state) => (
             <li key={state ?? "live"} className="flex flex-col gap-4">
-              <code className="type-small text-ink-muted">{state ?? "live"}</code>
+              <code className="type-small text-ink-muted">
+                {state ?? "live"}
+              </code>
               <Card
                 role="project"
                 href="#"
@@ -53,7 +50,9 @@ export function SystemMolecules() {
         <ul className="grid grid-cols-2 gap-8 p-3">
           {FORCED_STATES.map((state) => (
             <li key={state ?? "live"} className="flex flex-col gap-4">
-              <code className="type-small text-ink-muted">{state ?? "live"}</code>
+              <code className="type-small text-ink-muted">
+                {state ?? "live"}
+              </code>
               <Card
                 role="article"
                 href="#"
@@ -83,5 +82,28 @@ export function SystemMolecules() {
         </ul>
       </Block>
     </>
+  );
+}
+
+function SectionHeadingDemo() {
+  const id = useId();
+
+  return (
+    <div className="flex flex-col gap-8">
+      <SectionHeading
+        id={`${id}-projects`}
+        title={projectsHeading.title}
+        aside={
+          <LinkCta href={projectsHeading.link.href}>
+            {projectsHeading.link.label}
+          </LinkCta>
+        }
+      />
+      <SectionHeading
+        id={`${id}-articles`}
+        title={articlesHeading.title}
+        aside={<Label as="span">{articlesHeading.link.label}</Label>}
+      />
+    </div>
   );
 }
