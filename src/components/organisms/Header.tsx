@@ -1,13 +1,15 @@
 import { AccentWord, SkipLink } from "@/components/atoms";
+import { ThemeSwitch } from "@/components/molecules";
 import { WakeRefresh } from "@/components/wrappers";
 import { header, skipLink } from "@/content/site";
 
 /**
- * Top bar: skip link, brand "Margin.", nav to the section anchors, FR/EN group.
+ * Top bar: skip link, brand "Margin.", nav to the section anchors, FR/EN group, Theme switch.
  * `data-ghost` marks what gets a Ghost outline in the Wake refresh.
  */
 export function Header() {
-  const { brand, navLabel, nav, languageLabel, languages } = header;
+  const { brand, navLabel, nav, languageLabel, languages, themeLabel, themes } =
+    header;
   return (
     <>
       <SkipLink {...skipLink} />
@@ -44,6 +46,7 @@ export function Header() {
                   </a>
                 ))}
               </div>
+              <ThemeSwitch label={themeLabel} themes={themes} />
             </nav>
           </div>
         </header>

@@ -276,4 +276,42 @@
       padding-left: var(--service-pad);
     }
   }
+
+  /* ---- ThemeSwitch (spec 16): copies the FR/EN group, nav Role --------- */
+  .theme-switch {
+    display: flex;
+    flex-wrap: nowrap;
+    border: var(--rule) solid var(--color-role-nav);
+  }
+
+  .theme-switch button {
+    min-height: 44px;
+    padding: var(--gap-inline) var(--gap-stack-sm);
+    font: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Checked, focus, press: nav Role fill + Bevel, instant */
+  .theme-switch button:is([aria-checked="true"], :active, :focus-visible, [data-state]) {
+    background: var(--color-role-nav);
+    color: var(--color-on-role-nav);
+    box-shadow: var(--shadow-bevel);
+  }
+
+  @media (hover: hover) {
+    .theme-switch button:hover {
+      background: var(--color-role-nav);
+      color: var(--color-on-role-nav);
+      box-shadow: var(--shadow-bevel);
+    }
+  }
+
+  /* Pressed: the Bevel flips. Last, so it wins over hover/focus. */
+  .theme-switch button:is(:active, [data-state="active"]) {
+    box-shadow: var(--shadow-bevel-pressed);
+  }
 }
