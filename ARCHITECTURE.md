@@ -6,7 +6,7 @@ Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-sy
 
 **Reference build:** `pocs/v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
 
-> **Status:** the static page is built spec by spec ([`specs/`](specs/README.md)); specs 01–09 are on `main`. Everything marked _planned_ below does not exist yet.
+> **Status:** the static page is built spec by spec ([`specs/`](specs/README.md)); specs 01–09 are on `main`, 10–16 are open PRs. Everything marked _planned_ below is not on `main` yet.
 
 ---
 

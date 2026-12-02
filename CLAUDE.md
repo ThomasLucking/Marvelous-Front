@@ -44,4 +44,4 @@ Import alias: `@/` → `src/`.
 
 ## Current state
 
-Specs 01–09 are on `main`: tokens, Themes and fonts (`src/styles/tokens.css`), the `/system` page, the template, the atoms, the molecules, and the Header, Hero, Services, Projects and Articles sections, all static. Spec 10 (Clients, CTA banner, Footer) is on its own branch. Motion (11–14) and ship (15–16) are not started (see ARCHITECTURE.md §6).
+Specs 01–09 are on `main`: tokens, Themes and fonts (`src/styles/tokens.css`), the `/system` page, the template, the atoms, the molecules, and the Header, Hero, Services, Projects and Articles sections, all static. Specs 10–16 are open PRs (#36–#43), one per spec: the last sections, motion (11–14) and ship (15–16). §6 of ARCHITECTURE.md lists what `main` still lacks.
