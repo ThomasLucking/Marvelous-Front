@@ -1,0 +1,18 @@
+/** A heading with one Accent word: `${before}<AccentWord>${accent}</AccentWord>${after}`. */
+export type Accented = { before: string; accent: string; after: string };
+
+export type Link = { label: string; href: string };
+
+/**
+ * One Geometric art shape (spec 05). x, y, w, h are % of the art box;
+ * h defaults to a square. `color` N maps to --color-shape-N, never a colour value.
+ */
+export type Shape = {
+  kind: "rect" | "circle" | "half" | "quarter" | "triangle" | "diamond" | "ring";
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  color: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  rot?: number;
+};
