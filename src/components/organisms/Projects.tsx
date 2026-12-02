@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { LinkCta } from "@/components/atoms";
 import { Card, SectionHeading } from "@/components/molecules";
+import { ScanlineDraw } from "@/components/wrappers";
 import { projectCta, projectMeta, projects, projectsHeading } from "@/content/projects";
 
 /** Projects: SectionHeading + "All projects", then 6 project Cards (3 / 2 / 1 columns). */
@@ -22,6 +23,7 @@ export function Projects() {
             href={p.href}
             title={p.title}
             meta={projectMeta(p)}
+            artWrapper={ScanlineDraw}
             art={p.art}
             tags={p.tags}
             cta={projectCta}

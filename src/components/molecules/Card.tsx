@@ -1,3 +1,4 @@
+import type { ComponentType, ReactNode } from "react";
 import { GeometricArt, Label, LinkCta, type ForcedState } from "@/components/atoms";
 import type { Shape } from "@/content/types";
 
@@ -9,6 +10,8 @@ type CardBase = {
   art: Shape[];
   /** /system only: forces an Invert state. */
   state?: ForcedState;
+  /** Behaviour wrapper around the picture, passed in by the organism (e.g. ScanlineDraw). */
+  artWrapper?: ComponentType<{ children: ReactNode }>;
 };
 
 type ProjectCard = CardBase & {
@@ -26,15 +29,21 @@ type ArticleCard = CardBase & {
 
 export type CardProps = ProjectCard | ArticleCard;
 
+function Plain({ children }: { children: ReactNode }) {
+  return children;
+}
+
 /**
  * One link holding Geometric art, meta and an h3 title.
  * The role sets the Role colour of the tags and the Invert fill: project → J, article → S.
  */
 export function Card(props: CardProps) {
-  const { href, title, meta, art, role, state } = props;
+  const { href, title, meta, art, role, state, artWrapper: ArtWrapper = Plain } = props;
   return (
     <a className="card" href={href} data-role={role} data-state={state}>
-      <GeometricArt ratio={role === "project" ? "4/3" : "8/5"} shapes={art} />
+      <ArtWrapper>
+        <GeometricArt ratio={role === "project" ? "4/3" : "8/5"} shapes={art} />
+      </ArtWrapper>
       {role === "project" ? (
         <>
           <p className="card__meta">{meta}</p>
