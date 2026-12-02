@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Molecules (spec 06), ported from pocs/v3/base.css §6 and the
+   "Project (J) and Article (S) cards" block of pocs/v3/roles.css.
+   Semantic tokens only. Invert is instant (ADR 0001); [data-state] forces a
+   state for the /system page, like the atoms.
+   ========================================================================== */
+
+@layer components {
+  /* ---- SectionHeading --------------------------------------------------- */
+  .section-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--gap-stack);
+    padding-bottom: var(--gap-stack);
+    margin-bottom: var(--gap-stack-lg);
+    border-bottom: var(--rule-strong) solid var(--color-ink);
+  }
+
+  .section-heading h2 {
+    font: var(--text-h2);
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* ---- Card ------------------------------------------------------------- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-stack-sm);
+    /* Bleed out so the Invert fill has room around the content */
+    padding: var(--gap-stack-sm);
+    margin: calc(-1 * var(--gap-stack-sm));
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card[data-role="project"] {
+    --card-role: var(--color-role-project);
+    --card-on-role: var(--color-on-role-project);
+  }
+
+  .card[data-role="article"] {
+    --card-role: var(--color-role-article);
+    --card-on-role: var(--color-on-role-article);
+  }
+
+  .card__title {
+    font: var(--text-h3);
+  }
+
+  .card__meta {
+    font: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-inline);
+  }
+
+  .card__tags li {
+    padding: 2px var(--gap-inline);
+    border: var(--rule) solid var(--card-role);
+    background: var(--card-role);
+    color: var(--card-on-role);
+    box-shadow: var(--shadow-bevel);
+    font: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .card .link-cta {
+    align-self: start;
+    margin-top: auto;
+  }
+
+  /* Invert: Role fill + Bevel, on-role text, tags and LinkCta as outlines */
+  .card:is(:active, :focus-visible, [data-state]) {
+    background: var(--card-role);
+    color: var(--card-on-role);
+    box-shadow: var(--shadow-bevel);
+    outline-offset: 0;
+  }
+
+  .card:is(:active, :focus-visible, [data-state]) :is(.card__meta, .label) {
+    color: var(--card-on-role);
+  }
+
+  .card:is(:active, :focus-visible, [data-state]) :is(.card__tags li, .link-cta) {
+    border-color: var(--card-on-role);
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      background: var(--card-role);
+      color: var(--card-on-role);
+      box-shadow: var(--shadow-bevel);
+    }
+
+    .card:hover :is(.card__meta, .label) {
+      color: var(--card-on-role);
+    }
+
+    .card:hover :is(.card__tags li, .link-cta) {
+      border-color: var(--card-on-role);
+      background: transparent;
+      color: inherit;
+      box-shadow: none;
+    }
+  }
+
+  /* Pressed: the Bevel flips. Last, so it wins over hover/focus. */
+  .card:is(:active, [data-state="active"]) {
+    box-shadow: var(--shadow-bevel-pressed);
+  }
+}
