@@ -30,7 +30,7 @@ export function ServiceRow({
     <details className="service-row" open={open}>
       <summary data-state={state}>
         <span className="service-row__num">{num}</span>
-        <span className="service-row__title">{title}</span>
+        <h3 className="service-row__title">{title}</h3>
         <span className="service-row__toggle" aria-hidden="true" />
       </summary>
       <div className="service-row__panel">

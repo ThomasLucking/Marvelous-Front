@@ -1,5 +1,5 @@
 import type { ElementType } from "react";
-import { Header, Hero } from "@/components/organisms";
+import { Articles, Header, Hero, Projects, Services } from "@/components/organisms";
 import { FrontPage } from "@/templates/FrontPage";
 
 /** Stand-in for an organism until specs 08–10 build the real ones. */
@@ -26,9 +26,9 @@ function App() {
     <FrontPage
       header={<Header />}
       hero={<Hero />}
-      services={<Placeholder label="Services" />}
-      projects={<Placeholder label="Projects" />}
-      articles={<Placeholder label="Articles" />}
+      services={<Services />}
+      projects={<Projects />}
+      articles={<Articles />}
       clients={<Placeholder label="Clients" />}
       cta={<Placeholder label="CTA banner" />}
       footer={<Placeholder as="footer" label="Footer" />}
