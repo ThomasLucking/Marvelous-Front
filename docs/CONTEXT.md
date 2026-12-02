@@ -55,8 +55,16 @@ A faint Ink-faint trace left on Paper around a Refresh. For a section it is the 
 _Avoid_: Afterimage, trail, echo
 
 **Page-turn**:
-Content that advances one slot at a time with a small Refresh, like turning e-reader pages (for example the client logo strip).
+Content that advances one slot at a time with a small Refresh, like turning e-reader pages (for example the client logo strip in the spec; POC v2 tests Drift instead).
 _Avoid_: Marquee, carousel, slider
+
+**Scanline draw**:
+The way a Dithered media item appears on a page: drawn top to bottom in a few visible bands behind a moving line, like an analog screen painting the image. It plays once per item and is Stepped motion.
+_Avoid_: Image reveal, fade-in, wipe
+
+**Drift**:
+The continuous left-to-right movement of the client logo strip, the one smooth motion tested in POC v2. It stops while the reader points at or focuses the strip, and for readers who ask for less motion.
+_Avoid_: Marquee, ticker, carousel
 
 **Stepped motion**:
 Movement in a few discrete jumps instead of a smooth glide, the only kind of motion the page uses.

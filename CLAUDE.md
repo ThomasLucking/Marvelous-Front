@@ -8,7 +8,7 @@ A single agency front page (section layout modelled on marvelous.digital/en, own
 - [`docs/design-system.md`](docs/design-system.md): design tokens, atomic levels (atoms → molecules → organisms → template → page), Refresh lifecycle.
 - [`docs/adr/0001-eink-motion-model.md`](docs/adr/0001-eink-motion-model.md): why motion is stepped.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): how the app is laid out.
-- [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`poc/`) being compared against the spec.
+- [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`poc/`, `pocs-v2/`) being compared against the spec.
 
 ## Stack
 
