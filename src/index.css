@@ -64,6 +64,40 @@
   --shadow-bevel-pressed: var(--shadow-bevel-pressed);
 }
 
+/* Type scale: each --text-* token is a font shorthand, so one class sets
+   weight, size, line-height and family together. */
+@utility type-display {
+  font: var(--text-display);
+  letter-spacing: var(--tracking-display);
+}
+@utility type-h2 {
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-display);
+}
+@utility type-h3 {
+  font: var(--text-h3);
+}
+@utility type-service {
+  font: var(--text-service);
+  letter-spacing: var(--tracking-display);
+}
+@utility type-body {
+  font: var(--text-body);
+}
+@utility type-small {
+  font: var(--text-small);
+}
+@utility type-label {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Paper Grain (static panel noise) */
+@utility bg-grain {
+  background-image: var(--paper-grain);
+}
+
 @layer base {
   html {
     background: var(--color-paper);
