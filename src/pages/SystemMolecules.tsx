@@ -10,12 +10,10 @@ import {
 } from "@/content/projects";
 import { Block } from "./SystemAtoms";
 import { useId } from "react";
-
-const project = projects[0];
-const article = articles[0];
-
 /** Spec 06: SectionHeading, then one project and one article Card in every state. */
 export function SystemMolecules() {
+  const project = projects[0];
+  const article = articles[0];
   return (
     <>
       <Block title="SectionHeading + LinkCta">
