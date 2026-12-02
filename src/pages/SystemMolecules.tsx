@@ -2,8 +2,14 @@ import { Label, LinkCta } from "@/components/atoms";
 import { Card, SectionHeading } from "@/components/molecules";
 import { FORCED_STATES } from "@/constants/system";
 import { articleMeta, articles, articlesHeading } from "@/content/articles";
-import { projectCta, projectMeta, projects, projectsHeading } from "@/content/projects";
+import {
+  projectCta,
+  projectMeta,
+  projects,
+  projectsHeading,
+} from "@/content/projects";
 import { Block } from "./SystemAtoms";
+import { useId } from "react";
 
 const project = projects[0];
 const article = articles[0];
@@ -20,7 +26,9 @@ export function SystemMolecules() {
         <ul className="grid grid-cols-2 gap-8 p-3">
           {FORCED_STATES.map((state) => (
             <li key={state ?? "live"} className="flex flex-col gap-4">
-              <code className="type-small text-ink-muted">{state ?? "live"}</code>
+              <code className="type-small text-ink-muted">
+                {state ?? "live"}
+              </code>
               <Card
                 role="project"
                 href="#"
@@ -40,7 +48,9 @@ export function SystemMolecules() {
         <ul className="grid grid-cols-2 gap-8 p-3">
           {FORCED_STATES.map((state) => (
             <li key={state ?? "live"} className="flex flex-col gap-4">
-              <code className="type-small text-ink-muted">{state ?? "live"}</code>
+              <code className="type-small text-ink-muted">
+                {state ?? "live"}
+              </code>
               <Card
                 role="article"
                 href="#"
@@ -59,15 +69,21 @@ export function SystemMolecules() {
 }
 
 function SectionHeadingDemo() {
+  const id = useId();
+
   return (
     <div className="flex flex-col gap-8">
       <SectionHeading
-        id="system-projects-title"
+        id={`${id}-projects`}
         title={projectsHeading.title}
-        aside={<LinkCta href={projectsHeading.link.href}>{projectsHeading.link.label}</LinkCta>}
+        aside={
+          <LinkCta href={projectsHeading.link.href}>
+            {projectsHeading.link.label}
+          </LinkCta>
+        }
       />
       <SectionHeading
-        id="system-articles-title"
+        id={`${id}-projects`}
         title={articlesHeading.title}
         aside={<Label as="span">{articlesHeading.link.label}</Label>}
       />
