@@ -29,6 +29,22 @@ What changes is how much e-ink shows.
 - `poc/variants/<a|b|c>.css` override semantic tokens and a few rules only. No markup changes: if a Variant needs different markup, it is a new template, not a Variant.
 - Pick a Variant with `?v=a`. Review by screenshot, side by side with the Control.
 
+## v2 (`pocs-v2/`)
+
+Review of v1: the section Refresh on scroll read as the site lagging, and the client strip felt static next to the original site. v2 keeps every Variant's Ink shades and look (A, B, C as above) and changes these fixed rules for all four pages:
+
+| Rule | v1 | v2 |
+|---|---|---|
+| Section Refresh | Each section blank until it scrolls in, then Ghost → Flash → Drawn | Removed. Text and layout are always drawn. Only the Wake refresh (Header + Hero) remains |
+| Dithered media | Appears with its section | **Scanline draw**, once, when the image first enters the viewport. Variant B draws with a 1-bit dither beam |
+| Client logo strip | Page-turn, one slot every 2s | **Drift**: continuous, left to right, pauses on hover and focus, still with `prefers-reduced-motion` |
+| Services | Static rows, number smaller than title and indented title | Number and title on one baseline at the heading's left edge, number in the Accent serif at title size. Rows expand (several can be open, instant) to show a description and three deliverables |
+
+Drift is the one smooth motion in v2: a deliberate, strip-only exception to [ADR 0001](adr/0001-eink-motion-model.md), tested here before anything changes in the spec. Scanline draw stays Stepped motion.
+
+- Serve: `cd pocs-v2 && python3 -m http.server 4174`, then `/`, `?v=a`, `?v=b`, `?v=c`.
+- Media: `bun pocs-v2/scripts/dither.ts`.
+
 ## Picking a winner
 
 A winning Variant's tokens move into `src/index.css`. If it changes a documented rule (for example dropping the Refresh flash), update `design-system.md` and `CONTEXT.md` and add an ADR.
