@@ -1,0 +1,43 @@
+/* Variant A: Light touch (low e-ink).
+   Warm Paper + Grain, Control type. Refresh is subtle: Ghosting, then a
+   stepped top-to-bottom reveal. No Refresh flash. Calmer, thinner rules. */
+
+:root {
+  --rule-strong: var(--rule);
+}
+
+/* No Refresh flash: the flash frame keeps showing the Ghost instead */
+[data-state="flash"]::after {
+  content: none;
+}
+
+[data-state="flash"] * {
+  color: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-state="flash"] :is(img, canvas) {
+  visibility: hidden;
+}
+
+/* Stepped reveal: content is drawn top to bottom in --motion-steps jumps */
+[data-state="drawn"] > * {
+  animation: stepped-reveal calc(var(--motion-steps) * var(--motion-flash)) steps(var(--motion-steps), jump-start) both;
+}
+
+@keyframes stepped-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state="drawn"] > * {
+    animation: none;
+  }
+}

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   pocs-v3: colour-by-role. Each organism takes one piece colour from
+   tokens.css. Body text stays Ink. Role colours are fills, rules and large
+   type; small text sits on a fill with its --color-on-role-* pair.
+   Hover/focus stays an instant fill swap (hard rules 3 and 4). :hover only
+   applies where the pointer can hover, so a tap never leaves a fill stuck on.
+   Every role fill carries --shadow-bevel; :active flips it to
+   --shadow-bevel-pressed; an Ink fill has no bevel.
+   ========================================================================== */
+
+/* ---- Nav (I): header rule, nav + FR/EN fill, focus ring ----------------- */
+:focus-visible {
+  outline-color: var(--color-role-nav);
+}
+
+.header {
+  border-bottom: var(--rule-strong) solid var(--color-role-nav);
+}
+
+.lang {
+  border-color: var(--color-role-nav);
+}
+
+.nav a:is(:active, :focus-visible),
+.lang a:is(:active, :focus-visible),
+.lang a[aria-current] {
+  background: var(--color-role-nav);
+  color: var(--color-on-role-nav);
+  box-shadow: var(--shadow-bevel);
+}
+
+@media (hover: hover) {
+  .nav a:hover,
+  .lang a:hover {
+    background: var(--color-role-nav);
+    color: var(--color-on-role-nav);
+    box-shadow: var(--shadow-bevel);
+  }
+}
+
+/* ---- Alert (Z): skip link ----------------------------------------------- */
+.skip-link {
+  background: var(--color-role-alert);
+  color: var(--color-on-role-alert);
+  box-shadow: var(--shadow-bevel);
+}
+
+/* ---- Accent (O): Accent word as a block, Clients highlight --------------- */
+.accent {
+  padding-inline: 0.12em;
+  background: var(--color-role-accent);
+  color: var(--color-on-role-accent);
+  box-shadow: var(--shadow-bevel);
+  -webkit-box-decoration-break: clone; /* Safari only supports the prefix */
+  box-decoration-break: clone;
+}
+
+.brand .accent {
+  padding-inline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-role-accent);
+}
+
+.clients {
+  border-block: var(--rule-strong) solid var(--color-role-accent);
+}
+
+@media (hover: hover) {
+  .clients__cell:hover {
+    background: var(--color-role-accent);
+    color: var(--color-on-role-accent);
+    box-shadow: var(--shadow-bevel);
+  }
+}
+
+/* ---- Service (T): number, toggle, deliverable arrows -------------------- */
+.service-row__num,
+.service-row__deliverables li::before {
+  color: var(--color-role-service);
+}
+
+.service-row__toggle {
+  background: var(--color-role-service);
+  color: var(--color-on-role-service);
+  box-shadow: var(--shadow-bevel);
+}
+
+/* Hover/focus: instant Invert of the toggle to Ink, the card itself stays put */
+.service-row > summary:is(:active, :focus-visible) .service-row__toggle {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: none;
+}
+
+.service-row > summary:focus-visible {
+  outline-color: var(--color-role-nav);
+}
+
+@media (hover: hover) {
+  .service-row > summary:hover .service-row__toggle {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: none;
+  }
+
+  .service-row:has(> summary:hover) {
+    border-color: var(--color-role-service);
+  }
+}
+
+/* ---- Project (J) and Article (S) cards ---------------------------------- */
+.projects {
+  --card-role: var(--color-role-project);
+  --card-on-role: var(--color-on-role-project);
+}
+
+.articles {
+  --card-role: var(--color-role-article);
+  --card-on-role: var(--color-on-role-article);
+}
+
+.card__tags li {
+  border-color: var(--card-role, var(--color-ink));
+  background: var(--card-role, transparent);
+  color: var(--card-on-role, var(--color-ink));
+  box-shadow: var(--shadow-bevel);
+}
+
+.card:is(:active, :focus-visible) {
+  background: var(--card-role, var(--color-ink));
+  color: var(--card-on-role, var(--color-paper));
+  box-shadow: var(--shadow-bevel);
+}
+
+.card:is(:active, :focus-visible) :is(.card__meta, .label) {
+  color: var(--card-on-role, var(--color-paper));
+}
+
+.card:is(:active, :focus-visible) :is(.card__tags li, .link-cta) {
+  border-color: var(--card-on-role, var(--color-paper));
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    background: var(--card-role, var(--color-ink));
+    color: var(--card-on-role, var(--color-paper));
+    box-shadow: var(--shadow-bevel);
+  }
+
+  .card:hover :is(.card__meta, .label) {
+    color: var(--card-on-role, var(--color-paper));
+  }
+
+  .card:hover :is(.card__tags li, .link-cta) {
+    border-color: var(--card-on-role, var(--color-paper));
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+}
+
+/* ---- CTA (L): LinkCta + CTA banner --------------------------------------- */
+.link-cta:is(:active, :focus-visible) {
+  border-color: var(--color-role-cta);
+  background: var(--color-role-cta);
+  color: var(--color-on-role-cta);
+  box-shadow: var(--shadow-bevel);
+}
+
+@media (hover: hover) {
+  .link-cta:hover {
+    border-color: var(--color-role-cta);
+    background: var(--color-role-cta);
+    color: var(--color-on-role-cta);
+    box-shadow: var(--shadow-bevel);
+  }
+}
+
+.link-cta--solid {
+  border-color: var(--color-role-cta);
+  background: var(--color-role-cta);
+  color: var(--color-on-role-cta);
+  box-shadow: var(--shadow-bevel);
+}
+
+/* Solid CTA inverts to an Ink block on hover: Ink fills carry no bevel */
+.link-cta--solid:is(:active, :focus-visible) {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .link-cta--solid:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: none;
+  }
+}
+
+/* Pressed: the bevel flips so the block reads pushed in. Instant, no scale
+   (ADR 0001). Last in the cascade so it wins over the hover/focus bevel. */
+.nav a:active,
+.lang a:active,
+.service-row > summary:active .service-row__toggle,
+.card:active,
+.link-cta:not(.link-cta--solid, .card .link-cta):active {
+  box-shadow: var(--shadow-bevel-pressed);
+}
+
+/* One 2× rule-strong border, not border + inset shadow (forced-colors drops shadows) */
+.cta {
+  border: calc(2 * var(--rule-strong)) solid var(--color-role-cta);
+}
+
+/* ---- Theme media: Variant B's 1-bit hero, per theme ---------------------- */
+[data-theme="arcade"][data-variant="b"] .hero .dithered img {
+  content: url("media/arcade/hero-1bit.png");
+}
+
+[data-theme="cartridge"][data-variant="b"] .hero .dithered img {
+  content: url("media/cartridge/hero-1bit.png");
+}
+
+/* ---- Hero media: falling blocks canvas ----------------------------------- */
+.tetromino-fall {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* ---- Service numbers in the pixel numeral font --------------------------- */
+.service-row__num {
+  font-family: var(--font-numeral);
+  font-style: normal;
+  /* Jersey 10's figures sit small next to Montserrat: set a size of their own */
+  font-size: 1.75rem;
+  line-height: 1;
+}

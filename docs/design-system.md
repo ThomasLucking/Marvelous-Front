@@ -1,6 +1,8 @@
 # E-ink Design System — Spec
 
-Vocabulary: see [`CONTEXT.md`](./CONTEXT.md). Why motion works this way: [ADR 0001](./adr/0001-eink-motion-model.md).
+Vocabulary: see [`CONTEXT.md`](./CONTEXT.md). Why motion works this way: [ADR 0001](./adr/0001-eink-motion-model.md), amended by [ADR 0003](./adr/0003-wake-only-refresh-scanline-drift.md). Why there is colour: [ADR 0002](./adr/0002-colour-by-role.md).
+
+**Reference build:** the POC v3 Control, `pocs-v3/` with no `?v=` (serve it and compare). Where this spec and the reference disagree, fix the spec or the reference, never ship the difference.
 
 Stack: React + Vite + Bun + Tailwind v4 + Motion. Tokens live as CSS variables in `tokens.css` (Tailwind `@theme`).
 
@@ -8,8 +10,8 @@ Structure follows **Atomic design** (Brad Frost): small parts combine into bigge
 
 | Level | Plain meaning | Here |
 |---|---|---|
-| **Design tokens** | Named raw values (a grey, a size, a duration) | `--ink-7`, `--color-ink`, `--motion-flash` |
-| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, DitheredImage |
+| **Design tokens** | Named raw values (a colour, a size, a duration) | `--piece-t`, `--color-role-service`, `--motion-flash` |
+| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, LogoPlaceholder |
 | **Molecules** | A few atoms working as one unit | SectionHeading, Card, ServiceRow |
 | **Organisms** | A full page section built from molecules | Hero, Services, Footer |
 | **Templates** | The page skeleton: which organisms, in what order | Front page layout |
@@ -26,21 +28,25 @@ direction: right
 
 P: "Primitive tokens\n(raw values, no meaning)" {
   direction: down
-  g: "--ink-0 … --ink-15\n16-step grey ramp: every allowed grey"
+  g: "--ink-0/1/3/7/11/15\nPaper, Surface and Ink shades"
+  c: "--piece-i/o/t/s/z/j/l\nthe 7 Piece colours"
   s: "--space-1 … --space-32\n4px base: every allowed gap"
-  f: "--font-sans: Montserrat\n--font-serif: serif italic\nthe two typefaces"
-  d: "--dur-80 / 120 / 600 / 2000\nevery allowed duration"
+  f: "Montserrat · Instrument Serif italic\nJersey 10 (numerals)"
+  d: "--dur-120 / 200 / 600 / 640 / 45000\nevery allowed duration"
 }
 
 S: "Semantic tokens\n(raw values given a job)" {
   direction: down
-  c: "--color-paper · --color-ink\n--color-ink-muted · --color-ink-faint\n--color-flash\nwhich grey for which role"
-  t: "--text-display … --text-label\nwhich text size for which role"
-  m: "--motion-flash · --motion-ghost-hold\n--motion-steps · --motion-page-turn\nwhich timing for which Refresh step"
+  c: "--color-paper · --color-surface · --color-ink\n--color-ink-muted · --color-ink-faint · --color-flash"
+  r: "--color-role-* · --color-on-role-*\n--color-shape-1 … 7\nwhich colour for which Role"
+  t: "--text-display … --text-label · --text-service\n--font-numeral"
+  m: "--motion-flash · --motion-ghost-hold · --motion-steps\n--motion-scanline · --motion-drift · --motion-fall"
 }
 
+TH: "Themes\nBauhaus Light (default) · Arcade · Cartridge\nre-map primitives only"
+
 A: "Atoms\n(smallest UI pieces)" {
-  k: "LinkCta · AccentWord · Grain\nDitheredImage · LogoPlaceholder"
+  k: "LinkCta · AccentWord · Grain\nGeometricArt · LogoPlaceholder · FallingBlocks"
 }
 
 M: "Molecules\n(atoms grouped into one unit)" {
@@ -60,11 +66,10 @@ PG: "Page\n(template + real content)" {
 }
 
 W: "Behaviour wrappers\n(add e-ink motion, draw nothing)" {
-  k: "RefreshRegion · PageTurn"
+  k: "WakeRefresh · ScanlineDraw · Drift"
 }
 
-N: "Night theme (later):\nre-maps Semantic tokens only\n= swap colours without touching UI"
-
+TH -> P: "sets values" {style.stroke-dash: 4}
 P -> S: "named by role"
 S -> A: "styles"
 A -> M: "combine into"
@@ -72,22 +77,58 @@ M -> O: "combine into"
 O -> T: "placed in"
 T -> PG: "filled with content"
 W -> O: "wraps" {style.stroke-dash: 4}
-N -> S: {style.stroke-dash: 4}
 ```
 
 ## 2. Foundations (design tokens)
 
-### Colour: Ink shades
+### Colour: Ink shades and Surface
 
 | Semantic token | Primitive | Use |
 |---|---|---|
-| `--color-paper` | `--ink-0` (~#EDEBE6) + Grain | Page surface |
-| `--color-ink` | `--ink-15` (~#111) | Body text, headings |
+| `--color-paper` | `--ink-0` + Grain | Page surface |
+| `--color-surface` | `--ink-1` | ServiceRow card |
+| `--color-ink` | `--ink-15` | Body text, headings, rules |
 | `--color-ink-muted` | `--ink-11` | Secondary text. **Must hit 4.5:1 on Paper** |
 | `--color-ink-faint` | `--ink-3` | Borders, Ghosting |
 | `--color-flash` | `--ink-7` | Refresh flash |
 
-No colour exists. Everything else is off-limits to atoms, molecules and organisms.
+### Colour: Piece colours by Role
+
+Each Piece colour has exactly one Role ([ADR 0002](./adr/0002-colour-by-role.md)). A Role colour is a fill, rule or large type. Small text only sits on a Role fill, in its `--color-on-role-*` pair.
+
+| Role token | Piece | Used on |
+|---|---|---|
+| `--color-role-nav` | I | Header rule, nav and FR/EN fill, focus ring |
+| `--color-role-accent` | O | Accent word fill, Clients rules |
+| `--color-role-service` | T | ServiceRow number, toggle, deliverable arrows, card hover border |
+| `--color-role-article` | S | Article card hover and focus fill |
+| `--color-role-alert` | Z | Skip link (no badges yet). 4.1:1 at best on light: bold label size and up |
+| `--color-role-project` | J | Project tags, project card hover and focus fill |
+| `--color-role-cta` | L | LinkCta hover, solid CTA, CTA banner frame |
+
+`--color-on-role-*` is whichever of dark or light text has the higher contrast. On Bauhaus Light, T and J take light text and the rest dark; on Arcade and Cartridge every Piece takes dark text.
+
+`--color-shape-1 … 7` give Geometric art its fills (Z, O, J, S, T, L, I).
+
+### Themes
+
+A Theme sets the primitives; semantic tokens and components stay the same. Set with `data-theme` on `<html>`; no attribute = Bauhaus Light.
+
+| Primitive | Bauhaus Light | Arcade | Cartridge |
+|---|---|---|---|
+| `--ink-0` Paper | `#f2f0ea` | `#0d0f14` | `#1a1921` |
+| `--ink-1` Surface | `#f9f8f4` | `#161a22` | `#232129` |
+| `--ink-3` faint | `#d5d1c7` | `#1d2230` | `#2c2a38` |
+| `--ink-7` flash | `#9c978b` | `#3e475e` | `#4e4a63` |
+| `--ink-11` muted | `#545149` | `#9aa3b8` | `#a6a1b5` |
+| `--ink-15` Ink | `#141414` | `#f2f4f8` | `#eae6df` |
+| `--piece-i` | `#0097a7` | `#00e5ff` | `#5bc0eb` |
+| `--piece-o` | `#f2c200` | `#ffe600` | `#fde74c` |
+| `--piece-t` | `#7e3af2` | `#b347ff` | `#b57edc` |
+| `--piece-s` | `#16a34a` | `#22e568` | `#59cd90` |
+| `--piece-z` | `#e12d39` | `#ff3b4e` | `#ee6352` |
+| `--piece-j` | `#2563eb` | `#3b7bff` | `#5c7aea` |
+| `--piece-l` | `#ea580c` | `#ff8a00` | `#f79d65` |
 
 ### Typography
 
@@ -95,17 +136,21 @@ No colour exists. Everything else is off-limits to atoms, molecules and organism
 |---|---|---|---|
 | `--text-display` | Montserrat 800 | fluid `clamp()` | Hero |
 | `--text-h2` | Montserrat 800 | fluid `clamp()` | "Our *services*" |
+| `--text-service` | Montserrat 800 | fluid, 1.5–2.5rem | ServiceRow title |
 | `--text-h3` | Montserrat 600 | fixed | Card titles |
 | `--text-body` | Montserrat 400 | fixed | Paragraphs |
 | `--text-small` | Montserrat 400 | fixed | Meta (author, read time) |
-| `--text-label` | Montserrat 600, CAPS, wide tracking | fixed | "SEE THE PROJECT" |
-| Accent word | Serif italic | inherits | One word per heading |
+| `--text-label` | Montserrat 600, CAPS, wide tracking | fixed | "SEE THE PROJECT", "WHAT YOU GET" |
+| `--font-numeral` | Jersey 10 (pixel, SIL OFL, self-hosted) | 1.75rem | ServiceRow numbers 01–06 |
+| Accent word | Instrument Serif italic on accent fill | inherits | One word per heading |
 
-### Spacing & grid
+### Spacing, grid and shape
 
-- Spacing: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px
-- Grid: 12 columns, max width 1280px
-- Breakpoints: 640 / 1024 / 1280
+- Spacing: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px. Components use spacing roles (`--gap-*`, `--page-margin`), not `--space-*`.
+- Grid: 12 columns, max width 1280px. Breakpoints: 640 / 1024 / 1280.
+- Corners: square everywhere (`--radius-block: 0`). The ServiceRow toggle is the one circle.
+- Bevel: `--shadow-bevel` on every Role fill, `--shadow-bevel-pressed` while pressed. Ink fills have none.
+- Rules: `--rule` 1px, `--rule-strong` 2px, `--focus-ring` 3px.
 
 ### Motion
 
@@ -113,12 +158,14 @@ No colour exists. Everything else is off-limits to atoms, molecules and organism
 |---|---|---|
 | `--motion-flash` | 120ms | Refresh flash length |
 | `--motion-ghost-hold` | 600ms | How long Ghosting stays |
-| `--motion-steps` | 2–3 | Jumps per Stepped motion |
-| `--motion-page-turn` | 2000ms | Logo strip interval |
+| `--motion-steps` | 3 | Jumps per Stepped motion |
+| `--motion-scanline` | 640ms in 8 bands | Scanline draw of a picture |
+| `--motion-fall` | 200ms | One Falling blocks tick |
+| `--motion-drift` | 45s per loop | Client logo strip Drift |
 
 ## 3. Refresh lifecycle
 
-What one organism goes through each time it redraws.
+What the Header and Hero go through once, on page load (the Wake refresh).
 
 ```d2
 direction: down
@@ -130,41 +177,48 @@ Blank: "Blank\nempty Paper, nothing drawn yet"
 Ghost: "Ghost\nfaint outline of where content will go"
 Flash: "Flash\nbrief grey frame: the panel 'wiping'"
 Drawn: "Drawn\nreal content visible, outline still there"
-Clearing: "Clearing\noutline fades out in 2–3 jumps"
-Settled: "Settled\nfinished, static until next trigger"
+Clearing: "Clearing\noutline fades out in 3 jumps"
+Settled: "Settled\nfinished, static"
 
 start -> Blank
-Blank -> Ghost: "trigger (Wake / scroll-in / Page-turn tick)"
+Blank -> Ghost: "page load"
 Ghost -> Flash: "layout outline in Ink-faint"
 Flash -> Drawn: "--motion-flash (120ms grey)"
 Drawn -> Clearing: "--motion-ghost-hold (600ms)"
 Clearing -> Settled: "ghost cleared in --motion-steps"
-Settled -> Ghost: "Page-turn only (next item)"
 Settled -> end
 
-note: "prefers-reduced-motion:\nBlank → Settled instantly,\nstatic Ghost kept, no Flash\n(for users who asked the OS for less motion)" {
+note: "prefers-reduced-motion:\nBlank → Settled instantly,\nstatic Ghost kept, no Flash" {
   shape: page
 }
 note -- Blank: {style.stroke-dash: 4}
 ```
 
-Triggers, and nothing else:
+What moves, and when ([ADR 0003](./adr/0003-wake-only-refresh-scanline-drift.md)):
 
 ```d2
 direction: right
 
-W: "Page load\nfirst visit: whole page wakes up"
-V: "Section enters viewport\nuser scrolls an organism into view"
-T: "Page-turn tick, every 2s\nlogo strip shows next logo"
-H: "Hover / focus / touch press\nuser points at or tabs to an element"
-R: "Refresh\nthe animated redraw (§3)" {shape: circle}
-I: "Invert: instant state, NOT a Refresh\ncolours swap, no animation"
+W: "Page load"
+V: "Picture first enters viewport"
+L: "Always (logo strip)"
+F: "Hero on screen"
+H: "Hover / focus / touch press"
 
-W -> R: "once"
-V -> R: "once per section"
-T -> R: "paused on hover/focus"
+R: "Wake refresh\nHeader + Hero, once" {shape: circle}
+S: "Scanline draw\nonce per picture, stepped"
+D: "Drift\nthe one smooth motion\npaused on hover/focus"
+B: "Falling blocks\none row per 200ms tick"
+I: "Invert: instant state, NOT a Refresh\nRole fill + Bevel, or Paper-on-Ink"
+
+W -> R
+V -> S
+L -> D
+F -> B
 H -> I
 ```
+
+Sections do not Refresh on scroll: their text and layout are always drawn.
 
 ## 4. Front page template
 
@@ -175,14 +229,14 @@ direction: down
 
 Page: "Front page (Template)\nthe page skeleton"
 
-Header: "Header\ntop bar: nav · FR/EN switch"
-Hero: "Hero\nfirst screen: big headline + Accent word · Dithered media"
-Services: "Services\nwhat we do: 6 × ServiceRow (01–06)"
-Projects: "Projects\npast work: 6 × Card · LinkCta"
-Articles: "Articles\nblog teasers: 4 × Card (tag, author, read time)"
-Clients: "Clients\nlogo strip: PageTurn of placeholder logos"
-Cta: "CTA banner\nfinal push: 'Let's begin your *…* journey'"
-Footer: "Footer\nbottom info: address · contact · legal · socials"
+Header: "Header\ntop bar: nav · FR/EN switch · nav Role rule"
+Hero: "Hero\nbig headline + Accent word · Falling blocks"
+Services: "Services\n6 × ServiceRow card (01–06), expandable"
+Projects: "Projects\n6 × Card with Geometric art · LinkCta"
+Articles: "Articles\n4 × Card with Geometric art (tag, author, read time)"
+Clients: "Clients\nDrift strip of placeholder logos"
+Cta: "CTA banner\n'Let's begin your *…* journey' in a cta Role frame"
+Footer: "Footer\naddress · contact · legal · socials"
 
 Page -> Header
 Page -> Hero
@@ -193,34 +247,43 @@ Page -> Clients
 Page -> Cta
 Page -> Footer
 
-RR: "RefreshRegion\nbehaviour wrapper: plays the Refresh on scroll-in"
+WR: "WakeRefresh\nbehaviour wrapper: Header + Hero on load"
 SH: "SectionHeading\nmolecule: title + Accent word"
 
-Services -> RR: "wrapped in" {style.stroke-dash: 4}
-Projects -> RR: "wrapped in" {style.stroke-dash: 4}
-Articles -> RR: "wrapped in" {style.stroke-dash: 4}
-Clients -> RR: "wrapped in" {style.stroke-dash: 4}
-Cta -> RR: "wrapped in" {style.stroke-dash: 4}
+Header -> WR: "wrapped in" {style.stroke-dash: 4}
+Hero -> WR: "wrapped in" {style.stroke-dash: 4}
 Services -> SH: "headed by" {style.stroke-dash: 4}
 Projects -> SH: "headed by" {style.stroke-dash: 4}
 Articles -> SH: "headed by" {style.stroke-dash: 4}
+Clients -> SH: "headed by" {style.stroke-dash: 4}
 ```
+
+### ServiceRow card
+
+A native `<details>` on a Surface card with a 1px Ink-faint border and square corners. Several can be open at once; opening is instant.
+
+- **Closed:** number (Jersey 10, service Role) · title (`--text-service`) · round toggle (service Role fill + Bevel, "+" / "−").
+- **Open:** under the title, two columns. Left: the one-line description as a bold lead, then the paragraph in Ink-muted. Right: "What you get" label and three deliverables, each with a service-Role arrow and an Ink-faint rule. Below 1024px the columns stack.
 
 ## 5. Interactive states (atoms & molecules)
 
 | State | Look | Animated? |
 |---|---|---|
-| Default | Ink on Paper | — |
-| Hover / touch press | Invert (Paper on Ink) | No, instant |
-| Focus | Invert + thick Ink outline | No, instant |
-| Refreshing | Ghost → Flash → Drawn | Stepped |
+| Default | Ink on Paper; Role colours on their fixed elements | — |
+| Hover (hover-capable pointers only) | Role fill + Bevel, or Paper-on-Ink where the element has no Role | No, instant |
+| Press | Bevel flips to `--shadow-bevel-pressed` | No, instant |
+| Focus | As hover + `--focus-ring` outline in the nav Role colour | No, instant |
+| Refreshing | Ghost → Flash → Drawn (Header and Hero, on load) | Stepped |
+
+`:hover` styles live inside `@media (hover: hover)` so a tap never leaves a fill stuck on.
 
 ## 6. Media rules
 
-- All images: Dithered media, created at **build time** (1-bit or 4-grey PNG).
-- Service videos: short dithered loops, or a still image.
+- Card pictures: **Geometric art**, drawn in CSS from `--color-shape-*`. No image files, recoloured by the Theme.
+- Hero picture: **Falling blocks** canvas, colours read from the tokens.
+- Any photo or video added later: Dithered media, created at **build time**, once per Theme, in that Theme's Ink shades.
 - Client logos: placeholders only, no real third-party marks.
 
 ## 7. Where it's checked
 
-`/system` route: every token swatch, the type scale, and each atom, molecule and organism in every state from §5, rendered on real Paper with Grain.
+`/system` route: every token swatch in all three Themes, the type scale, and each atom, molecule and organism in every state from §5, rendered on real Paper with Grain.
