@@ -11,7 +11,7 @@ Structure follows **Atomic design** (Brad Frost): small parts combine into bigge
 | Level | Plain meaning | Here |
 |---|---|---|
 | **Design tokens** | Named raw values (a colour, a size, a duration) | `--piece-t`, `--color-role-service`, `--motion-flash` |
-| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, LogoPlaceholder |
+| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, LogoPlaceholder, Grain, Label, SkipLink |
 | **Molecules** | A few atoms working as one unit | SectionHeading, Card, ServiceRow |
 | **Organisms** | A full page section built from molecules | Hero, Services, Footer |
 | **Templates** | The page skeleton: which organisms, in what order | Front page layout |

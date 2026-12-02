@@ -65,7 +65,8 @@ planned:
 ├── styles/tokens.css        design tokens: primitive + semantic, 3 Themes
 ├── components/
 │   ├── atoms/               LinkCta, AccentWord, GeometricArt,
-│   │                        FallingBlocks, LogoPlaceholder, Grain
+│   │                        FallingBlocks, LogoPlaceholder, Grain,
+│   │                        Label, SkipLink
 │   ├── molecules/           SectionHeading, Card, ServiceRow
 │   ├── organisms/           Header, Hero, Services, Projects, Articles,
 │   │                        Clients, CtaBanner, Footer
@@ -86,7 +87,7 @@ Each layer may only depend on the ones below it.
 | Template | FrontPage: section order + grid | organisms |
 | Organisms | Header, Hero, Services… (full sections) | molecules, atoms, behaviour wrappers, content |
 | Molecules | SectionHeading, Card, ServiceRow (atoms grouped) | atoms, semantic tokens |
-| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain | semantic tokens |
+| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink | semantic tokens |
 | Behaviour wrappers | WakeRefresh, ScanlineDraw, Drift (add motion, draw nothing) | hooks, semantic tokens, Motion |
 | Hooks | Refresh state machine, reduced motion, first-in-view, Theme | React, Motion |
 | Design tokens | Theme → Primitive → Semantic | nothing |
