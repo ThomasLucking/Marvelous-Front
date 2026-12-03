@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Label, LinkCta } from "@/components/atoms";
-import { Card, SectionHeading, ServiceRow } from "@/components/molecules";
+import { Card, SectionHeading, ServiceRow, ThemeSwitch } from "@/components/molecules";
 import { FORCED_STATES } from "@/constants/system";
 import { articleMeta, articles, articlesHeading } from "@/content/articles";
 import {
@@ -10,9 +10,10 @@ import {
   projectsHeading,
 } from "@/content/projects";
 import { deliverablesLabel, services } from "@/content/services";
+import { header } from "@/content/site";
 import { Block } from "./SystemAtoms";
 
-/** Specs 06–07: SectionHeading, Card and ServiceRow in every state. */
+/** Specs 06, 07, 16: SectionHeading, Card, ServiceRow and ThemeSwitch in every state. */
 export function SystemMolecules() {
   const project = projects[0];
   const article = articles[0];
@@ -79,6 +80,17 @@ export function SystemMolecules() {
             <code className="type-small text-ink-muted">open</code>
             <ServiceRow {...openService} deliverablesLabel={deliverablesLabel} open />
           </li>
+        </ul>
+      </Block>
+
+      <Block title="ThemeSwitch (checked = live Theme; state forced on the next button)">
+        <ul className="flex flex-col gap-3">
+          {FORCED_STATES.map((state) => (
+            <li key={state ?? "live"} className="flex items-center gap-4">
+              <code className="type-small w-14 shrink-0 text-ink-muted">{state ?? "live"}</code>
+              <ThemeSwitch label={header.themeLabel} themes={header.themes} state={state} />
+            </li>
+          ))}
         </ul>
       </Block>
     </>

@@ -26,8 +26,10 @@
 
   .nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--gap-stack);
+    justify-content: end;
+    gap: var(--gap-stack-sm) var(--gap-stack);
   }
 
   .nav ul {
@@ -127,6 +129,22 @@
   @media (max-width: 639px) {
     .nav ul {
       display: none;
+    }
+
+    /* Phone: brand on its own line, FR/EN and the Theme switch share the next */
+    .header__bar {
+      flex-wrap: wrap;
+      gap: var(--gap-stack-sm);
+    }
+
+    .nav {
+      width: 100%;
+      justify-content: space-between;
+      gap: var(--gap-stack-sm);
+    }
+
+    .nav .theme-switch button {
+      padding-inline: var(--gap-inline);
     }
   }
 

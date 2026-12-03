@@ -1,3 +1,11 @@
+import type { THEMES } from "@/constants/themes";
+
+/** A Theme id; undefined is the default (Bauhaus Light). */
+export type ThemeId = (typeof THEMES)[number]["id"];
+
+/** One button of the Theme switch. */
+export type ThemeOption = { id: ThemeId; label: string };
+
 /** A heading with one Accent word: `${before}<AccentWord>${accent}</AccentWord>${after}`. */
 export type Accented = { before: string; accent: string; after: string };
 
