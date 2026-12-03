@@ -1,0 +1,83 @@
+/* Variant C: Editorial (medium e-ink).
+   Warm Paper + Grain. Montserrat headings, Literata body. Subtle Refresh
+   (Ghosting + stepped reveal, no flash). Broadsheet-style Ink rules
+   (thick over thin) between sections. */
+
+@import url("https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap");
+
+:root {
+  --font-literata: "Literata", Georgia, serif;
+  --font-body: var(--font-literata);
+
+  --text-body: 400 1.0625rem / 1.65 var(--font-body);
+  --text-small: 400 0.9375rem / 1.5 var(--font-body);
+
+  --rule-broadsheet-thick: 4px;
+  --rule-broadsheet-gap: 3px;
+}
+
+/* Body copy in Literata; headings, labels and CTAs stay Montserrat */
+.hero__lede,
+.service-row__desc,
+.service-row__panel p,
+.card__meta,
+.cta p,
+.footer__col {
+  font-family: var(--font-body);
+}
+
+/* Broadsheet rule above every section: thick Ink line over a thin one */
+.section > .container::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: calc(var(--rule-broadsheet-thick) + var(--rule-broadsheet-gap) + var(--rule));
+  margin-bottom: var(--gap-stack);
+  border-top: var(--rule-broadsheet-thick) solid var(--color-ink);
+  border-bottom: var(--rule) solid var(--color-ink);
+}
+
+/* The section heading drops its own rule so it doesn't double up */
+.section-heading {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Column rules between article cards, like newspaper columns */
+.articles .card + .card {
+  /* the card's left edge sits mid-gutter (see .card padding/margin in base.css) */
+  border-left: var(--rule) solid var(--color-ink);
+}
+
+/* ---- Subtle Refresh: no flash, stepped reveal (same as Variant A) -------- */
+[data-state="flash"]::after {
+  content: none;
+}
+
+[data-state="flash"] * {
+  color: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+[data-state="flash"] img {
+  visibility: hidden;
+}
+
+[data-state="drawn"] > * {
+  animation: stepped-reveal calc(var(--motion-steps) * var(--motion-flash)) steps(var(--motion-steps), jump-start) both;
+}
+
+@keyframes stepped-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state="drawn"] > * {
+    animation: none;
+  }
+}

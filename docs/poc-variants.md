@@ -47,6 +47,12 @@ Drift is the one smooth motion in v2: a deliberate, strip-only exception to [ADR
 - Serve: `cd pocs/v2 && python3 -m http.server 4174`, then `/`, `?v=a`, `?v=b`, `?v=c`.
 - Media: `bun pocs/v2/scripts/dither.ts`.
 
+## Olive (`pocs/olive/`): Reflective Olive LCD
+
+v2 with one change: the Ink ramp and media are re-mapped to a reflective olive LCD palette (Paper `#c4cfa1`, Ink `#1f2417`), the last test with only a few shades and no Piece colours. It asked whether a tinted panel was enough brand presence for an agency. It was not, which led to v3. Made with the `poc-palette` skill.
+
+- Serve: `cd pocs/olive && python3 -m http.server 4176`, then `/`, `?v=a`, `?v=b`, `?v=c`.
+
 ## v3 (`pocs/v3/`): Tetromino
 
 Same as v2 (markup, Variants A/B/C, Wake refresh, Scanline draw, Drift). What changes is colour: Ink shades plus 7 piece colours, each given one element role. This broke the old hard rule 1 (no colour) on purpose, and won: ADR 0002 replaces that rule.

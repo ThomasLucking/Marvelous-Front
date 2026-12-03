@@ -50,6 +50,27 @@ bun run preview  # serve the build under /Marvelous-Front/, like GitHub Pages
 
 Try `?theme=arcade` or `?theme=cartridge` on any URL, or use the switch in the header.
 
+## Internship report
+
+[`pdf_marvelous/report.pdf`](pdf_marvelous/report.pdf) is an 11-page report on the two days of the internship: the brief,
+**Its Contents page links to every section.**
+- the procedure, 
+- the proofs of concept, 
+- the architecture, 
+- the design decisions, 
+- the challenges, 
+- the result and a retrospective. 
+- Its Contents page links to every section.
+
+The PDF is printed from [`pdf_marvelous/template.html`](pdf_marvelous/template.html) and [`style.css`](pdf_marvelous/style.css), in the Arcade Theme colours. To edit it with live reload:
+
+```sh
+cd pdf_marvelous
+bunx vite --port 5180 --strictPort --open /template.html
+```
+
+To print it again: Chrome → Print → Save as PDF, with margins None and Background graphics on.
+
 ## Read more
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): layers, folder layout, the Refresh engine.
