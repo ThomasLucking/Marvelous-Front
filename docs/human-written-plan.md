@@ -28,10 +28,11 @@ currently I am testing different styles typography and deciding which one the be
 - then create a token efficient prompt/skill to generate multiple poc's based off different design systems to see how it looks.
 - then in the afternoon if I have time, probably start splitting the tasks into multiple user stories and estimating when it can be done.
 
-
-
 ### Proof of concept
 poc-v3, the design is nice I believe the colors is a bit wrong.
 
+
+### final product
+I've decided I didn't want to do an e-ink type of design since it didn't really fit the look of like a company agency front page, so I decided to go to more like a gamify look, to showcase like a company that's in development and stuff like that.
 
 ### external ideas, something to generate and plan poc's easily.
