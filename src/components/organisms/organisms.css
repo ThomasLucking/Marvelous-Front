@@ -160,4 +160,121 @@
       grid-column: 1 / -1;
     }
   }
+
+  /* ---- Clients (spec 10): 2px accent Role rules, strip of logo cells ---- */
+  /* The template's --gap-section gap goes inside the top rule, as in the POC */
+  .clients {
+    margin-top: calc(-1 * var(--gap-section));
+    padding-top: var(--gap-section);
+    border-block: var(--rule-strong) solid var(--color-role-accent);
+  }
+
+  /* Drift (spec 13) animates .clients__track; static here */
+  .clients__drift {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    border-block: var(--rule) solid var(--color-ink);
+  }
+
+  .clients__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .clients__set {
+    display: flex;
+  }
+
+  .clients__cell {
+    display: flex;
+    min-width: 240px;
+    min-height: 120px;
+    border-left: var(--rule) solid var(--color-ink);
+  }
+
+  .clients__cell > .logo-cell {
+    flex: 1;
+  }
+
+  .clients__note {
+    grid-column: 1 / -1;
+    margin-top: var(--gap-stack-sm);
+  }
+
+  /* ---- CTA banner (spec 10): one 4px cta Role border, not border + shadow
+     (forced-colors drops shadows) */
+  .cta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--gap-stack);
+    padding: var(--gap-stack-lg);
+    border: calc(2 * var(--rule-strong)) solid var(--color-role-cta);
+  }
+
+  .cta h2 {
+    font: var(--text-display);
+    font-size: clamp(2.25rem, 1.3rem + 4vw, 5rem);
+    letter-spacing: var(--tracking-display);
+    max-width: 14ch;
+  }
+
+  .cta p {
+    color: var(--color-ink-muted);
+  }
+
+  /* ---- Footer (spec 10): links Invert to Ink --------------------------- */
+  .footer {
+    padding-block: var(--gap-stack-lg);
+    border-top: var(--rule-strong) solid var(--color-ink);
+  }
+
+  .footer__col {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--gap-inline);
+    font: var(--text-small);
+  }
+
+  .footer__col a:is(:active, :focus-visible) {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  @media (hover: hover) {
+    .footer__col a:hover {
+      background: var(--color-ink);
+      color: var(--color-paper);
+    }
+  }
+
+  .footer__legal {
+    grid-column: 1 / -1;
+    margin-top: var(--gap-stack-lg);
+    font: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .footer__col {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .footer__col {
+      grid-column: 1 / -1;
+    }
+
+    .clients__cell {
+      min-width: 180px;
+    }
+
+    .cta {
+      padding: var(--gap-stack);
+    }
+  }
 }
