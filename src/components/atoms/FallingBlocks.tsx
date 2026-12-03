@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { COLS, ROWS, SHAPE_COLOR, createGame, type Game } from "@/lib/fallingBlocks";
-
-const REDUCE = "(prefers-reduced-motion: reduce)";
+import { useReducedMotion } from "motion/react";
+import { COLS, ROWS, SHAPE_COLOR } from "@/constants/fallingBlocks";
+import { createGame, type Game } from "@/lib/fallingBlocks";
 
 /**
  * The Hero picture: Piece-coloured blocks drop one row per --motion-fall tick
@@ -9,17 +9,18 @@ const REDUCE = "(prefers-reduced-motion: reduce)";
  * - Colours: semantic tokens read from the canvas at draw time, so a Theme
  *   switch recolours it on the next tick.
  * - Runs only while on screen and the tab is visible.
- * - Reduced motion: one static stack, no loop; reacts live to the setting.
+ * - Reduced motion: one static stack, no loop; reacts live to the setting
+ *   (a change re-runs the effect with a fresh game).
  */
 export function FallingBlocks({ label }: { label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const reduced = useReducedMotion() ?? false;
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const game = createGame();
-    const reduce = matchMedia(REDUCE);
     const token = (name: string) => getComputedStyle(canvas).getPropertyValue(name).trim();
     const ms = (name: string) => {
       const v = token(name);
@@ -45,42 +46,32 @@ export function FallingBlocks({ label }: { label: string }) {
     let timer = 0;
     const run = () => {
       clearTimeout(timer);
-      if (reduce.matches || !visible || document.hidden) return;
+      if (reduced || !visible || document.hidden) return;
       const wait = game.tick({ fall: ms("--motion-fall"), flash: ms("--motion-flash") });
       draw();
       timer = window.setTimeout(run, wait);
     };
 
-    // The setting can change while the page is open: stop on reduce, resume otherwise.
-    const onReduceChange = () => {
-      clearTimeout(timer);
-      if (reduce.matches) game.staticStack();
-      else game.reset();
-      draw();
-      run();
-    };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       run();
     });
     const ro = new ResizeObserver(() => fit() && draw());
 
-    reduce.addEventListener("change", onReduceChange);
     document.addEventListener("visibilitychange", run);
     io.observe(canvas);
     ro.observe(canvas);
     fit();
-    if (reduce.matches) game.staticStack();
+    if (reduced) game.staticStack();
     draw();
 
     return () => {
       clearTimeout(timer);
-      reduce.removeEventListener("change", onReduceChange);
       document.removeEventListener("visibilitychange", run);
       io.disconnect();
       ro.disconnect();
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <canvas

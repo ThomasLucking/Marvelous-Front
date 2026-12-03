@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { COLS, ROWS, createGame, emptyBoard } from "./fallingBlocks";
+import { COLS, ROWS } from "@/constants/fallingBlocks";
+import { createGame, emptyBoard } from "./fallingBlocks";
 
 const timing = { fall: 200, flash: 120 };
 const filled = (board: ReturnType<typeof emptyBoard>) => board.flat().filter(Boolean).length;

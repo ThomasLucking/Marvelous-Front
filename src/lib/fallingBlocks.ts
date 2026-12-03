@@ -6,25 +6,12 @@
  * autoplayer picks where each lands. One tick = one row down.
  */
 
-export const COLS = 12;
-export const ROWS = 9;
+import { COLS, ROWS, SHAPES } from "@/constants/fallingBlocks";
 
 export type PieceKind = "i" | "o" | "t" | "s" | "z" | "j" | "l";
-type Cell = [x: number, y: number];
+export type Cell = [x: number, y: number];
 export type Board = (PieceKind | null)[][];
 
-/** Piece → --color-shape-N (spec 14). */
-export const SHAPE_COLOR: Record<PieceKind, number> = { z: 1, o: 2, j: 3, s: 4, t: 5, l: 6, i: 7 };
-
-const SHAPES: Record<PieceKind, Cell[]> = {
-  i: [[0, 0], [1, 0], [2, 0], [3, 0]],
-  o: [[0, 0], [1, 0], [0, 1], [1, 1]],
-  t: [[0, 0], [1, 0], [2, 0], [1, 1]],
-  s: [[1, 0], [2, 0], [0, 1], [1, 1]],
-  z: [[0, 0], [1, 0], [1, 1], [2, 1]],
-  j: [[0, 0], [0, 1], [1, 1], [2, 1]],
-  l: [[2, 0], [0, 1], [1, 1], [2, 1]],
-};
 const KINDS = Object.keys(SHAPES) as PieceKind[];
 
 const normalize = (cells: Cell[]): Cell[] => {
