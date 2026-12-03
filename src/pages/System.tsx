@@ -24,7 +24,7 @@ function Swatch({ swatch, token }: { swatch: string; token: string }) {
 function ThemeColumn({ id, name }: (typeof THEMES)[number]) {
   return (
     <section
-      data-theme={id}
+      data-theme={id ?? "none"}
       className="flex flex-col gap-12 bg-paper bg-grain p-6 text-ink"
     >
       <h2 className="type-h3">
