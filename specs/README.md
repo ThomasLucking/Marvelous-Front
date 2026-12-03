@@ -51,7 +51,7 @@ Every spec has the same six parts, so you always know where to look:
 ## Rules every spec inherits
 
 1. Colour by Role only; components use semantic tokens only (no `--ink-*`, `--piece-*`, hex).
-2. No `transition`, tween, spring or easing. Drift is the only smooth motion.
+2. No `transition`, tween, spring or easing. Drift is the only smooth motion (later the Block wall too, ADR 0004).
 3. Hover styles only inside `@media (hover: hover)`. Hover, focus, press = instant Invert.
 4. Square corners. The ServiceRow toggle is the one circle.
 5. Check in all three Themes (`data-theme` none / `arcade` / `cartridge`) and with reduced motion on.

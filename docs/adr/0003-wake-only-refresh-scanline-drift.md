@@ -1,5 +1,7 @@
 # Wake-only Refresh, Scanline draw, Drift and Falling blocks
 
+> **Amended by [ADR 0004](0004-block-wall-smooth-motion.md)** (2026-12-03): the Block wall is a second smooth motion, so Drift is no longer the only one. **Amended by [ADR 0005](0005-typewriter-accent-word.md)** (2026-12-03): the Hero Typewriter is a new trigger.
+
 Amends [ADR 0001](0001-eink-motion-model.md). Decided 2026-12-02, when the POC v3 Control (`pocs/v3/`) became the spec. The changes were first tested in POC v2 (`docs/poc-variants.md`).
 
 1. **Refresh triggers.** Only the Wake refresh remains: the Header and Hero go Ghost → Flash → Drawn → Clearing → Settled once on page load. Sections no longer Refresh when they scroll into view: text and layout are always drawn.

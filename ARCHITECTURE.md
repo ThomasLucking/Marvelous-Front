@@ -2,7 +2,7 @@
 
 A static, single-page React app. No backend, no router beyond the `/system` check page and the `/example_3d` Block wall demo, no data fetching: all content is local and any photo is pre-processed at build time.
 
-Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-system.md`](docs/design-system.md). Decisions: [ADR 0001](docs/adr/0001-eink-motion-model.md) (stepped motion), [ADR 0002](docs/adr/0002-colour-by-role.md) (colour by Role, 3 Themes), [ADR 0003](docs/adr/0003-wake-only-refresh-scanline-drift.md) (Wake-only Refresh, Scanline draw, Drift, Falling blocks).
+Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-system.md`](docs/design-system.md). Decisions: [ADR 0001](docs/adr/0001-eink-motion-model.md) (stepped motion), [ADR 0002](docs/adr/0002-colour-by-role.md) (colour by Role, 3 Themes), [ADR 0003](docs/adr/0003-wake-only-refresh-scanline-drift.md) (Wake-only Refresh, Scanline draw, Drift, Falling blocks), [ADR 0004](docs/adr/0004-block-wall-smooth-motion.md) (Block wall, the second smooth motion), [ADR 0005](docs/adr/0005-typewriter-accent-word.md) (pixel Accent word, Hero Typewriter).
 
 **Reference build:** `pocs/v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
 
@@ -73,7 +73,7 @@ src/
 ├── hooks/                   useRefresh, useInViewOnce, useTheme; reduced motion uses Motion's useReducedMotion
 ├── templates/FrontPage.tsx  section order + grid, no copy
 ├── content/                 static copy (EN), services, projects, articles, blockWall, clients, site, example3d; types.ts
-├── constants/               every module-level constant (themes, motion, fallingBlocks, blockWall, system)
+├── constants/               every module-level constant (themes, motion, fallingBlocks, settledStack, blockWall, system)
 └── pages/                   /system showcase: System.tsx (tokens), SystemAtoms.tsx, SystemMolecules.tsx;
                              /example_3d: Example3d.tsx (Block wall)
 ```
@@ -122,14 +122,15 @@ What moves, and nothing else:
 | Motion | Source | Fires |
 |---|---|---|
 | Wake refresh | page load | once, Header + Hero |
-| Scanline draw | `IntersectionObserver` per picture | once per card picture (the Hero canvas has no Scanline draw) |
+| Scanline draw | `IntersectionObserver` per picture | once per card picture and once for the Block wall (the Hero canvas has no Scanline draw) |
 | Drift | CSS animation on the logo track | continuous, paused on hover/focus |
 | Falling blocks | timer, `--motion-fall` (200ms) | one row per tick while the Hero is on screen |
 | Typewriter | timer, `--motion-type` (200ms) | once, the Hero Accent word, one letter per tick after the Wake refresh reaches Drawn |
+| Block wall | `requestAnimationFrame` loop (three.js) | continuous glide, Sway and pointer follow (smooth, ADR 0004); a click pops a piece out and lights it |
 
 Sections do not Refresh on scroll. Hover, focus and touch press do **not** go through this engine: they are an instant Invert done in CSS.
 
-With `prefers-reduced-motion`, the engine jumps Blank → Settled, keeps the static Ghost and skips the Flash; pictures appear at once, Drift stops and Falling blocks show one static stack.
+With `prefers-reduced-motion`, the engine jumps Blank → Settled, keeps the static Ghost and skips the Flash; pictures appear at once, Drift stops, Falling blocks show one static stack, the Typewriter word shows at once and the Block wall holds still.
 
 ## 5. Front page template
 
@@ -143,6 +144,7 @@ App
     ├── Services      SectionHeading + 6 × ServiceRow card
     ├── Projects      SectionHeading + 6 × Card (ScanlineDraw › GeometricArt) + LinkCta
     ├── Articles      SectionHeading + 4 × Card (ScanlineDraw › GeometricArt)
+    ├── BlockWall     SectionHeading + ScanlineDraw › BlockWall3d (three.js, lazy)
     ├── Clients       SectionHeading + Drift › placeholder logos
     ├── CtaBanner     "Let's begin your *…* journey" + SettledStack
     └── Footer        address · contact · legal · socials
