@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Refresh lifecycle (spec 11), ported from pocs/v3/base.css §9.
+   Blank → Ghost → Flash → Drawn → Clearing → Settled (design-system §3).
+   WakeRefresh sets data-state; only the Header and Hero ever carry it.
+   Stepped only: no transition, no easing (ADR 0001).
+   ========================================================================== */
+
+@layer components {
+  [data-refresh] {
+    position: relative;
+  }
+
+  /* Blank: hidden from the first paint. `.js` is set in index.html before
+     React mounts; without JS nothing hides. */
+  .js [data-refresh]:not([data-state]) {
+    visibility: hidden;
+  }
+
+  /* Ghost: only the layout outline, in Ink-faint */
+  [data-state="ghost"] * {
+    color: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  [data-state="ghost"] :is(img, canvas) {
+    visibility: hidden;
+  }
+
+  :is([data-state="ghost"], [data-state="flash"], [data-state="drawn"]) [data-ghost] {
+    outline: var(--rule) solid var(--color-ink-faint);
+    outline-offset: var(--focus-ring);
+  }
+
+  /* Flash: brief mid-grey cover over the region */
+  [data-refresh][data-state="flash"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: var(--color-flash);
+  }
+
+  /* Clearing: the outline drops out in --motion-steps jumps */
+  [data-state="clearing"] [data-ghost] {
+    outline: var(--rule) solid transparent;
+    outline-offset: var(--focus-ring);
+    animation: ghost-clear calc(var(--motion-steps) * var(--motion-flash))
+      steps(var(--motion-steps), jump-start) both;
+  }
+
+  @keyframes ghost-clear {
+    from {
+      outline-color: var(--color-ink-faint);
+    }
+    to {
+      outline-color: transparent;
+    }
+  }
+
+  /* Reduced motion: no Flash, instant swaps (useRefresh also skips to Settled) */
+  @media (prefers-reduced-motion: reduce) {
+    [data-refresh][data-state="flash"]::after {
+      content: none;
+    }
+
+    [data-state="clearing"] [data-ghost] {
+      animation: none;
+    }
+  }
+}
