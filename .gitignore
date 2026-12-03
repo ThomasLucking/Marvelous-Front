@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Internship report: screen recordings are too big for GitHub (frames live in images/frames/)
+pdf_marvelous/**/*.mov

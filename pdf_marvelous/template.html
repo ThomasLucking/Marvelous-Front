@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Margin: internship report</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. COVER -->
+    <section class="page cover" id="cover">
+      <div class="run">
+        <span>Internship report</span><span>3rd of December 2026 · Marvelous Digital</span>
+      </div>
+      <div class="label" style="margin-top: 14mm">Two-day internship · front-end</div>
+      <h1>Margin: an agency <span class="px">reimagined</span>.</h1>
+      <p class="lead">
+        A variation of the Marvelous homepage, for a fictional company, with a brand-new design.
+      </p>
+      <div class="blocks">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span class="f" style="--c: var(--o)"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span class="f" style="--c: var(--o)"></span><span class="f" style="--c: var(--o)"></span><span class="f" style="--c: var(--o)"></span><span></span><span></span><span></span><span class="f" style="--c: var(--s)"></span><span></span><span></span>
+        <span class="f" style="--c: var(--t)"></span><span></span><span></span><span class="f" style="--c: var(--i)"></span><span></span><span></span><span></span><span></span><span class="f" style="--c: var(--s)"></span><span class="f" style="--c: var(--s)"></span><span></span><span class="f" style="--c: var(--l)"></span>
+        <span class="f" style="--c: var(--t)"></span><span class="f" style="--c: var(--t)"></span><span class="f" style="--c: var(--t)"></span><span class="f" style="--c: var(--i)"></span><span class="f" style="--c: var(--i)"></span><span class="f" style="--c: var(--i)"></span><span></span><span class="f" style="--c: var(--j)"></span><span class="f" style="--c: var(--s)"></span><span class="f" style="--c: var(--l)"></span><span class="f" style="--c: var(--l)"></span><span class="f" style="--c: var(--l)"></span>
+      </div>
+      <div class="who">
+        <div><span class="label">Intern</span><strong>Thomas Lucking</strong></div>
+        <div><span class="label">Supervisor</span><strong>Cayan Frey</strong></div>
+        <div><span class="label">Live site</span><strong>thomaslucking.github.io/Marvelous-Front/</strong></div>
+      </div>
+    </section>
+
+    <!-- 2. CONTENTS -->
+    <section class="page" id="contents">
+      <div class="run"><span>Margin</span><span>Contents</span></div>
+      <h2>Con<span class="px">tents</span></h2>
+      <p class="lead">Click a section to jump to it. Every page links back here.</p>
+      <div class="toc-part toc" style="--c: var(--i)">
+        <span class="label">A · Context</span>
+        <a href="#brief"><b>01</b><span><strong>The brief</strong><small>The task and what was evaluated</small></span><em>3</em></a>
+      </div>
+      <div class="toc-part toc" style="--c: var(--t)">
+        <span class="label">B · The work</span>
+        <a href="#procedure"><b>02</b><span><strong>Procedure</strong><small>The method step by step, Day 1 and Day 2</small></span><em>4</em></a>
+        <a href="#pocs"><b>03</b><span><strong>Proofs of concept</strong><small>From black-and-white e-ink to Tetris colours</small></span><em>5</em></a>
+        <a href="#architecture"><b>04</b><span><strong>Architecture</strong><small>Atomic design, specs, folders</small></span><em>6</em></a>
+        <a href="#decisions"><b>05</b><span><strong>Design decisions</strong><small>What I chose, why, what I rejected</small></span><em>7</em></a>
+        <a href="#challenges"><b>06</b><span><strong>Challenges</strong><small>Situation, action, result</small></span><em>8</em></a>
+      </div>
+      <div class="toc-part toc" style="--c: var(--s)">
+        <span class="label">C · Outcome</span>
+        <a href="#result"><b>07</b><span><strong>Result</strong><small>Screenshots, numbers, the 3D extra</small></span><em>9</em></a>
+        <a href="#retro"><b>08</b><span><strong>Retrospective</strong><small>Went well, do differently, next steps</small></span><em>10</em></a>
+        <a href="#appendix"><b>09</b><span><strong>Appendix</strong><small>Stack, pull requests, links</small></span><em>11</em></a>
+      </div>
+      <div class="foot"><span>Thomas Lucking · December 2026</span><b>2</b></div>
+    </section>
+
+    <!-- 3. BRIEF -->
+    <section class="page" id="brief">
+      <div class="run"><span>A · Context</span><a href="#contents">↑ Contents</a></div>
+      <span class="num">01</span>
+      <h2>The <span class="px">brief</span></h2>
+      <div class="rule"></div>
+      <div class="label">The task, as given</div>
+      <div class="quote">“Create a new variation of the Marvelous Digital homepage, with a brand-new design and a fictional company.”</div>
+      <div class="two">
+        <div>
+          <h3>What I was evaluated on</h3>
+          <div class="checks" style="--c: var(--i)">
+            <div><span>Procedure</span></div>
+            <div><span>Architecture</span></div>
+            <div><span>How I handled problems</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Limits</h3>
+          <div class="checks" style="--c: var(--o)">
+            <div><span>Two days</span></div>
+            <div><span>New design and new content</span></div>
+            <div><span>Fictional brand, no real client marks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="two" style="margin-top: 9mm">
+        <div>
+          <img class="pic" style="height: 52mm" src="images/Marvelous.png" alt="The Marvelous Digital homepage" />
+          <div class="label cap">Fig. 1: The original Marvelous homepage</div>
+        </div>
+        <div>
+          <img class="pic" style="height: 52mm" src="images/Margin.png" alt="Margin homepage, Arcade Theme" />
+          <div class="label cap">Fig. 2: My variation, Margin (Arcade Theme)</div>
+        </div>
+      </div>
+      <div class="foot"><span>Margin</span><b>3</b></div>
+    </section>
+
+    <!-- 4. PROCEDURE -->
+    <section class="page" id="procedure">
+      <div class="run"><span>B · The work</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--t)">02</span>
+      <h2>Pro<span class="px">cedure</span></h2>
+      <p class="lead">Research and plan first, prototype second, then build one spec at a time and review every change.</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="card" style="--c: var(--i)"><span class="num" style="--c: var(--i)">01</span><h3>Research</h3><p>Looked for a theme and typography. Found the e-ink look, Montserrat and Jersey 10.</p></div>
+        <div class="card" style="--c: var(--t)"><span class="num" style="--c: var(--t)">02</span><h3>Design system</h3><p>Learned atomic design. Chose the stack: React, Vite, Bun, Motion. Black and grey tokens first.</p></div>
+        <div class="card" style="--c: var(--s)"><span class="num" style="--c: var(--s)">03</span><h3>Prototypes</h3><p>Static proofs of concept, from black-and-white e-ink to Tetris colours.</p></div>
+        <div class="card" style="--c: var(--j)"><span class="num" style="--c: var(--j)">04</span><h3>Specs</h3><p>Cut the build into 16 specs, each built on the last. Reviewed them, then put them on a GitHub Projects board.</p></div>
+        <div class="card" style="--c: var(--l)"><span class="num" style="--c: var(--l)">05</span><h3>Build &amp; review</h3><p>An agent built each spec; I reviewed every pull request before merging.</p></div>
+      </div>
+      <div class="days">
+        <div class="day">
+          <h3>Day 1 <span class="label">2 Dec</span></h3>
+          <div class="ev" style="--c: var(--i)"><time>09:23</time><span><i></i>Research: theme, fonts, stack</span></div>
+          <div class="ev" style="--c: var(--i)"><time>10:35</time><span><i></i>Design system and atomic design terms</span></div>
+          <div class="ev" style="--c: var(--i)"><time>11:26</time><span><i></i>POC v2: Scanline draw replaces scroll refresh</span></div>
+          <div class="ev" style="--c: var(--t)"><time>13:18</time><span><i></i>POC v3 (Tetris colours) chosen</span></div>
+          <div class="ev" style="--c: var(--t)"><time>13:33</time><span><i></i>Port cut into specs, reviewed</span></div>
+          <div class="ev" style="--c: var(--s)"><time>13:50</time><span><i></i>Spec 01: tokens, Themes, fonts</span></div>
+          <div class="ev" style="--c: var(--s)"><time>16:39</time><span><i></i>Specs 02–09: system page to sections</span></div>
+          <div class="ev" style="--c: var(--t)"><time>16:57</time><span><i></i>Docs checked against the code</span></div>
+        </div>
+        <div class="day">
+          <h3>Day 2 <span class="label">3 Dec</span></h3>
+          <div class="ev" style="--c: var(--s)"><time>08:58</time><span><i></i>Spec 10: Clients, CTA, Footer</span></div>
+          <div class="ev" style="--c: var(--s)"><time>09:37</time><span><i></i>Specs 11–14: motion, Falling blocks</span></div>
+          <div class="ev" style="--c: var(--l)"><time>09:44</time><span><i></i>Specs 15–16: Theme switch, deploy</span></div>
+          <div class="ev" style="--c: var(--o)"><time>~10:00</time><span><i></i>Demo to Cayan Frey; go-ahead for 3D</span></div>
+          <div class="ev" style="--c: var(--j)"><time>11:21</time><span><i></i>3D Block wall, pixel Accent word</span></div>
+          <div class="ev" style="--c: var(--t)"><time>11:40</time><span><i></i>Final README and docs</span></div>
+          <div class="ev" style="--c: var(--o)"><time>12:34</time><span><i></i>Started this report</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Times from the merged pull requests</span><b>4</b></div>
+    </section>
+
+    <!-- 5. PROOFS OF CONCEPT -->
+    <section class="page" id="pocs">
+      <div class="run"><span>B · The work</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--t)">03</span>
+      <h2>Proofs of <span class="px">concept</span></h2>
+      <p class="lead">Each prototype was static HTML and CSS, built to test one idea before writing any React.</p>
+      <div class="rule"></div>
+      <div class="poc">
+        <div style="--c: var(--i)">
+          <img class="pic" src="images/frames/poc-v1.jpg" alt="" />
+          <h3><b>v1</b>Black and white e-ink</h3>
+          <p>Each section refreshed like an e-ink reader when you scrolled. It made the static site look like it was lagging.</p>
+        </div>
+        <div style="--c: var(--t)">
+          <img class="pic" src="images/frames/poc-v2.jpg" alt="" />
+          <h3><b>v2</b>Scanline draw</h3>
+          <p>The scroll effect is gone. Pictures render top to bottom, like an old screen. I kept this version's motion.</p>
+        </div>
+        <div style="--c: var(--s)">
+          <img class="pic" src="images/frames/olive.jpg" alt="" />
+          <h3><b>Olive</b>Two-colour test</h3>
+          <p>The last version with only 2–3 colours and a gradient, to see if a little colour was enough.</p>
+        </div>
+        <div style="--c: var(--o)">
+          <img class="pic" src="images/frames/tetris_version.jpg" alt="" />
+          <h3><b>v3</b>Tetris colours</h3>
+          <p>The full palette overhaul, inspired by the film <em>Tetris</em>, with falling Tetris blocks in the hero. This became the final version.</p>
+        </div>
+      </div>
+      <div class="note">On purpose, the prototypes had no big animations: they were for testing ideas, not for the final build.</div>
+      <div class="foot"><span>Margin</span><b>5</b></div>
+    </section>
+
+    <!-- 6. ARCHITECTURE -->
+    <section class="page" id="architecture">
+      <div class="run"><span>B · The work</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--t)">04</span>
+      <h2>Archi<span class="px">tecture</span></h2>
+      <p class="lead">Atomic design: the page is split into small parts, and each layer only builds from the layers below it.</p>
+      <div class="rule"></div>
+      <div class="label" style="margin-bottom: 3mm">Layers, from small to big</div>
+      <div class="layers">
+        <div style="--c: var(--i)"><strong>Tokens</strong><span>Colours, type, spacing and motion as CSS variables. A Theme swaps only these.</span></div>
+        <div style="--c: var(--t)"><strong>Atoms</strong><span>The smallest parts: Label, LinkCta, AccentWord, GeometricArt, FallingBlocks.</span></div>
+        <div style="--c: var(--s)"><strong>Molecules</strong><span>Small groups of atoms: Card, SectionHeading, ServiceRow, ThemeSwitch.</span></div>
+        <div style="--c: var(--j)"><strong>Organisms</strong><span>Full sections: Header, Hero, Services, Projects, Articles, Footer.</span></div>
+        <div style="--c: var(--l)"><strong>Template · Page</strong><span>The grid, and the front page that puts the sections in order.</span></div>
+      </div>
+      <div class="two" style="margin-top: 7mm">
+        <div>
+          <h3>Every spec has the same parts</h3>
+          <div class="spec" style="--c: var(--o)">
+            <div><b>Port from</b><span>Where the agent ports the HTML and CSS from in the prototype.</span></div>
+            <div><b>Build</b><span>What to create, download or remove.</span></div>
+            <div><b>Rules</b><span>The rules that apply, such as using the right colours.</span></div>
+            <div><b>Done when</b><span>The checklist that says the part is finished.</span></div>
+          </div>
+          <p class="body" style="margin-top: 3mm">Each spec builds on the ones before it, like a Lego tower: tokens, Themes and fonts first, then the system page, the template, and so on.</p>
+        </div>
+        <div>
+          <h3>Folder layout</h3>
+<div class="tree">src/
+├─ styles/      <em>tokens, Themes</em>
+├─ constants/   <em>every constant</em>
+├─ content/     <em>copy and types</em>
+├─ components/
+│  ├─ atoms/
+│  ├─ molecules/
+│  ├─ organisms/
+│  └─ wrappers/ <em>motion</em>
+├─ templates/   <em>FrontPage</em>
+├─ pages/       <em>/system, /example_3d</em>
+├─ hooks/
+└─ lib/         <em>tested logic</em></div>
+        </div>
+      </div>
+      <div class="foot"><span>Full specs in Marvelous-Front/specs</span><b>6</b></div>
+    </section>
+
+    <!-- 7. DECISIONS -->
+    <section class="page" id="decisions">
+      <div class="run"><span>B · The work</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--t)">05</span>
+      <h2>Design <span class="px">decisions</span></h2>
+      <p class="lead">Each decision is written down as an Architecture Decision Record (ADR), updated as the project changed.</p>
+      <div class="rule"></div>
+      <table>
+        <tr><th>#</th><th>Decision</th><th>Why</th><th>Rejected</th></tr>
+        <tr><td>01</td><td>Motion moves in steps</td><td>The page imitates an e-ink screen; smooth easing breaks that.</td><td>Smooth motion, a black flash</td></tr>
+        <tr><td>02</td><td>Tetris colours, one job each</td><td>Black and white didn't fit an agency that makes bright, dynamic sites.</td><td>Ink only (v1, v2), free colour per section</td></tr>
+        <tr><td>03</td><td>Pictures draw in line by line</td><td>Refreshing sections on scroll made the site look like it was lagging.</td><td>Refresh on every scroll</td></tr>
+        <tr><td>04</td><td>The 3D wall moves smoothly</td><td>Stepped 3D looked like a broken frame rate.</td><td>All stepped</td></tr>
+        <tr><td>05</td><td>Pixel font for highlighted words</td><td>It looked better than the serif italic.</td><td>Serif italic on a fill</td></tr>
+      </table>
+      <div class="two" style="margin-top: 9mm">
+        <div>
+          <img class="pic" style="height: 48mm" src="images/Screenshot 2026-12-03 at 13.08.38.png" alt="" />
+          <div class="label cap">Fig. 3: Before decision 02, black and white</div>
+        </div>
+        <div>
+          <img class="pic" style="height: 48mm" src="images/site/hero-bauhaus.png" alt="" />
+          <div class="label cap">Fig. 4: After, Tetris colours</div>
+        </div>
+      </div>
+      <div class="foot"><span>Full records in docs/adr/</span><b>7</b></div>
+    </section>
+
+    <!-- 8. CHALLENGES -->
+    <section class="page" id="challenges">
+      <div class="run"><span>B · The work</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--t)">06</span>
+      <h2>Chall<span class="px">enges</span></h2>
+      <p class="lead">Four problems I met, and how I handled each one.</p>
+      <div class="rule"></div>
+      <div class="card chal" style="--c: var(--z)">
+        <h3><b>A</b>The scroll effect looked like lag</h3>
+        <div class="star" style="--c: var(--z)">
+          <div><span class="label">Situation</span><p>In POC v1, every section refreshed like an e-ink reader as you scrolled.</p></div>
+          <div><span class="label">Action</span><p>Removed it and replaced it with a Scanline draw: pictures render top to bottom, once.</p></div>
+          <div><span class="label">Result</span><p>v2 felt right, and I kept its motion for the final build.</p></div>
+        </div>
+      </div>
+      <div class="card chal" style="--c: var(--l)">
+        <h3><b>B</b>The design didn't fit the company</h3>
+        <div class="star" style="--c: var(--l)">
+          <div><span class="label">Situation</span><p>Black and white didn't represent an agency that makes beautiful, dynamic websites and games.</p></div>
+          <div><span class="label">Action</span><p>Tested an olive two-colour version, then a full Tetris palette in POC v3.</p></div>
+          <div><span class="label">Result</span><p>v3 became the final version; I updated the design system and glossary to match.</p></div>
+        </div>
+      </div>
+      <div class="card chal" style="--c: var(--o)">
+        <h3><b>C</b>An agent broke the architecture</h3>
+        <div class="star" style="--c: var(--o)">
+          <div><span class="label">Situation</span><p>In two PRs the agent used a hard-coded id string (#35) and declared constants inside a component (#30).</p></div>
+          <div><span class="label">Action</span><p>Reviewed every PR for spec match, code quality and architecture, and commented on the exact lines.</p></div>
+          <div><span class="label">Result</span><p>Switched to React 19's useId; all constants now live in one place, as a written rule.</p></div>
+        </div>
+      </div>
+      <div class="card chal" style="--c: var(--j)">
+        <h3><b>D</b>Risk of docs drift</h3>
+        <div class="star" style="--c: var(--j)">
+          <div><span class="label">Situation</span><p>With agents writing code fast, the docs could stop matching the code.</p></div>
+          <div><span class="label">Action</span><p>Built a Claude review skill that checks each PR against the docs, plus a rule that docs change in the same task as the code.</p></div>
+          <div><span class="label">Result</span><p>The architecture doc and ADRs stayed in line with the code.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>Margin</span><b>8</b></div>
+    </section>
+
+    <!-- 9. RESULT -->
+    <section class="page" id="result">
+      <div class="run"><span>C · Outcome</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--s)">07</span>
+      <h2>The <span class="px">result</span></h2>
+      <p class="lead">A deployed homepage with three Themes, e-ink motion and falling Tetris blocks. After the demo, I added a 3D extra.</p>
+      <div class="rule"></div>
+      <img class="pic" style="height: 86mm" src="images/frames/click-elements-3d.jpg" alt="" />
+      <div class="label cap">Fig. 5: The 3D Block wall: pieces glide, light up and follow the cursor; click one to pop it out</div>
+      <div class="three" style="margin-top: 5mm">
+        <img class="pic" style="height: 34mm" src="images/site/hero-cartridge.png" alt="" />
+        <img class="pic" style="height: 34mm" src="images/site/system.png" alt="" />
+        <img class="pic" style="height: 34mm" src="images/frames/3d-first.jpg" alt="" />
+      </div>
+      <div class="three" style="margin-top: 2mm">
+        <div class="label">Cartridge Theme</div><div class="label">/system page</div><div class="label">/example_3d</div>
+      </div>
+      <div class="stats">
+        <div class="stat" style="--c: var(--i)"><b>16</b><span class="label">Specs shipped</span></div>
+        <div class="stat" style="--c: var(--t)"><b>35</b><span class="label">Pull requests</span></div>
+        <div class="stat" style="--c: var(--s)"><b>99</b><span class="label">Commits</span></div>
+        <div class="stat" style="--c: var(--l)"><b>3</b><span class="label">Themes</span></div>
+      </div>
+      <div class="foot"><span>Margin</span><b>9</b></div>
+    </section>
+
+    <!-- 10. RETRO -->
+    <section class="page" id="retro">
+      <div class="run"><span>C · Outcome</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--s)">08</span>
+      <h2>Retro<span class="px">spective</span></h2>
+      <div class="rule"></div>
+      <div class="three">
+        <div class="card" style="--c: var(--s)"><h3>Went well</h3><p>My planning. I spent half a day designing the system, the typography and the first colour scheme, and defining clear rules before jumping into implementation.</p></div>
+        <div class="card" style="--c: var(--l)"><h3>Do differently</h3><p>Write clearer rules for Claude for each spec, with more technical detail, such as where constants live. It would have been quicker, without the back and forth.</p></div>
+        <div class="card" style="--c: var(--i)"><h3>Next steps</h3><p>If I had more time I would have loved to finish creating multiple pages, with a proper router like TanStack Router, and done some backend work for example applying for a job or sending an email with laravel.</p></div>
+      </div>
+      <div class="label" style="margin-top: 10mm">What I learned</div>
+      <div class="quote" style="margin-top: 3mm; border-color: var(--t)">How to structure and create a modern pleasing homepage</div>
+      <div class="two">
+        <div><h3>Frontend Design</h3>I learnt a lot about frontend design during my 2 days of internship, for example the moment I realised what the goal was and who the website was for</div>
+        <div><h3>Project Management</h3>I spent a lot of time learning and adapting my workflow to build this website and plannify it with agents and making sure they follow the rules and structure I set.</div>
+      </div>
+      <div class="foot"><span>Margin</span><b>10</b></div>
+    </section>
+
+    <!-- 11. APPENDIX -->
+    <section class="page" id="appendix">
+      <div class="run"><span>C · Outcome</span><a href="#contents">↑ Contents</a></div>
+      <span class="num" style="--c: var(--s)">09</span>
+      <h2>Ap<span class="px">pendix</span></h2>
+      <div class="rule"></div>
+      <h3>Stack</h3>  
+      <div class="tags">
+        <span style="--c: var(--i)">React 19</span><span style="--c: var(--o)">Vite</span><span style="--c: var(--t)">Bun</span><span style="--c: var(--s)">Motion</span>
+        <span style="--c: var(--z)">TypeScript</span><span style="--c: var(--j)">Tailwind CSS v4</span><span style="--c: var(--l)">three.js</span><span>GitHub Pages</span>
+      </div>
+      <h3 style="margin-top: 7mm">Key pull requests</h3>
+      <table>
+        <tr><th>#</th><th>Title</th><th>Day</th></tr>
+        <tr><td>05</td><td>POC v3 adopted as the reference</td><td>Day 1</td></tr>
+        <tr><td>06</td><td>Port cut into specs</td><td>Day 1</td></tr>
+        <tr><td>07</td><td>Spec 01: tokens, Themes, fonts</td><td>Day 1</td></tr>
+        <tr><td>30</td><td>Geometric art (review: constants in one place)</td><td>Day 1</td></tr>
+        <tr><td>35</td><td>Services, Projects, Articles (review: useId)</td><td>Day 1</td></tr>
+        <tr><td>40</td><td>Falling blocks canvas</td><td>Day 2</td></tr>
+        <tr><td>41</td><td>Theme switch and GitHub Pages deploy</td><td>Day 2</td></tr>
+        <tr><td>51</td><td>Final README and docs</td><td>Day 2</td></tr>
+      </table>
+      <h3 style="margin-top: 6mm">Links</h3>
+      <div class="links">
+        <div><span class="label">Live site</span><span>thomaslucking.github.io/Marvelous-Front</span></div>
+        <div><span class="label">Component page</span><span>thomaslucking.github.io/Marvelous-Front/system</span></div>
+        <div><span class="label">3D example</span><span>thomaslucking.github.io/Marvelous-Front/example_3d</span></div>
+        <div><span class="label">Source code</span><span>github.com/ThomasLucking/Marvelous-Front</span></div>
+      </div>
+      <div class="foot"><span>Thomas Lucking · December 2026</span><b>11</b></div>
+    </section>
+  </body>
+</html>
