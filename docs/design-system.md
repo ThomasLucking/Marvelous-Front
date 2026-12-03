@@ -112,7 +112,7 @@ Each Piece colour has exactly one Role ([ADR 0002](./adr/0002-colour-by-role.md)
 
 ### Themes
 
-A Theme sets the primitives; semantic tokens and components stay the same. Set with `data-theme` on `<html>`; no attribute = Bauhaus Light.
+A Theme sets the primitives; semantic tokens and components stay the same. Set with `data-theme` on `<html>`; no attribute = Bauhaus Light. `data-theme="none"` forces Bauhaus Light on an element inside a dark page (the `/system` Light column).
 
 | Primitive | Bauhaus Light | Arcade | Cartridge |
 |---|---|---|---|
