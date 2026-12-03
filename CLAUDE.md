@@ -20,7 +20,7 @@ bun install
 bun run dev      # Vite dev server
 bun run build    # tsc -b && vite build
 bun run lint     # oxlint
-bun run test     # bun test (Falling blocks logic)
+bun run test     # bun test (Falling blocks and Block wall logic)
 bun run preview  # serve the build under /Marvelous-Front/, like GitHub Pages
 ```
 
@@ -46,4 +46,4 @@ Import alias: `@/` → `src/`.
 
 ## Current state
 
-Complete: all 16 specs are merged on `main` (PRs #26–#43) and the site deploys to GitHub Pages (<https://thomaslucking.github.io/Marvelous-Front/>) on every push to `main`. §6 of ARCHITECTURE.md lists the known gaps.
+Complete: all 16 specs are merged on `main` ([`specs/README.md`](specs/README.md) lists each PR), plus the Block wall (`specs/3d/`) and the Hero Typewriter, and the site deploys to GitHub Pages (<https://thomaslucking.github.io/Marvelous-Front/>) on every push to `main`. §6 of ARCHITECTURE.md lists the known gaps.

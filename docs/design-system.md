@@ -1,6 +1,6 @@
 # E-ink Design System — Spec
 
-Vocabulary: see [`CONTEXT.md`](./CONTEXT.md). Why motion works this way: [ADR 0001](./adr/0001-eink-motion-model.md), amended by [ADR 0003](./adr/0003-wake-only-refresh-scanline-drift.md). Why there is colour: [ADR 0002](./adr/0002-colour-by-role.md).
+Vocabulary: see [`CONTEXT.md`](./CONTEXT.md). Why motion works this way: [ADR 0001](./adr/0001-eink-motion-model.md), amended by [ADR 0003](./adr/0003-wake-only-refresh-scanline-drift.md), [ADR 0004](./adr/0004-block-wall-smooth-motion.md) (Block wall) and [ADR 0005](./adr/0005-typewriter-accent-word.md) (Typewriter). Why there is colour: [ADR 0002](./adr/0002-colour-by-role.md).
 
 **Reference build:** the POC v3 Control, `pocs/v3/` with no `?v=` (serve it and compare). Where this spec and the reference disagree, the reference wins and this spec gets fixed, unless the reference breaks a hard rule in `CLAUDE.md`: then the rule wins. Order: hard rules > reference > spec.
 
@@ -54,7 +54,7 @@ M: "Molecules\n(atoms grouped into one unit)" {
 }
 
 O: "Organisms\n(full page sections)" {
-  k: "Header · Hero · Services · Projects\nArticles · Clients · CTA banner · Footer"
+  k: "Header · Hero · Services · Projects\nArticles · Block wall · Clients\nCTA banner · Footer"
 }
 
 T: "Template\n(page skeleton: section order + grid)" {
@@ -66,7 +66,7 @@ PG: "Page\n(template + real content)" {
 }
 
 W: "Behaviour wrappers\n(add e-ink motion, draw nothing)" {
-  k: "WakeRefresh · ScanlineDraw · Drift"
+  k: "WakeRefresh · ScanlineDraw · Drift\nTypewriter"
 }
 
 TH -> P: "sets values" {style.stroke-dash: 4}
@@ -236,6 +236,7 @@ Hero: "Hero\nbig headline + typed Accent word · Falling blocks"
 Services: "Services\n6 × ServiceRow card (01–06), expandable"
 Projects: "Projects\n6 × Card with Geometric art · LinkCta"
 Articles: "Articles\n4 × Card with Geometric art (tag, author, read time)"
+BlockWall: "Block wall\n3D wall of Clay pieces (three.js, lazy) · Scanline draw"
 Clients: "Clients\nDrift strip of placeholder logos"
 Cta: "CTA banner\n'Let's begin your *…* journey', Settled stack, no frame"
 Footer: "Footer\naddress · contact · legal · socials"
@@ -245,6 +246,7 @@ Page -> Hero
 Page -> Services
 Page -> Projects
 Page -> Articles
+Page -> BlockWall
 Page -> Clients
 Page -> Cta
 Page -> Footer
@@ -257,6 +259,7 @@ Hero -> WR: "wrapped in" {style.stroke-dash: 4}
 Services -> SH: "headed by" {style.stroke-dash: 4}
 Projects -> SH: "headed by" {style.stroke-dash: 4}
 Articles -> SH: "headed by" {style.stroke-dash: 4}
+BlockWall -> SH: "headed by" {style.stroke-dash: 4}
 Clients -> SH: "headed by" {style.stroke-dash: 4}
 ```
 

@@ -79,7 +79,7 @@ Content that advances one slot at a time with a small Refresh, like turning e-re
 _Avoid_: Marquee, carousel, slider
 
 **Scanline draw**:
-The way a Dithered media item or Geometric art appears on a page: drawn top to bottom in a few visible bands behind a moving line, like an analog screen painting the image. It plays once per item and is Stepped motion.
+The way a Dithered media item, Geometric art or the Block wall appears on a page: drawn top to bottom in a few visible bands behind a moving line, like an analog screen painting the image. It plays once per item and is Stepped motion.
 _Avoid_: Image reveal, fade-in, wipe
 
 **Drift**:
@@ -111,7 +111,7 @@ The Block wall camera's slow swing left and right around the wall, so piece side
 _Avoid_: Orbit, rotate, pan
 
 **Stepped motion**:
-Movement in a few discrete jumps instead of a smooth glide, the kind of motion the page uses everywhere except Drift.
+Movement in a few discrete jumps instead of a smooth glide, the kind of motion the page uses everywhere except Drift and the Block wall.
 _Avoid_: Easing, tween, smooth animation
 
 ## Exploration

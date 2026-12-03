@@ -28,7 +28,7 @@ Read the rules before judging; they are the yardstick, not your taste. Read them
 
 - **Hard rules** (`CLAUDE.md` "Hard rules", `specs/README.md` "Rules every spec inherits"). Grep the added lines for each:
   - Colour: hex, `oklch(`, `rgb(` or primitive tokens (`--ink-*`, `--piece-*`) inside `src/components/{atoms,molecules,organisms}`. Semantic tokens only (ADR 0002).
-  - Motion: `transition`, tweens, springs, easing outside Drift (ADR 0001, 0003). Motion triggers other than Wake refresh, Scanline draw, Falling blocks, Drift. A Refresh on scroll, hover or focus.
+  - Motion: `transition`, tweens, springs, easing outside Drift and the Block wall (ADR 0001, 0003, 0004). Motion triggers other than Wake refresh, Scanline draw, Typewriter, Falling blocks, Drift, Block wall glide/Sway/pointer follow/click (ADR 0004, 0005). A Refresh on scroll, hover or focus.
   - `prefers-reduced-motion` handled for any new motion (rule 5).
   - Rounded corners other than the ServiceRow toggle; hover styles outside `@media (hover: hover)`.
   - Real client logos, undithered photos.
