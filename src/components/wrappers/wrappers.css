@@ -6,7 +6,7 @@
    ========================================================================== */
 
 @layer components {
-  .wake {
+  [data-refresh] {
     position: relative;
   }
 

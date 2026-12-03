@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { motionMs, motionToken } from "./motionTokens";
-import { prefersReducedMotion } from "./useReducedMotion";
 
 /** Refresh lifecycle (design-system §3). Blank is `undefined`: nothing set yet. */
 export type RefreshState = "ghost" | "flash" | "drawn" | "clearing" | "settled";
@@ -12,8 +12,9 @@ export type RefreshState = "ghost" | "flash" | "drawn" | "clearing" | "settled";
  * Reduced motion at load: Settled from the first render, no Flash.
  */
 export function useRefresh() {
+  const reduced = useReducedMotion();
   const [state, setState] = useState<RefreshState | undefined>(() =>
-    prefersReducedMotion() ? "settled" : undefined,
+    reduced ? "settled" : undefined,
   );
   const skip = state === "settled";
 
