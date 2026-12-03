@@ -23,7 +23,7 @@ const normalize = (cells: Cell[]): Cell[] => {
 };
 
 /** Every distinct rotation of each piece. */
-const ROTATIONS = Object.fromEntries(
+export const ROTATIONS = Object.fromEntries(
   KINDS.map((k) => {
     const seen = new Map<string, Cell[]>();
     let c = SHAPES[k];

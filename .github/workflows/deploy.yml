@@ -23,11 +23,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build
-      # /system is a client route: give it its own copy of the page (served
+      # /system and /example_3d are client routes: each gets its own copy of the page (served
       # with 200), and let 404.html fall back to the app for anything else.
       - run: |
           mkdir -p dist/system
           cp dist/index.html dist/system/index.html
+          mkdir -p dist/example_3d
+          cp dist/index.html dist/example_3d/index.html
           cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

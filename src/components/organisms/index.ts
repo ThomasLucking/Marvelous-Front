@@ -1,4 +1,5 @@
 export { Articles } from "./Articles";
+export { BlockWall } from "./BlockWall";
 export { Clients } from "./Clients";
 export { CtaBanner } from "./CtaBanner";
 export { Footer } from "./Footer";

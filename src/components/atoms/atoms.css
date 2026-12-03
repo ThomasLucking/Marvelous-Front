@@ -11,26 +11,22 @@
    ========================================================================== */
 
 @layer components {
-  /* ---- AccentWord: serif italic word on the accent Role fill ----------- */
+  /* ---- AccentWord: pixel word in the accent Role colour (large type), no fill */
   .accent {
-    padding-inline: 0.12em;
-    background: var(--color-role-accent);
-    color: var(--color-on-role-accent);
-    box-shadow: var(--shadow-bevel);
-    font-family: var(--font-accent);
-    font-style: italic;
+    font-family: var(--font-numeral);
     font-weight: 400;
+    font-size: 1.2em;
+    line-height: 0.8;
     letter-spacing: 0;
-    -webkit-box-decoration-break: clone; /* Safari only supports the prefix */
-    box-decoration-break: clone;
+    color: var(--color-role-accent);
   }
 
-  /* In the brand mark: accent colour, no fill */
+  /* In the brand mark: serif italic, body size */
   .accent.is-mark {
-    padding-inline: 0;
-    background: none;
-    box-shadow: none;
-    color: var(--color-role-accent);
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1em;
+    line-height: inherit;
   }
 
   /* ---- Label: caps, wide tracking, Ink-muted --------------------------- */
@@ -216,6 +212,39 @@
     width: 100%;
     height: auto;
     image-rendering: pixelated;
+  }
+
+  /* ---- SettledStack (CTA banner): still Falling blocks pieces --------- */
+  .settled-stack {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--stack-cell, 2.75rem));
+    grid-template-rows: repeat(var(--rows), var(--stack-cell, 2.75rem));
+  }
+
+  .settled-stack__cell {
+    grid-column: var(--x);
+    grid-row: var(--y);
+    background: var(--c);
+    box-shadow: var(--shadow-bevel);
+  }
+
+  .settled-stack__cell[data-color="1"] { --c: var(--color-shape-1); }
+  .settled-stack__cell[data-color="2"] { --c: var(--color-shape-2); }
+  .settled-stack__cell[data-color="3"] { --c: var(--color-shape-3); }
+  .settled-stack__cell[data-color="4"] { --c: var(--color-shape-4); }
+  .settled-stack__cell[data-color="5"] { --c: var(--color-shape-5); }
+  .settled-stack__cell[data-color="6"] { --c: var(--color-shape-6); }
+  .settled-stack__cell[data-color="7"] { --c: var(--color-shape-7); }
+
+  /* ---- BlockWall3d (/example_3d): WebGL canvas, fills its frame ------- */
+  .block-wall {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .block-wall[data-clickable] {
+    cursor: pointer;
   }
 
   /* ---- LogoPlaceholder -------------------------------------------------- */

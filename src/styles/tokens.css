@@ -118,8 +118,8 @@
 
   /* Fonts */
   --font-sans: var(--font-montserrat);
-  --font-accent: var(--font-serif-italic); /* Accent word */
-  --font-numeral: var(--font-jersey); /* ServiceRow numbers */
+  --font-accent: var(--font-serif-italic); /* brand mark, serif logo */
+  --font-numeral: var(--font-jersey); /* ServiceRow numbers, Accent word */
 
   /* Type (font shorthand: weight size/line-height family) */
   --text-display: 800 clamp(2.75rem, 1.4rem + 5.2vw, 6.25rem) / 0.98 var(--font-sans);
@@ -166,6 +166,7 @@
   --scanline-beam: var(--color-ink);
   --motion-drift: var(--dur-45000);
   --motion-fall: var(--dur-200); /* Falling blocks: one row per tick */
+  --motion-type: var(--dur-200); /* Typewriter: one letter per tick */
 }
 
 @media (min-width: 1024px) {

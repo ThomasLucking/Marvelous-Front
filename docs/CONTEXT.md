@@ -37,7 +37,7 @@ The faint static noise on Paper that makes it read as a panel rather than a scre
 _Avoid_: Texture, noise overlay
 
 **Accent word**:
-The single word in a heading set in serif italic on an accent Role fill (for example "Our *services*"), the page's second typographic voice.
+The single word in a heading set in the pixel font (Jersey 10) in the accent Role colour, no fill (for example "Our *services*"), the page's second typographic voice. In the Hero it is typed in by a Typewriter.
 _Avoid_: Emphasis, highlight, italic word
 
 **Theme**:
@@ -83,12 +83,32 @@ The way a Dithered media item or Geometric art appears on a page: drawn top to b
 _Avoid_: Image reveal, fade-in, wipe
 
 **Drift**:
-The continuous left-to-right movement of the client logo strip, the one smooth motion on the page (ADR 0003). It stops while the reader points at or focuses the strip, and for readers who ask for less motion.
+The continuous left-to-right movement of the client logo strip, one of the two smooth motions on the page, with the Block wall (ADR 0003, ADR 0004). It stops while the reader points at or focuses the strip, and for readers who ask for less motion.
 _Avoid_: Marquee, ticker, carousel
 
 **Falling blocks**:
 The Hero picture: a canvas where Piece-coloured blocks drop one row per tick and stack, a full row Flashes and clears, and a full board Flashes and restarts. Stepped motion.
 _Avoid_: Tetris, game, animation loop
+
+**Settled stack**:
+The CTA banner picture: a still pile of Falling blocks pieces in their Piece colours, with Bevels, resting on the banner's bottom edge. No motion.
+_Avoid_: Tetris stack, block art
+
+**Typewriter**:
+The Hero's Accent word typing in, one letter per `--motion-type` tick behind a line cursor, once the Wake refresh reaches Drawn. The cursor goes as the last letter lands. Stepped motion (ADR 0005); under reduced motion the word shows at once.
+_Avoid_: Typing animation, text reveal
+
+**Block wall**:
+A front-page section between Articles and Clients: the seven Falling blocks pieces tiled into a 3D wall of Clay pieces with Ink outlines. Pieces glide calmly in and out, and a piece shows its Piece colour only while it glides or after a click (a clicked piece pops out towards the viewer like a piano key, holds, then sinks back), the camera Sways, and it follows the pointer (cursor right, camera right; cursor up, camera up). With Drift, the only smooth motion on the page (ADR 0004); still under reduced motion. The `/example_3d` page is its full-screen playground.
+_Avoid_: Tetris wall, 3D animation
+
+**Clay**:
+The Block wall's main material: pieces in the Theme's Paper, so a resting piece's front matches the page background (dark Clay on the dark Themes) and its shape reads only from shading, shadows and Ink outlines.
+_Avoid_: White, matte, untextured
+
+**Sway**:
+The Block wall camera's slow swing left and right around the wall, so piece sides and shadows shift.
+_Avoid_: Orbit, rotate, pan
 
 **Stepped motion**:
 Movement in a few discrete jumps instead of a smooth glide, the kind of motion the page uses everywhere except Drift.
@@ -135,5 +155,5 @@ A Template filled with real content. Here: the front page.
 _Avoid_: Screen, view
 
 **Behaviour wrapper**:
-A component that draws nothing itself and only adds e-ink motion to what it wraps (WakeRefresh, ScanlineDraw, Drift). Sits outside the atomic levels.
+A component that draws nothing itself and only adds e-ink motion to what it wraps (WakeRefresh, ScanlineDraw, Drift, Typewriter). Sits outside the atomic levels.
 _Avoid_: HOC, provider

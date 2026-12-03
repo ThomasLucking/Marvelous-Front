@@ -1,9 +1,9 @@
 import { AccentWord, FallingBlocks, Label, LinkCta } from "@/components/atoms";
-import { WakeRefresh } from "@/components/wrappers";
+import { Typewriter, WakeRefresh } from "@/components/wrappers";
 import { hero } from "@/content/site";
 
 /**
- * Hero: Label, h1 with one Accent word, lede, two LinkCta, and a picture
+ * Hero: Label, h1 with one Accent word (typed in by a Typewriter), lede, two LinkCta, and a picture
  * frame holding the Falling blocks. Copy 7 columns, picture 5.
  * `data-ghost` marks what gets a Ghost outline in the Wake refresh.
  */
@@ -17,7 +17,9 @@ export function Hero() {
             <Label ghost>{label}</Label>
             <h1 id="hero-title" data-ghost>
               {title.before}
-              <AccentWord>{title.accent}</AccentWord>
+              <AccentWord>
+                <Typewriter>{title.accent}</Typewriter>
+              </AccentWord>
               {title.after}
             </h1>
             <p className="hero__lede" data-ghost>
