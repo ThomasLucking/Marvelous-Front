@@ -107,9 +107,8 @@
     align-self: center;
   }
 
-  /* Picture frame: Paper fill, 1px Ink border, 4:3 like the 480×360 canvas */
+  /* Picture frame: Paper fill, 1px Ink border; the canvas sets the height */
   .hero__frame {
-    aspect-ratio: 4 / 3;
     background: var(--color-paper);
     border: var(--rule) solid var(--color-ink);
   }

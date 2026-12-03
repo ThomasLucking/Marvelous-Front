@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { motionMs, motionToken } from "./motionTokens";
+import { motionMs, motionToken } from "@/lib/motionTokens";
 
 /** Refresh lifecycle (design-system §3). Blank is `undefined`: nothing set yet. */
 export type RefreshState = "ghost" | "flash" | "drawn" | "clearing" | "settled";

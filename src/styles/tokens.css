@@ -146,6 +146,9 @@
 
   /* Structure: square corners, Bevel */
   --radius-block: 0px;
+  /* Bevel edge colours, for canvas code that draws the Bevel itself (FallingBlocks) */
+  --color-bevel-light: var(--bevel-light);
+  --color-bevel-dark: var(--bevel-dark);
   --shadow-bevel: inset 2px 2px 0 var(--bevel-light), inset -2px -2px 0 var(--bevel-dark);
   /* Pressed: the same bevel flipped, so the block reads pushed in (instant swap) */
   --shadow-bevel-pressed: inset 2px 2px 0 var(--bevel-dark), inset -2px -2px 0 var(--bevel-light);
