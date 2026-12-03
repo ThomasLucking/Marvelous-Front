@@ -1,5 +1,6 @@
 import {
   Articles,
+  BlockWall,
   Clients,
   CtaBanner,
   Footer,
@@ -18,6 +19,7 @@ function App() {
       services={<Services />}
       projects={<Projects />}
       articles={<Articles />}
+      blockWall={<BlockWall />}
       clients={<Clients />}
       cta={<CtaBanner />}
       footer={<Footer />}

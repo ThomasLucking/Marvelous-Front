@@ -5,5 +5,6 @@ export { Grain } from "./Grain";
 export { Label } from "./Label";
 export { LinkCta } from "./LinkCta";
 export { LogoPlaceholder } from "./LogoPlaceholder";
+export { SettledStack } from "./SettledStack";
 export { SkipLink } from "./SkipLink";
 export type { ForcedState } from "./state";

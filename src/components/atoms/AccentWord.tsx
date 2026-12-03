@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 type AccentWordProps = {
   children: ReactNode;
-  /** In the brand mark: accent colour, no fill. */
+  /** In the brand mark: serif italic, body size. */
   mark?: boolean;
 };
 
-/** Serif italic word on the accent Role fill + Bevel. */
+/** Pixel (Jersey 10) word in the accent Role colour, no fill. Brand mark: serif italic. */
 export function AccentWord({ children, mark }: AccentWordProps) {
   return (
     <span className={cn("accent", mark && "is-mark")}>

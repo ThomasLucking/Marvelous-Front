@@ -6,7 +6,7 @@ A single agency front page (section layout modelled on marvelous.digital/en, own
 
 - [`docs/CONTEXT.md`](docs/CONTEXT.md): glossary. Use its terms (Paper, Ink, Role, Theme, Refresh, Drift…) in code and docs, not the `_Avoid_` ones.
 - [`docs/design-system.md`](docs/design-system.md): design tokens, atomic levels (atoms → molecules → organisms → template → page), Refresh lifecycle.
-- [`docs/adr/`](docs/adr/): 0001 why motion is stepped · 0002 colour by Role and the three Themes · 0003 Wake-only Refresh, Scanline draw, Drift, Falling blocks.
+- [`docs/adr/`](docs/adr/): 0001 why motion is stepped · 0002 colour by Role and the three Themes · 0003 Wake-only Refresh, Scanline draw, Drift, Falling blocks · 0004 Block wall, the second smooth motion · 0005 pixel Accent word and the Hero Typewriter.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): how the app is laid out.
 - [`specs/`](specs/README.md): the port cut into 16 numbered specs, in build order. Work one spec at a time; its "Done when" list is the check.
 - [`docs/poc-variants.md`](docs/poc-variants.md): the static HTML/CSS Variants (`pocs/v1/`, `pocs/v2/`, `pocs/v3/`). **`pocs/v3/` with no `?v=` is the reference build**: port from it.
@@ -30,8 +30,8 @@ Import alias: `@/` → `src/`.
 
 1. **Colour by Role only.** Ink shades plus the seven Piece colours, each with one Role (ADR 0002). Role colours are fills, rules and large type; small text on a Role fill uses its `--color-on-role-*` pair. No hex/oklch in atoms, molecules or organisms.
 2. **Atoms, molecules and organisms use semantic tokens only** (`--color-paper`, `--color-role-*`, `--color-shape-*`, …), never primitive tokens (`--ink-7`, `--piece-t`). A Theme re-maps primitives only. Each level only builds from the levels below it (see ARCHITECTURE.md §3). Data types (`Shape`, `Link`…) are declared once, in `src/content/types.ts`; atoms and molecules `import type` them, never redeclare them.
-3. **No smooth motion**, except Drift on the logo strip. No CSS `transition`, tweens, springs or easing. Motion = stepped keyframes + Refresh timing (ADR 0001, ADR 0003).
-4. **Motion triggers are fixed:** Wake refresh on page load (Header + Hero only), Scanline draw when a picture first enters the viewport, Falling blocks ticks, Drift. Sections never Refresh on scroll. Hover/focus/press = instant Invert, never a Refresh.
+3. **No smooth motion**, except Drift on the logo strip and the Block wall (ADR 0004). No CSS `transition`, tweens, springs or easing. Motion = stepped keyframes + Refresh timing (ADR 0001, ADR 0003).
+4. **Motion triggers are fixed:** Wake refresh on page load (Header + Hero only), Scanline draw when a picture first enters the viewport, Typewriter on the Hero Accent word once the Wake refresh is Drawn (ADR 0005), Falling blocks ticks, Drift, Block wall glide/Sway/pointer follow. Sections never Refresh on scroll. Hover/focus/press = instant Invert, never a Refresh; the one exception is the Block wall click (pop and light, ADR 0004).
 5. **`prefers-reduced-motion`:** no Flash, no movement (no Scanline, no Drift, static Falling blocks), instant swaps; static Ghosting stays.
 6. **Pictures:** cards use Geometric art (CSS shapes), the Hero uses Falling blocks. Any photo is dithered at build time, once per Theme. Client logos are placeholders, never real marks.
 7. **Square corners** (`--radius-block: 0`); the ServiceRow toggle is the one circle. Hover styles only inside `@media (hover: hover)`.

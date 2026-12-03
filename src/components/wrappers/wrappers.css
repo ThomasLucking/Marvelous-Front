@@ -168,4 +168,35 @@
       overflow-x: auto;
     }
   }
+
+  /* ---- Typewriter: the full word holds the width, the typed part sits on top */
+  .typewriter {
+    display: inline-grid;
+  }
+
+  .typewriter__space,
+  .typewriter__typed {
+    grid-area: 1 / 1;
+  }
+
+  .typewriter__space {
+    visibility: hidden;
+  }
+
+  /* Line cursor in the word's colour, after the last typed letter. Its
+     margins cancel its box (no width, no height), so it never pushes what
+     follows and never grows the Accent word's tight line box: the typed word
+     stays on the line's baseline. It is hidden as the last letter lands. */
+  .typewriter__cursor {
+    display: inline-block;
+    width: 0.06em;
+    height: 0.75em;
+    margin-inline: 0.04em -0.1em;
+    margin-block-start: -0.75em;
+    background: currentColor;
+  }
+
+  .typewriter[data-done] .typewriter__cursor {
+    visibility: hidden;
+  }
 }

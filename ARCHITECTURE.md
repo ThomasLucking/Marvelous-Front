@@ -1,6 +1,6 @@
 # Architecture
 
-A static, single-page React app. No backend, no router beyond the `/system` check page, no data fetching: all content is local and any photo is pre-processed at build time.
+A static, single-page React app. No backend, no router beyond the `/system` check page and the `/example_3d` Block wall demo, no data fetching: all content is local and any photo is pre-processed at build time.
 
 Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-system.md`](docs/design-system.md). Decisions: [ADR 0001](docs/adr/0001-eink-motion-model.md) (stepped motion), [ADR 0002](docs/adr/0002-colour-by-role.md) (colour by Role, 3 Themes), [ADR 0003](docs/adr/0003-wake-only-refresh-scanline-drift.md) (Wake-only Refresh, Scanline draw, Drift, Falling blocks).
 
@@ -52,7 +52,7 @@ build.dither -> app.atoms: "static assets in public/\n(used by DitheredImage)" {
 
 ```
 src/
-├── main.tsx                 entry: mounts <App/> in StrictMode; `/system` → System
+├── main.tsx                 entry: mounts <App/> in StrictMode; `/system` → System, `/example_3d` → Example3d (lazy, so three.js stays off the front page)
 ├── App.tsx                  the Page: FrontPage + real copy
 ├── index.css                Tailwind + fonts, `@theme` mapping of the semantic tokens
 ├── styles/tokens.css        design tokens: primitive + semantic, 3 Themes
@@ -60,19 +60,22 @@ src/
 │   ├── utils.ts             cn() class merger
 │   ├── motionTokens.ts      reads motion tokens (ms, steps) from CSS at run time
 │   ├── fallingBlocks.ts     Falling blocks game logic: board, 7-bag, autoplayer, line clear (no DOM)
-│   └── fallingBlocks.test.ts  unit tests (bun test)
+│   ├── blockWall.ts         Block wall logic: tiles the 7 pieces into a wall, steps each piece's depth (no DOM)
+│   └── *.test.ts            unit tests (bun test)
 ├── components/
 │   ├── atoms/               LinkCta, AccentWord, GeometricArt, FallingBlocks,
-│   │                        LogoPlaceholder, Grain, Label, SkipLink
+│   │                        SettledStack, LogoPlaceholder, Grain, Label, SkipLink;
+│   │                        BlockWall3d (three.js, imported by path or lazily, never via the barrel)
 │   ├── molecules/           SectionHeading, Card, ServiceRow, ThemeSwitch
 │   ├── organisms/           Header, Hero, Services, Projects, Articles,
-│   │                        Clients, CtaBanner, Footer
-│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift; wakeContext.ts
+│   │                        BlockWall (lazy-loads BlockWall3d), Clients, CtaBanner, Footer
+│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift, Typewriter; wakeContext.ts
 ├── hooks/                   useRefresh, useInViewOnce, useTheme; reduced motion uses Motion's useReducedMotion
 ├── templates/FrontPage.tsx  section order + grid, no copy
-├── content/                 static copy (EN), services, projects, articles, clients, site; types.ts
-├── constants/               every module-level constant (themes, motion, fallingBlocks, system)
-└── pages/                   /system showcase: System.tsx (tokens), SystemAtoms.tsx, SystemMolecules.tsx
+├── content/                 static copy (EN), services, projects, articles, blockWall, clients, site, example3d; types.ts
+├── constants/               every module-level constant (themes, motion, fallingBlocks, blockWall, system)
+└── pages/                   /system showcase: System.tsx (tokens), SystemAtoms.tsx, SystemMolecules.tsx;
+                             /example_3d: Example3d.tsx (Block wall)
 ```
 
 ## 3. Layers
@@ -85,8 +88,8 @@ Each layer may only depend on the ones below it.
 | Template | FrontPage: section order + grid | organisms |
 | Organisms | Header, Hero, Services… (full sections) | molecules, atoms, behaviour wrappers, content |
 | Molecules | SectionHeading, Card, ServiceRow, ThemeSwitch (atoms grouped) | atoms, semantic tokens, content types |
-| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink | semantic tokens, content types |
-| Behaviour wrappers | WakeRefresh, ScanlineDraw, Drift (add motion, draw nothing) | hooks, semantic tokens, Motion |
+| Atoms | LinkCta, AccentWord, GeometricArt, FallingBlocks, SettledStack, LogoPlaceholder, Grain, Label, SkipLink | semantic tokens, content types |
+| Behaviour wrappers | WakeRefresh, ScanlineDraw, Drift, Typewriter (add motion, draw nothing) | hooks, semantic tokens, Motion |
 | Hooks | Refresh state machine, reduced motion, first-in-view, Theme | React, Motion |
 | Design tokens | Theme → Primitive → Semantic | nothing |
 
@@ -122,6 +125,7 @@ What moves, and nothing else:
 | Scanline draw | `IntersectionObserver` per picture | once per card picture (the Hero canvas has no Scanline draw) |
 | Drift | CSS animation on the logo track | continuous, paused on hover/focus |
 | Falling blocks | timer, `--motion-fall` (200ms) | one row per tick while the Hero is on screen |
+| Typewriter | timer, `--motion-type` (200ms) | once, the Hero Accent word, one letter per tick after the Wake refresh reaches Drawn |
 
 Sections do not Refresh on scroll. Hover, focus and touch press do **not** go through this engine: they are an instant Invert done in CSS.
 
@@ -135,12 +139,12 @@ Page (`App`) → Template (`FrontPage`) → organisms, with the molecules and at
 App
 └── FrontPage (template)
     ├── Header        WakeRefresh › nav · FR/EN
-    ├── Hero          WakeRefresh › display heading + Accent word · FallingBlocks
+    ├── Hero          WakeRefresh › display heading + Accent word (Typewriter) · FallingBlocks
     ├── Services      SectionHeading + 6 × ServiceRow card
     ├── Projects      SectionHeading + 6 × Card (ScanlineDraw › GeometricArt) + LinkCta
     ├── Articles      SectionHeading + 4 × Card (ScanlineDraw › GeometricArt)
     ├── Clients       SectionHeading + Drift › placeholder logos
-    ├── CtaBanner     "Let's begin your *…* journey"
+    ├── CtaBanner     "Let's begin your *…* journey" + SettledStack
     └── Footer        address · contact · legal · socials
 ```
 

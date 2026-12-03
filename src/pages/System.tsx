@@ -77,12 +77,12 @@ function ThemeColumn({ id, name }: (typeof THEMES)[number]) {
             </li>
           ))}
           <li className="flex flex-col gap-1">
-            <code className="type-small text-ink-muted">--font-numeral</code>
+            <code className="type-small text-ink-muted">--font-numeral (numbers, Accent word)</code>
             <span className="font-numeral text-3xl">01 02 03 04 05 06</span>
           </li>
           <li className="flex flex-col gap-1">
             <code className="type-small text-ink-muted">
-              --font-accent (Accent word)
+              --font-accent (brand mark)
             </code>
             <span className="type-h2">
               Make it{" "}

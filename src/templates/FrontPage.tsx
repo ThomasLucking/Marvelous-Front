@@ -6,6 +6,7 @@ type FrontPageProps = {
   services: ReactNode;
   projects: ReactNode;
   articles: ReactNode;
+  blockWall: ReactNode;
   clients: ReactNode;
   cta: ReactNode;
   footer: ReactNode;
@@ -24,6 +25,7 @@ export function FrontPage({
   services,
   projects,
   articles,
+  blockWall,
   clients,
   cta,
   footer,
@@ -39,6 +41,7 @@ export function FrontPage({
         {services}
         {projects}
         {articles}
+        {blockWall}
         {clients}
         {cta}
       </main>

@@ -6,7 +6,7 @@ Serve the reference: `cd pocs/v3 && python3 -m http.server 4175` → `/`, `?them
 
 ## Order
 
-Build top to bottom. Each spec only needs the ones above it.
+Build top to bottom. Each spec only needs the ones above it. After the 16: [`3d/`](3d/) holds the Block wall spec.
 
 | # | Spec | Phase | Needs | Size | Status |
 |---|---|---|---|---|---|

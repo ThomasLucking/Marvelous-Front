@@ -11,7 +11,7 @@ Structure follows **Atomic design** (Brad Frost): small parts combine into bigge
 | Level | Plain meaning | Here |
 |---|---|---|
 | **Design tokens** | Named raw values (a colour, a size, a duration) | `--piece-t`, `--color-role-service`, `--motion-flash` |
-| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, FallingBlocks, LogoPlaceholder, Grain, Label, SkipLink |
+| **Atoms** | Smallest UI piece, can't be split further | LinkCta, AccentWord, GeometricArt, FallingBlocks, SettledStack, LogoPlaceholder, Grain, Label, SkipLink |
 | **Molecules** | A few atoms working as one unit | SectionHeading, Card, ServiceRow, ThemeSwitch |
 | **Organisms** | A full page section built from molecules | Hero, Services, Footer |
 | **Templates** | The page skeleton: which organisms, in what order | Front page layout |
@@ -31,7 +31,7 @@ P: "Primitive tokens\n(raw values, no meaning)" {
   g: "--ink-0/1/3/7/11/15\nPaper, Surface and Ink shades"
   c: "--piece-i/o/t/s/z/j/l\nthe 7 Piece colours"
   s: "--space-1 … --space-32\n4px base: every allowed gap"
-  f: "Montserrat · Instrument Serif italic\nJersey 10 (numerals)"
+  f: "Montserrat · Instrument Serif italic (brand mark)\nJersey 10 (numerals, Accent word)"
   d: "--dur-120 / 200 / 600 / 640 / 45000\nevery allowed duration"
 }
 
@@ -40,13 +40,13 @@ S: "Semantic tokens\n(raw values given a job)" {
   c: "--color-paper · --color-surface · --color-ink\n--color-ink-muted · --color-ink-faint · --color-flash"
   r: "--color-role-* · --color-on-role-*\n--color-shape-1 … 7\nwhich colour for which Role"
   t: "--text-display … --text-label · --text-service\n--font-numeral"
-  m: "--motion-flash · --motion-ghost-hold · --motion-steps\n--motion-scanline · --motion-drift · --motion-fall"
+  m: "--motion-flash · --motion-ghost-hold · --motion-steps\n--motion-scanline · --motion-drift · --motion-fall\n--motion-type"
 }
 
 TH: "Themes\nBauhaus Light (default) · Arcade · Cartridge\nre-map primitives only"
 
 A: "Atoms\n(smallest UI pieces)" {
-  k: "LinkCta · AccentWord · Grain · Label\nGeometricArt · LogoPlaceholder · FallingBlocks\nSkipLink"
+  k: "LinkCta · AccentWord · Grain · Label\nGeometricArt · LogoPlaceholder · FallingBlocks\nSettledStack · SkipLink"
 }
 
 M: "Molecules\n(atoms grouped into one unit)" {
@@ -99,12 +99,12 @@ Each Piece colour has exactly one Role ([ADR 0002](./adr/0002-colour-by-role.md)
 | Role token | Piece | Used on |
 |---|---|---|
 | `--color-role-nav` | I | Header rule, nav and FR/EN fill, focus ring |
-| `--color-role-accent` | O | Accent word fill, Clients rules |
+| `--color-role-accent` | O | Accent word (large type), Clients rules |
 | `--color-role-service` | T | ServiceRow number, toggle, deliverable arrows, card hover border |
 | `--color-role-article` | S | Article card hover and focus fill |
 | `--color-role-alert` | Z | Skip link (no badges yet). 4.1:1 at best on light: bold label size and up |
 | `--color-role-project` | J | Project tags, project card hover and focus fill |
-| `--color-role-cta` | L | LinkCta hover, solid CTA, CTA banner frame |
+| `--color-role-cta` | L | LinkCta hover, solid CTA |
 
 `--color-on-role-*` is whichever of dark or light text has the higher contrast. On Bauhaus Light, T and J take light text and the rest dark; on Arcade and Cartridge every Piece takes dark text.
 
@@ -142,7 +142,8 @@ A Theme sets the primitives; semantic tokens and components stay the same. Set w
 | `--text-small` | Montserrat 400 | fixed | Meta (author, read time) |
 | `--text-label` | Montserrat 600, CAPS, wide tracking | fixed | "SEE THE PROJECT", "WHAT YOU GET" |
 | `--font-numeral` | Jersey 10 (pixel, SIL OFL, self-hosted) | 1.75rem | ServiceRow numbers 01–06 |
-| Accent word | Instrument Serif italic on accent fill | inherits | One word per heading |
+| Accent word | Jersey 10 (`--font-numeral`) in the accent Role colour, no fill | 1.2em of its heading | One word per heading |
+| `--font-accent` | Instrument Serif italic | inherits | Brand mark accent, serif placeholder logo |
 
 ### Spacing, grid and shape
 
@@ -161,6 +162,7 @@ A Theme sets the primitives; semantic tokens and components stay the same. Set w
 | `--motion-steps` | 3 | Jumps per Stepped motion |
 | `--motion-scanline` | 640ms in 8 bands | Scanline draw of a picture |
 | `--motion-fall` | 200ms | One Falling blocks tick |
+| `--motion-type` | 200ms | One Typewriter letter |
 | `--motion-drift` | 45s per loop | Client logo strip Drift |
 
 ## 3. Refresh lifecycle
@@ -207,7 +209,7 @@ H: "Hover / focus / touch press"
 
 R: "Wake refresh\nHeader + Hero, once" {shape: circle}
 S: "Scanline draw\nonce per picture, stepped"
-D: "Drift\nthe one smooth motion\npaused on hover/focus"
+D: "Drift\nsmooth (with the Block wall)\npaused on hover/focus"
 B: "Falling blocks\none row per 200ms tick"
 I: "Invert: instant state, NOT a Refresh\nRole fill + Bevel, or Paper-on-Ink"
 
@@ -230,12 +232,12 @@ direction: down
 Page: "Front page (Template)\nthe page skeleton"
 
 Header: "Header\ntop bar: nav · FR/EN switch · Theme switch · nav Role rule"
-Hero: "Hero\nbig headline + Accent word · Falling blocks"
+Hero: "Hero\nbig headline + typed Accent word · Falling blocks"
 Services: "Services\n6 × ServiceRow card (01–06), expandable"
 Projects: "Projects\n6 × Card with Geometric art · LinkCta"
 Articles: "Articles\n4 × Card with Geometric art (tag, author, read time)"
 Clients: "Clients\nDrift strip of placeholder logos"
-Cta: "CTA banner\n'Let's begin your *…* journey' in a cta Role frame"
+Cta: "CTA banner\n'Let's begin your *…* journey', Settled stack, no frame"
 Footer: "Footer\naddress · contact · legal · socials"
 
 Page -> Header

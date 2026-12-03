@@ -178,6 +178,24 @@
     }
   }
 
+  /* ---- Block wall (specs/3d/01): a wide band, 21:9, 4:3 on small screens */
+  .block-wall__band {
+    grid-column: 1 / -1;
+    /* Same space under the band as between the heading rule and the band
+       (SectionHeading margin + grid gap), so it sits evenly above the Clients rule. */
+    margin-bottom: calc(var(--gap-stack-lg) + var(--gap-grid));
+  }
+
+  .block-wall__frame {
+    aspect-ratio: 21 / 9;
+  }
+
+  @media (max-width: 767px) {
+    .block-wall__frame {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
   /* ---- Clients (spec 10): 2px accent Role rules, strip of logo cells ---- */
   /* The template's --gap-section gap goes inside the top rule, as in the POC */
   .clients {
@@ -214,16 +232,21 @@
     margin-top: var(--gap-stack-sm);
   }
 
-  /* ---- CTA banner (spec 10): one 4px cta Role border, not border + shadow
-     (forced-colors drops shadows) */
+  /* ---- CTA banner (spec 10): no frame, no inset: text on the grid's left
+     edge, the Settled stack on its right edge, both on one baseline */
   .cta {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--gap-stack) var(--gap-stack-lg);
+  }
+
+  .cta__body {
     display: flex;
     flex-direction: column;
     align-items: start;
     gap: var(--gap-stack);
-    padding: var(--gap-stack-lg);
-    border: calc(2 * var(--rule-strong)) solid var(--color-role-cta);
   }
 
   .cta h2 {
@@ -287,7 +310,12 @@
     }
 
     .cta {
-      padding: var(--gap-stack);
+      grid-template-columns: 1fr;
+    }
+
+    .cta .settled-stack {
+      --stack-cell: 1.75rem;
+      justify-self: end;
     }
   }
 }

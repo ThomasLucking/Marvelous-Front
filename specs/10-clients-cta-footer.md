@@ -9,7 +9,7 @@
 
 **Build** (`src/components/organisms/`):
 - `Clients`: "They *trust* us", a strip of 12 LogoPlaceholder cells (min 240×120, 1px Ink left rule), note Label under it. Rendered twice in a track (second copy `aria-hidden`) so Drift can loop later. The strip is a focusable `region` labelled "Client logos (placeholders)".
-- `CtaBanner` (`id="contact"`): "Let's begin your *digital* journey", one line, solid LinkCta to the mailto. Frame: 4px cta Role border (one border, not border + shadow: forced-colors drops shadows).
+- `CtaBanner` (`id="contact"`): "Let's begin your *digital* journey" (Accent word), one line, solid LinkCta to the mailto, a SettledStack on the right. No frame.
 - `Footer`: four columns (Studio address, Contact, Legal, Follow) + the "proof of concept" legal line. Links Invert to Ink.
 
 **Rules:**
