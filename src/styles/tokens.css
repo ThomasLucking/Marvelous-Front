@@ -19,7 +19,10 @@
 }
 
 /* ---- 1. Primitives (default Theme: Bauhaus Light) ----------------------- */
-:root {
+/* [data-theme="none"] forces Bauhaus Light inside a dark page (the /system
+   Light column), so it does not inherit the Theme set on <html>. */
+:root,
+[data-theme="none"] {
   /* Surface & Ink */
   --ink-0: #f2f0ea; /* Paper */
   --ink-1: #f9f8f4; /* Raised surface (ServiceRow card) */
