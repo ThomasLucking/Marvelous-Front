@@ -169,16 +169,11 @@
     border-block: var(--rule-strong) solid var(--color-role-accent);
   }
 
-  /* Drift (spec 13) animates .clients__track; static here */
+  /* The Drift wrapper (wrappers.css) moves the track inside */
   .clients__drift {
     grid-column: 1 / -1;
     overflow: hidden;
     border-block: var(--rule) solid var(--color-ink);
-  }
-
-  .clients__track {
-    display: flex;
-    width: max-content;
   }
 
   .clients__set {
