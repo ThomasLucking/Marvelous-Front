@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import { COLS, ROWS, SHAPE_COLOR } from "@/constants/fallingBlocks";
 import { createGame, type Game } from "@/lib/fallingBlocks";
+import { motionMs } from "@/lib/motionTokens";
 
 /**
  * The Hero picture: Piece-coloured blocks drop one row per --motion-fall tick
@@ -22,10 +23,6 @@ export function FallingBlocks({ label }: { label: string }) {
     if (!canvas || !ctx) return;
     const game = createGame();
     const token = (name: string) => getComputedStyle(canvas).getPropertyValue(name).trim();
-    const ms = (name: string) => {
-      const v = token(name);
-      return v.endsWith("ms") ? parseFloat(v) : parseFloat(v) * 1000;
-    };
 
     let dpr = 1;
     // Backing store = displayed size × devicePixelRatio. Rounding cell edges
@@ -47,7 +44,7 @@ export function FallingBlocks({ label }: { label: string }) {
     const run = () => {
       clearTimeout(timer);
       if (reduced || !visible || document.hidden) return;
-      const wait = game.tick({ fall: ms("--motion-fall"), flash: ms("--motion-flash") });
+      const wait = game.tick({ fall: motionMs("--motion-fall"), flash: motionMs("--motion-flash") });
       draw();
       timer = window.setTimeout(run, wait);
     };
