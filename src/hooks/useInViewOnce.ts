@@ -1,13 +1,17 @@
 import { useEffect, useState, type RefObject } from "react";
+import { SCANLINE_TRIGGER } from "@/constants/motion";
 
 /**
  * True once the element has entered the viewport, then stays true.
- * The huge top margin counts everything above the viewport as seen, so an
- * element skipped by a fast scroll or an anchor jump still counts (spec 12).
+ * Defaults to SCANLINE_TRIGGER (spec 12).
  */
 export function useInViewOnce(
   ref: RefObject<Element | null>,
-  { enabled = true, threshold = 0.25, rootMargin = "100000px 0px 0px 0px" } = {},
+  {
+    enabled = true,
+    threshold = SCANLINE_TRIGGER.threshold,
+    rootMargin = SCANLINE_TRIGGER.rootMargin,
+  }: { enabled?: boolean; threshold?: number; rootMargin?: string } = {},
 ) {
   const [seen, setSeen] = useState(false);
 
