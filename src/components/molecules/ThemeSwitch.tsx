@@ -1,11 +1,12 @@
 import { useRef, type KeyboardEvent } from "react";
 import type { ForcedState } from "@/components/atoms";
-import { useTheme, type ThemeId } from "@/hooks/useTheme";
+import type { ThemeOption } from "@/content/types";
+import { useTheme } from "@/hooks/useTheme";
 
 type ThemeSwitchProps = {
   /** Accessible name of the group, e.g. "Theme". */
   label: string;
-  themes: { id: ThemeId; label: string }[];
+  themes: ThemeOption[];
   /** /system only: forces an Invert state on the first unchecked button. */
   state?: ForcedState;
 };

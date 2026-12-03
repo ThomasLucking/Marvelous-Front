@@ -1,8 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { THEMES } from "@/constants/themes";
-
-/** A Theme id; undefined is the default (Bauhaus Light). */
-export type ThemeId = (typeof THEMES)[number]["id"];
+import type { ThemeId } from "@/content/types";
 
 const STORAGE_KEY = "theme";
 const root = () => document.documentElement;

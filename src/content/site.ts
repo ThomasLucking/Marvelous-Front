@@ -1,5 +1,4 @@
-import type { ThemeId } from "@/hooks/useTheme";
-import type { Accented, Link } from "./types";
+import type { Accented, Link, ThemeOption } from "./types";
 
 /** Copy for Header, Hero, CTA banner, Footer (pocs/v3/index.html). */
 
@@ -19,7 +18,7 @@ export const header = {
     { id: undefined, label: "Light" },
     { id: "arcade", label: "Arcade" },
     { id: "cartridge", label: "Cartridge" },
-  ] satisfies { id: ThemeId; label: string }[],
+  ] satisfies ThemeOption[],
   languageLabel: "Language",
   languages: [
     { code: "fr", label: "FR", href: "#", current: false },
