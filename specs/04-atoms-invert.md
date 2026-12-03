@@ -26,8 +26,8 @@
 - Use Tailwind classes or a small CSS module; either way only semantic tokens.
 
 **Done when:**
-- [ ] Each atom is on `/system` in all three Themes, in default, hover, focus and pressed state.
-- [ ] Tapping on a phone (or devtools touch mode) leaves no fill stuck on.
-- [ ] `grep -r "transition" src/` finds nothing.
+- [x] Each atom is on `/system` in all three Themes, in default, hover, focus and pressed state.
+- [x] Tapping on a phone (or devtools touch mode) leaves no fill stuck on.
+- [x] `grep -r "transition" src/` finds nothing.
 
 **Not here:** Geometric art (05), Card and SectionHeading (06), FallingBlocks (14).

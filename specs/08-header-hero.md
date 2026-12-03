@@ -19,7 +19,7 @@
 - Mark the elements that get a Ghost outline later (`data-ghost` in the POC): brand, nav list, FR/EN, Label, h1, lede, each CTA, picture frame. A prop or data attribute is enough.
 
 **Done when:**
-- [ ] Header and Hero match the POC at 375, 800 and 1440px in three Themes (POC with JS disabled shows the static state).
-- [ ] Nav anchors scroll to their sections.
+- [x] Header and Hero match the POC at 375, 800 and 1440px in three Themes (POC with JS disabled shows the static state).
+- [x] Nav anchors scroll to their sections.
 
 **Not here:** Wake refresh (11), Falling blocks canvas (14).

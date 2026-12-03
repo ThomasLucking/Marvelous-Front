@@ -13,13 +13,15 @@ A single agency front page (section layout modelled on marvelous.digital/en, own
 
 ## Stack
 
-React 19 · Vite 8 · Bun · Tailwind v4 · Motion · shadcn (base-ui) · TypeScript 7 · oxlint.
+React 19 · Vite 8 · Bun · Tailwind v4 · Motion · TypeScript 7 · oxlint.
 
 ```sh
 bun install
 bun run dev      # Vite dev server
 bun run build    # tsc -b && vite build
 bun run lint     # oxlint
+bun run test     # bun test (Falling blocks logic)
+bun run preview  # serve the build under /Marvelous-Front/, like GitHub Pages
 ```
 
 Import alias: `@/` → `src/`.
@@ -44,4 +46,4 @@ Import alias: `@/` → `src/`.
 
 ## Current state
 
-Specs 01–09 are on `main`: tokens, Themes and fonts (`src/styles/tokens.css`), the `/system` page, the template, the atoms, the molecules, and the Header, Hero, Services, Projects and Articles sections, all static. Specs 10–16 are open PRs (#36–#43), one per spec: the last sections, motion (11–14) and ship (15–16). §6 of ARCHITECTURE.md lists what `main` still lacks.
+Complete: all 16 specs are merged on `main` (PRs #26–#43) and the site deploys to GitHub Pages (<https://thomaslucking.github.io/Marvelous-Front/>) on every push to `main`. §6 of ARCHITECTURE.md lists the known gaps.

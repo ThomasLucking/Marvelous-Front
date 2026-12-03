@@ -18,8 +18,8 @@
 - Decorative: `aria-hidden="true"`.
 
 **Done when:**
-- [ ] All 10 compositions match the POC side by side (screenshot at 1440px).
-- [ ] Switching Theme recolours them.
-- [ ] On `/system` in all three Themes.
+- [x] All 10 compositions match the POC side by side (screenshot at 1440px).
+- [x] Switching Theme recolours them.
+- [x] On `/system` in all three Themes.
 
 **Not here:** Scanline draw (12). The card around it (06).

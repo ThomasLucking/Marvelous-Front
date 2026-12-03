@@ -8,26 +8,26 @@ Serve the reference: `cd pocs/v3 && python3 -m http.server 4175` → `/`, `?them
 
 Build top to bottom. Each spec only needs the ones above it.
 
-| # | Spec | Phase | Needs | Size |
-|---|---|---|---|---|
-| 01 | [Tokens, Themes, fonts](01-tokens-themes-fonts.md) | Foundation | — | 2–3 h |
-| 02 | [System page](02-system-page.md) | Foundation | 01 | 1 h |
-| 03 | [Template and grid](03-template-grid.md) | Foundation | 01 | 1–2 h |
-| 04 | [Atoms and Invert states](04-atoms-invert.md) | Pieces | 02 | 2–3 h |
-| 05 | [Geometric art](05-geometric-art.md) | Pieces | 04 | 1–2 h |
-| 06 | [SectionHeading and Card](06-section-heading-card.md) | Pieces | 05 | 2 h |
-| 07 | [ServiceRow](07-service-row.md) | Pieces | 04 | 2 h |
-| 08 | [Header and Hero (static)](08-header-hero.md) | Sections | 03, 04 | 2 h |
-| 09 | [Services, Projects, Articles](09-services-projects-articles.md) | Sections | 06, 07 | 1–2 h |
-| 10 | [Clients, CTA banner, Footer](10-clients-cta-footer.md) | Sections | 04 | 2 h |
-| 11 | [Wake refresh](11-wake-refresh.md) | Motion | 08 | 3–4 h |
-| 12 | [Scanline draw](12-scanline-draw.md) | Motion | 11 | 2 h |
-| 13 | [Drift](13-drift.md) | Motion | 10 | 30 min |
-| 14 | [Falling blocks](14-falling-blocks.md) | Motion | 08 | 4–6 h |
-| 15 | [Theme switch and deploy](15-theme-switch-deploy.md) | Ship | all | 2–3 h |
-| 16 | [Theme switch control](16-theme-switch-control.md) | Ship | 08, 15 | 1–2 h |
+| # | Spec | Phase | Needs | Size | Status |
+|---|---|---|---|---|---|
+| 01 | [Tokens, Themes, fonts](01-tokens-themes-fonts.md) | Foundation | — | 2–3 h | Done, [#7](https://github.com/ThomasLucking/Marvelous-Front/pull/7) |
+| 02 | [System page](02-system-page.md) | Foundation | 01 | 1 h | Done, [#24](https://github.com/ThomasLucking/Marvelous-Front/pull/24) |
+| 03 | [Template and grid](03-template-grid.md) | Foundation | 01 | 1–2 h | Done, [#26](https://github.com/ThomasLucking/Marvelous-Front/pull/26) |
+| 04 | [Atoms and Invert states](04-atoms-invert.md) | Pieces | 02 | 2–3 h | Done, [#27](https://github.com/ThomasLucking/Marvelous-Front/pull/27) |
+| 05 | [Geometric art](05-geometric-art.md) | Pieces | 04 | 1–2 h | Done, [#30](https://github.com/ThomasLucking/Marvelous-Front/pull/30) |
+| 06 | [SectionHeading and Card](06-section-heading-card.md) | Pieces | 05 | 2 h | Done, [#32](https://github.com/ThomasLucking/Marvelous-Front/pull/32) |
+| 07 | [ServiceRow](07-service-row.md) | Pieces | 04 | 2 h | Done, [#33](https://github.com/ThomasLucking/Marvelous-Front/pull/33) |
+| 08 | [Header and Hero (static)](08-header-hero.md) | Sections | 03, 04 | 2 h | Done, [#34](https://github.com/ThomasLucking/Marvelous-Front/pull/34) |
+| 09 | [Services, Projects, Articles](09-services-projects-articles.md) | Sections | 06, 07 | 1–2 h | Done, [#35](https://github.com/ThomasLucking/Marvelous-Front/pull/35) |
+| 10 | [Clients, CTA banner, Footer](10-clients-cta-footer.md) | Sections | 04 | 2 h | Done, [#36](https://github.com/ThomasLucking/Marvelous-Front/pull/36) |
+| 11 | [Wake refresh](11-wake-refresh.md) | Motion | 08 | 3–4 h | Done, [#37](https://github.com/ThomasLucking/Marvelous-Front/pull/37) |
+| 12 | [Scanline draw](12-scanline-draw.md) | Motion | 11 | 2 h | Done, [#38](https://github.com/ThomasLucking/Marvelous-Front/pull/38) |
+| 13 | [Drift](13-drift.md) | Motion | 10 | 30 min | Done, [#39](https://github.com/ThomasLucking/Marvelous-Front/pull/39) |
+| 14 | [Falling blocks](14-falling-blocks.md) | Motion | 08 | 4–6 h | Done, [#40](https://github.com/ThomasLucking/Marvelous-Front/pull/40) |
+| 15 | [Theme switch and deploy](15-theme-switch-deploy.md) | Ship | all | 2–3 h | Done, [#41](https://github.com/ThomasLucking/Marvelous-Front/pull/41) |
+| 16 | [Theme switch control](16-theme-switch-control.md) | Ship | 08, 15 | 1–2 h | Done, [#43](https://github.com/ThomasLucking/Marvelous-Front/pull/43) |
 
-Total: roughly 4–5 working days.
+Total: roughly 4–5 working days. All 16 are done and merged on `main`.
 
 ## Why this order
 

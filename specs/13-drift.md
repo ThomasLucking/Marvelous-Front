@@ -12,8 +12,8 @@
 - This is the only `linear`/smooth animation allowed. Add a comment saying so (ADR 0003), so nobody copies it elsewhere.
 
 **Done when:**
-- [ ] The loop has no visible jump at the seam.
-- [ ] Hover pauses, Tab into the strip pauses.
-- [ ] Reduced motion: still, scrollable.
+- [x] The loop has no visible jump at the seam.
+- [x] Hover pauses, Tab into the strip pauses.
+- [x] Reduced motion: still, scrollable.
 
 **Not here:** anything else that moves.

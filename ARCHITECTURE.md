@@ -6,7 +6,7 @@ Vocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Visual rules: [`docs/design-sy
 
 **Reference build:** `pocs/v3/` (Control, no `?v=`) is the static HTML/CSS version of this app. Port from it; its `tokens.css`, `roles.css` and `shapes.css` map onto the token and atom layers below.
 
-> **Status:** the static page is built spec by spec ([`specs/`](specs/README.md)); specs 01–09 are on `main`, 10–16 are open PRs. Everything marked _planned_ below is not on `main` yet.
+> **Status:** complete. All 16 specs ([`specs/`](specs/README.md)) are merged on `main` and the site is live at <https://thomaslucking.github.io/Marvelous-Front/> (`/system` for the component showcase).
 
 ---
 
@@ -29,7 +29,7 @@ app: "Runtime (browser)" {
   wrappers: "Behaviour wrappers\nadd e-ink motion, draw nothing"
   template: "Template\nsection order + grid"
   page: "Page: App (front page)\ntemplate + real copy"
-  sys: "/system page\nshowcase to check every piece"
+  sys: "/system page\nshowcase: tokens, atoms, molecules"
 
   tokens -> atoms: "styles"
   atoms -> molecules -> organisms: "combine into"
@@ -38,7 +38,6 @@ app: "Runtime (browser)" {
   template -> page: "filled with content"
   atoms -> sys
   molecules -> sys
-  organisms -> sys
 }
 
 build.dither -> app.atoms: "static assets in public/\n(used by DitheredImage)" {style.stroke-dash: 4}
@@ -46,8 +45,8 @@ build.dither -> app.atoms: "static assets in public/\n(used by DitheredImage)" {
 
 - **Vite** bundles the app; **Bun** runs scripts and installs deps.
 - **Tailwind v4** reads tokens from CSS variables (`@theme`), so tokens are the single source of styling.
-- **Motion** is used only for stepped keyframes and Refresh timing. Drift is plain CSS.
-- Output is a static `dist/`, intended for GitHub Pages.
+- **Motion** provides `useReducedMotion` only. Every keyframe (Ghost clear, Scanline draw, Drift) is CSS, and the Refresh timing is timers that read the motion tokens.
+- Output is a static `dist/`, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## 2. Folder layout
 
@@ -58,24 +57,22 @@ src/
 ├── index.css                Tailwind + fonts, `@theme` mapping of the semantic tokens
 ├── styles/tokens.css        design tokens: primitive + semantic, 3 Themes
 ├── lib/
-│   └── utils.ts             cn() class merger
+│   ├── utils.ts             cn() class merger
+│   ├── motionTokens.ts      reads motion tokens (ms, steps) from CSS at run time
+│   ├── fallingBlocks.ts     Falling blocks game logic: board, 7-bag, autoplayer, line clear (no DOM)
+│   └── fallingBlocks.test.ts  unit tests (bun test)
 ├── components/
-│   ├── atoms/               LinkCta, AccentWord, GeometricArt,
+│   ├── atoms/               LinkCta, AccentWord, GeometricArt, FallingBlocks,
 │   │                        LogoPlaceholder, Grain, Label, SkipLink
-│   ├── molecules/           SectionHeading, Card, ServiceRow
-│   └── organisms/           Header, Hero, Services, Projects, Articles
+│   ├── molecules/           SectionHeading, Card, ServiceRow, ThemeSwitch
+│   ├── organisms/           Header, Hero, Services, Projects, Articles,
+│   │                        Clients, CtaBanner, Footer
+│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift; wakeContext.ts
+├── hooks/                   useRefresh, useInViewOnce, useTheme; reduced motion uses Motion's useReducedMotion
 ├── templates/FrontPage.tsx  section order + grid, no copy
-├── content/                 static copy (EN), services, projects, articles; types.ts
-├── constants/               every module-level constant (lookup tables, class maps, magic numbers)
-└── pages/System.tsx         /system showcase: tokens, atoms, molecules, organisms
-
-planned:
-├── components/
-│   ├── atoms/               FallingBlocks (spec 14)
-│   ├── molecules/           ThemeSwitch (spec 16)
-│   ├── organisms/           Clients, CtaBanner, Footer (spec 10)
-│   └── wrappers/            WakeRefresh, ScanlineDraw, Drift (specs 11–13)
-└── hooks/                   useRefresh, useInViewOnce, useTheme (specs 11, 12, 15); reduced motion uses Motion's useReducedMotion
+├── content/                 static copy (EN), services, projects, articles, clients, site; types.ts
+├── constants/               every module-level constant (themes, motion, fallingBlocks, system)
+└── pages/                   /system showcase: System.tsx (tokens), SystemAtoms.tsx, SystemMolecules.tsx
 ```
 
 ## 3. Layers
@@ -147,7 +144,7 @@ App
     └── Footer        address · contact · legal · socials
 ```
 
-## 6. Known gaps (scaffold → target)
+## 6. Known gaps
 
-1. No Theme switch control yet: spec 15 adds `useTheme` (`?theme=` or the saved choice); the control that calls it is spec 16.
-2. No dither step in the build yet (only needed once photos are added).
+1. No dither step in the build yet (only needed once photos are added).
+2. `/system` shows tokens, atoms and molecules; organisms and the FallingBlocks canvas are checked on the front page itself.

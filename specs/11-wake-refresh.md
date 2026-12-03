@@ -29,8 +29,8 @@
 - Motion (the library) only if it makes stepped keyframes simpler; timers + `data-state` + CSS is what the POC does and is enough.
 
 **Done when:**
-- [ ] Recorded load (devtools Performance, screenshots) shows each state in order, no smooth frames.
-- [ ] Reduced motion on: no grey frame at all.
-- [ ] Runs once in StrictMode dev (no double Flash).
+- [x] Recorded load (devtools Performance, screenshots) shows each state in order, no smooth frames.
+- [x] Reduced motion on: no grey frame at all.
+- [x] Runs once in StrictMode dev (no double Flash).
 
 **Not here:** Scanline draw itself (12).

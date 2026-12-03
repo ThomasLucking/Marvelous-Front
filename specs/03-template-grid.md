@@ -17,8 +17,8 @@
 - No scroll hijacking, normal page scroll.
 
 **Done when:**
-- [ ] Eight labelled placeholder blocks stack in order with the right gaps at 375, 800 and 1440px.
-- [ ] Skip link (built in 04) target `#main` exists.
-- [ ] All copy from `index.html` is in `src/content/`.
+- [x] Eight labelled placeholder blocks stack in order with the right gaps at 375, 800 and 1440px.
+- [x] Skip link (built in 04) target `#main` exists.
+- [x] All copy from `index.html` is in `src/content/`.
 
 **Not here:** what is inside each section (08–10).

@@ -1,6 +1,6 @@
 # 02 · System page
 
-**What:** a `/system` page that shows the tokens now and every atom, molecule and organism as they get built, in all three Themes side by side.
+**What:** a `/system` page that shows the tokens now and every atom and molecule as they get built (organisms are checked on the front page), in all three Themes side by side.
 
 **Port from:** nothing in the POC (it has no showcase). Spec: `design-system.md` §7.
 
@@ -12,10 +12,10 @@
 
 **Rules:**
 - Swatches read semantic tokens, never primitives (same rule as components).
-- Add a block here in every later spec: that is how each spec gets checked.
+- Add a block here in every later atom or molecule spec: that is how each piece gets checked.
 
 **Done when:**
-- [ ] `/system` shows all swatches and the type scale in three Themes.
-- [ ] On-role text is readable on every Role swatch (eyeball against the contrast notes in `tokens.css`).
+- [x] `/system` shows all swatches and the type scale in three Themes.
+- [x] On-role text is readable on every Role swatch (eyeball against the contrast notes in `tokens.css`).
 
 **Not here:** the Theme switch on the real page (16).

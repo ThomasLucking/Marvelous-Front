@@ -20,9 +20,9 @@
 - At phone width the group stays on one line and wraps with FR/EN, not apart from it.
 
 **Done when:**
-- [ ] Clicking each button switches the page Theme instantly, and the checked button matches the live Theme after a reload and with `?theme=`.
-- [ ] Keyboard: Tab lands on the checked button, arrows change the Theme, focus ring shows.
-- [ ] Screen reader reads "Theme, radio group, Arcade, checked, 2 of 3".
-- [ ] It looks right in all three Themes on `/system` (on-role text readable on the fill).
+- [x] Clicking each button switches the page Theme instantly, and the checked button matches the live Theme after a reload and with `?theme=`.
+- [x] Keyboard: Tab lands on the checked button, arrows change the Theme, focus ring shows.
+- [x] Screen reader reads "Theme, radio group, Arcade, checked, 2 of 3".
+- [x] It looks right in all three Themes on `/system` (on-role text readable on the fill).
 
 **Not here:** `useTheme`, `?theme=`, saving the choice and the no-flash script (15). New Themes (an ADR).
