@@ -6,6 +6,9 @@ export const THEMES = [
   { id: "cartridge", name: "Cartridge" },
 ] as const;
 
+/** localStorage key for the saved Theme. index.html reads the same key before first paint. */
+export const THEME_STORAGE_KEY = "theme";
+
 export const SURFACES = [
   { token: "--color-paper", swatch: "bg-paper" },
   { token: "--color-surface", swatch: "bg-surface" },

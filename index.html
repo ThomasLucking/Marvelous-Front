@@ -6,7 +6,8 @@
     <!-- Wake refresh: hide Header + Hero from the first paint (Blank) -->
     <script>document.documentElement.classList.add("js")</script>
     <!-- Theme before first paint, so a dark Theme never flashes light.
-         ?theme= wins, then the saved choice. Keep in step with src/hooks/useTheme.ts. -->
+         ?theme= wins, then the saved choice. Keep the key in step with THEME_STORAGE_KEY
+         and the ids with THEMES, both in src/constants/themes.ts. -->
     <script>
       (function () {
         var ok = /^(arcade|cartridge)$/;

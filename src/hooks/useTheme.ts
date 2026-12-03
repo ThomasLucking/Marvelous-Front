@@ -1,11 +1,12 @@
 import { useCallback, useSyncExternalStore } from "react";
-import { THEMES } from "@/constants/themes";
+import { THEMES, THEME_STORAGE_KEY } from "@/constants/themes";
 
 /** A Theme id; undefined is the default (Bauhaus Light). */
 export type ThemeId = (typeof THEMES)[number]["id"];
 
-const STORAGE_KEY = "theme";
-const root = () => document.documentElement;
+function root() {
+  return document.documentElement;
+}
 
 /**
  * The first pick happens before first paint, in index.html (?theme= wins,
@@ -30,8 +31,8 @@ export function useTheme() {
     if (next) root().dataset.theme = next;
     else delete root().dataset.theme;
     try {
-      if (next) localStorage.setItem(STORAGE_KEY, next);
-      else localStorage.removeItem(STORAGE_KEY);
+      if (next) localStorage.setItem(THEME_STORAGE_KEY, next);
+      else localStorage.removeItem(THEME_STORAGE_KEY);
     } catch {
       // Storage blocked (private mode): the choice lasts until reload.
     }
