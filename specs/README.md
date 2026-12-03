@@ -34,7 +34,7 @@ Total: roughly 4–5 working days.
 1. **Tokens first.** Every component reads semantic tokens (hard rule 2). Build anything before them and you rewrite its colours later.
 2. **A place to look before a page to look at.** The `/system` page shows each piece in all three Themes as soon as it exists.
 3. **Static before motion.** Every section is drawn and correct with no motion. Motion only wraps finished sections (Behaviour wrappers draw nothing), and the static page is also what `prefers-reduced-motion` shows.
-4. **Motion from shared to isolated.** The Wake refresh brings the shared hooks (`useReducedMotion`, timing from tokens). Scanline draw reuses its reduced-motion hook. Drift is one CSS rule. Falling blocks is the biggest and stands alone, so it goes last and can slip without blocking anything.
+4. **Motion from shared to isolated.** The Wake refresh brings the shared pieces (Motion's `useReducedMotion`, timing from tokens). Scanline draw reuses the same hook. Drift is one CSS rule. Falling blocks is the biggest and stands alone, so it goes last and can slip without blocking anything.
 5. **Ship last.** Theme switch and GitHub Pages need the finished page.
 
 ## Spec format

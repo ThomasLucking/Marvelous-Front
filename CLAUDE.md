@@ -33,7 +33,7 @@ Import alias: `@/` → `src/`.
 5. **`prefers-reduced-motion`:** no Flash, no movement (no Scanline, no Drift, static Falling blocks), instant swaps; static Ghosting stays.
 6. **Pictures:** cards use Geometric art (CSS shapes), the Hero uses Falling blocks. Any photo is dithered at build time, once per Theme. Client logos are placeholders, never real marks.
 7. **Square corners** (`--radius-block: 0`); the ServiceRow toggle is the one circle. Hover styles only inside `@media (hover: hover)`.
-8. New domain term or design decision → update `docs/CONTEXT.md` or add an ADR.
+8. **Docs follow the code, as you go.** When a change makes a doc wrong (a file, hook, prop, library, behaviour or decision it names in `specs/`, `docs/`, `ARCHITECTURE.md` or this file), update that doc in the same task, following the docs-branch rule below, and list the docs you changed in your reply. New domain term or design decision → update `docs/CONTEXT.md` or add an ADR.
 9. **Every constant lives in `src/constants/`.** Module-level `const` values (lookup tables, class maps, magic numbers, state lists) go in a file there, named by topic (`themes.ts`, `system.ts`…), and are imported via `@/constants/…`. Never declare one at the top of a component, page or hook. Copy and content data stay in `src/content/`; values computed at runtime are not constants.
 
 ## Git workflow

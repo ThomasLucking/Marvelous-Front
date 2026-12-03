@@ -75,7 +75,7 @@ planned:
 │   ├── molecules/           ThemeSwitch (spec 16)
 │   ├── organisms/           Clients, CtaBanner, Footer (spec 10)
 │   └── wrappers/            WakeRefresh, ScanlineDraw, Drift (specs 11–13)
-└── hooks/                   useRefresh, useReducedMotion, useInViewOnce, useTheme (specs 11, 12, 15)
+└── hooks/                   useRefresh, useInViewOnce, useTheme (specs 11, 12, 15); reduced motion uses Motion's useReducedMotion
 ```
 
 ## 3. Layers

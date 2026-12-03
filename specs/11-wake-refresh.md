@@ -7,9 +7,9 @@
 - `pocs/v3/base.css` lines 840–890 (what each state looks like) and 892–911 (reduced motion).
 
 **Build:**
-- `src/hooks/useReducedMotion.ts` (live: reacts when the setting changes).
+- Reduced motion: `useReducedMotion` from `motion/react`, no custom hook. It reads the setting once, on the first render: enough for a Refresh that runs once.
 - `src/hooks/useRefresh.ts`: the state machine. Reads `--motion-flash`, `--motion-ghost-hold`, `--motion-steps` from CSS at run time.
-- `src/components/wrappers/WakeRefresh.tsx`: draws nothing, sets `data-state` on what it wraps.
+- `src/components/wrappers/WakeRefresh.tsx`: draws nothing. Takes one child element and sets `data-refresh="wake"` and `data-state` on it with `cloneElement` (no wrapping element), like the POC's `<header>` and Hero `<section>`.
 
 **Timeline** (flash = 120ms):
 
