@@ -286,4 +286,4 @@ A native `<details>` on a Surface card with a 1px Ink-faint border and square co
 
 ## 7. Where it's checked
 
-`/system` route: every token swatch in all three Themes, the type scale, and each atom, molecule and organism in every state from §5, rendered on real Paper with Grain.
+`/system` route: every token swatch in all three Themes, the type scale, and each atom and molecule in every state from §5, rendered on real Paper with Grain. Organisms and the FallingBlocks canvas are checked on the front page itself.

@@ -18,7 +18,7 @@
 - Footer: 4 columns ≥1024, 2 at 640–1023, 1 below.
 
 **Done when:**
-- [ ] All three match the POC at three widths and three Themes (static strip, first set visible).
-- [ ] Screen reader reads the 12 logos once, not 24.
+- [x] All three match the POC at three widths and three Themes (static strip, first set visible).
+- [x] Screen reader reads the 12 logos once, not 24.
 
 **Not here:** Drift (13).

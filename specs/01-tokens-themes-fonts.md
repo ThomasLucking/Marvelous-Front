@@ -19,9 +19,9 @@
 - Body gets Paper + Grain (`--paper-grain`).
 
 **Done when:**
-- [ ] `bun run build` passes.
-- [ ] `grep -rE "#[0-9a-f]{3,6}|oklch|--ink-|--piece-" src/components` finds nothing.
-- [ ] Setting `data-theme="arcade"` on `<html>` in devtools turns the page dark with no other change.
-- [ ] Jersey 10 loads (Network tab) and the licence file ships.
+- [x] `bun run build` passes.
+- [x] `grep -rE "#[0-9a-f]{3,6}|oklch|--ink-|--piece-" src/components` finds nothing.
+- [x] Setting `data-theme="arcade"` on `<html>` in devtools turns the page dark with no other change.
+- [x] Jersey 10 loads (Network tab) and the licence file ships.
 
 **Not here:** the Theme switch control (16). Any component (04+).

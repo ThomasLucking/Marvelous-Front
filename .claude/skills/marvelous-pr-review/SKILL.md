@@ -4,9 +4,9 @@ description: Review a PR in this repo against its spec, the CLAUDE.md hard rules
 disable-model-invocation: true
 ---
 
-# eink-pr-review
+# marvelous-pr-review
 
-Usage: `/eink-pr-review <PR number or URL>`. No argument → ask for the PR number.
+Usage: `/marvelous-pr-review <PR number or URL>`. No argument → ask for the PR number.
 
 ## 1. Load the PR
 
@@ -33,7 +33,7 @@ Read the rules before judging; they are the yardstick, not your taste. Read them
   - Rounded corners other than the ServiceRow toggle; hover styles outside `@media (hover: hover)`.
   - Real client logos, undithered photos.
 - **Layers** (`ARCHITECTURE.md` §2 and §3): file in the right folder; each layer imports only from the layers below it; behaviour wrappers draw nothing; templates hold no copy; copy lives in `src/content/`.
-- **Technical**: React 19 / TypeScript idioms, no `any` or dead code, the `@/` import alias, shadcn (base-ui) used as intended, committed build output or secrets, failing checks.
+- **Technical**: React 19 / TypeScript idioms, no `any` or dead code, the `@/` import alias, committed build output or secrets, failing checks.
 - **Spec**: every item in the spec's **Build** and **Done when** is met, or the PR says why not. Nothing from its **Not here** list slipped in. A missing item conflicts with `specs/<file>.md:<line>` (quote it). Where the spec and `pocs/v3/` disagree, the POC wins (`specs/README.md`): check the **Port from** lines when the output looks off.
 - **Docs**: terms match `docs/CONTEXT.md` (no `_Avoid_` words in code, comments or docs). A new term or design decision → `docs/CONTEXT.md` or a new ADR updated in the PR (hard rule 8). Folder or layer changes → `ARCHITECTURE.md` updated; "Current state" in `CLAUDE.md` and §6 "Known gaps" still true. Token values match `docs/design-system.md`. Doc edits belong on a `docs/` branch, not mixed into a `feat/` PR, unless the PR says why.
 

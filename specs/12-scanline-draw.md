@@ -19,8 +19,8 @@
 - No JS: pictures visible.
 
 **Done when:**
-- [ ] Scrolling to Projects draws each card picture once, in 8 visible jumps.
-- [ ] Clicking the "Journal" nav link jumps past Projects; Projects pictures are drawn when you scroll back up.
-- [ ] Reduced motion: all pictures visible, no beam.
+- [x] Scrolling to Projects draws each card picture once, in 8 visible jumps.
+- [x] Clicking the "Journal" nav link jumps past Projects; Projects pictures are drawn when you scroll back up.
+- [x] Reduced motion: all pictures visible, no beam.
 
 **Not here:** the Falling blocks canvas (it has its own motion, 14).

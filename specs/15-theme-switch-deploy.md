@@ -15,8 +15,8 @@
 - Dithered media per Theme only matters once photos exist (the page has none now; skip).
 
 **Done when:**
-- [ ] `?theme=arcade` works; a choice made through `useTheme` survives a reload.
-- [ ] No flash of the light Theme when loading in a dark one.
-- [ ] The Pages URL serves `/` and `/system`.
+- [x] `?theme=arcade` works; a choice made through `useTheme` survives a reload.
+- [x] No flash of the light Theme when loading in a dark one.
+- [x] The Pages URL serves `/` and `/system`.
 
 **Not here:** the Theme control (16). New Themes (that is an ADR, not a spec).

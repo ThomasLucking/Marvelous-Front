@@ -18,8 +18,8 @@
 - Deliverables list labelled by its "What you get" Label (`aria-labelledby`).
 
 **Done when:**
-- [ ] One closed and one open row on `/system`, three Themes.
-- [ ] Enter/Space toggles it; screen reader announces expanded/collapsed.
-- [ ] At 375px the number, title and toggle fit on one row.
+- [x] One closed and one open row on `/system`, three Themes.
+- [x] Enter/Space toggles it; screen reader announces expanded/collapsed.
+- [x] At 375px the number, title and toggle fit on one row.
 
 **Not here:** the Services section around it (09).

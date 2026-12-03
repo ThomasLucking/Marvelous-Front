@@ -20,7 +20,7 @@
 - These sections never Refresh: always drawn.
 
 **Done when:**
-- [ ] Side by side with the POC at three widths and three Themes: same layout, same copy.
-- [ ] Page has one h1, then h2 per section, h3 per card/row title.
+- [x] Side by side with the POC at three widths and three Themes: same layout, same copy.
+- [x] Page has one h1, then h2 per section, h3 per card/row title.
 
 **Not here:** Scanline draw on the card pictures (12).

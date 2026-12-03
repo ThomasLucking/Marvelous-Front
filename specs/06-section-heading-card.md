@@ -18,7 +18,7 @@
 - One heading level per card (h3), one link per card (the inner LinkCta is a `<span>`).
 
 **Done when:**
-- [ ] One project card and one article card on `/system`, all states, three Themes.
-- [ ] Keyboard Tab lands on each card once; focus shows the fill and the nav Role ring.
+- [x] One project card and one article card on `/system`, all states, three Themes.
+- [x] Keyboard Tab lands on each card once; focus shows the fill and the nav Role ring.
 
 **Not here:** the grid of 6 / 4 cards (09).

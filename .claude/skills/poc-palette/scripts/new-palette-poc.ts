@@ -99,7 +99,7 @@ for (const [name, key] of Object.entries(sem)) {
 }
 css = css.replace(
   /^\/\* =+\n/,
-  (m) => `${m}   ${a.out}: ${a.name} palette over ${a.from}. Breaks hard rule 1 (no colour) on purpose.\n`,
+  (m) => `${m}   ${a.out}: ${a.name} palette over ${a.from}. Breaks hard rule 1 (colour by Role) on purpose.\n`,
 );
 writeFileSync(cssPath, css);
 
