@@ -25,7 +25,7 @@
 
 **Done when:**
 - [ ] Looks and ticks like the POC side by side, in three Themes.
-- [ ] Switching Theme mid-run changes the colours on the next tick.
+- [ ] Switching Theme recolours it at once, mid-run or as the static stack (reduced motion).
 - [ ] Scrolling away stops the timer (no ticks in the Performance panel).
 - [ ] Unit tests for line clear and game-over restart pass.
 
