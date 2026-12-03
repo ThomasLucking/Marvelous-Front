@@ -69,4 +69,61 @@
       animation: none;
     }
   }
+
+  /* ---- Scanline draw (spec 12), pocs/v3/base.css "Scanline draw" ------
+     ScanlineDraw sets [data-scan] once; the picture is clipped open top to
+     bottom in --scanline-bands jumps behind a beam. Stepped, never smooth. */
+  .scanline {
+    position: relative;
+  }
+
+  /* It wraps a picture frame: the frame stays, the picture inside it
+     (> * > *) is hidden until triggered. Without JS it is just there. */
+  .js .scanline:not([data-scan]) > * > * {
+    visibility: hidden;
+  }
+
+  .scanline[data-scan] > * > * {
+    animation: scanline var(--motion-scanline) steps(var(--scanline-bands), jump-start) both;
+  }
+
+  .scanline[data-scan]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--scanline-beam-height);
+    background: var(--scanline-beam);
+    animation: scan-beam var(--motion-scanline) steps(var(--scanline-bands), jump-start) both;
+  }
+
+  @keyframes scanline {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes scan-beam {
+    from {
+      top: 0;
+      visibility: visible;
+    }
+    to {
+      top: 100%;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scanline[data-scan] > * > * {
+      animation: none;
+    }
+
+    .scanline[data-scan]::after {
+      content: none;
+    }
+  }
 }
