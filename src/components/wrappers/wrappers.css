@@ -183,16 +183,16 @@
     visibility: hidden;
   }
 
-  /* Line cursor in the word's colour, after the last typed letter. It takes
-     no width (negative end margin), so it never pushes what follows. It is
-     taller than the Accent word's tight line box, so when the last letter
-     lands it is hidden, never removed: the line keeps its height and the
-     content below does not jump. */
+  /* Line cursor in the word's colour, after the last typed letter. Its
+     margins cancel its box (no width, no height), so it never pushes what
+     follows and never grows the Accent word's tight line box: the typed word
+     stays on the line's baseline. It is hidden as the last letter lands. */
   .typewriter__cursor {
     display: inline-block;
     width: 0.06em;
     height: 0.75em;
     margin-inline: 0.04em -0.1em;
+    margin-block-start: -0.75em;
     background: currentColor;
   }
 
