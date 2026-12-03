@@ -182,7 +182,8 @@
   /* The template's --gap-section gap goes inside the top rule, as in the POC */
   .clients {
     margin-top: calc(-1 * var(--gap-section));
-    padding-top: var(--gap-section);
+    /* Same space inside both rules: the strip and note never touch the bottom one */
+    padding-block: var(--gap-section);
     border-block: var(--rule-strong) solid var(--color-role-accent);
   }
 
