@@ -10,8 +10,6 @@ A digital-agency homepage (section layout modelled on marvelous.digital, with it
 |---|---|
 | ![Arcade Theme](docs/screenshots/arcade.png) | ![Cartridge Theme](docs/screenshots/cartridge.png) |
 
-![Project cards with Geometric art drawn in CSS](docs/screenshots/projects.png)
-
 ## Highlights
 
 - **Design system, not just a page.** Primitive → semantic design tokens in CSS variables, mapped into Tailwind v4 `@theme`. A Theme re-maps primitives only, so no component changes per Theme ([`docs/design-system.md`](docs/design-system.md)). Components are layered with Atomic design (atoms → molecules → organisms → template → page), and each layer imports only from the ones below it ([`ARCHITECTURE.md`](ARCHITECTURE.md)).
