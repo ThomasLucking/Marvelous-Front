@@ -149,7 +149,5 @@ App
 
 ## 6. Known gaps (scaffold → target)
 
-1. No motion yet: Wake refresh, Scanline draw, Drift and Falling blocks (specs 11–14).
-2. No Theme switch yet: the POC uses `?theme=`; the app needs `useTheme` and a control that sets `data-theme` (specs 15–16).
-3. No dither step in the build yet (only needed once photos are added).
-4. No GitHub Pages deploy config (`base` in `vite.config.ts`, workflow) (spec 15).
+1. No Theme switch control yet: spec 15 adds `useTheme` (`?theme=` or the saved choice); the control that calls it is spec 16.
+2. No dither step in the build yet (only needed once photos are added).
