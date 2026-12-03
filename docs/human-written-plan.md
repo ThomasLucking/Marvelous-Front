@@ -7,13 +7,31 @@ next i'd like to probably create an example of a figma design for the website an
 
 if I have time I'll probably maybeee use three.js for it, if I have the time
 
+
 ### Definition of the design system and the Atomic Design Philosophy
 i'll probably need to look up for e-ink design systems and what font and stuff that I'll use for this type of website.
 
-for the font I am thinking of using  
+
+for the font I am thinking of using Montserrat typeface due to it's simplicity, and for the e-ink design system I need to think carefully on how I can do this.
+currently I am testing different styles typography and deciding which one the best to use for it. 
 
 ### Tech Stack
 - React 19
 - Motion for the animation
 - vite for the bundler.
 
+
+
+#### Plan for today
+- define the design system and generate poc's using claude to see which one is the best
+- create different proof of concepts with possibly different design systems for each thing.
+- then create a token efficient prompt/skill to generate multiple poc's based off different design systems to see how it looks.
+- then in the afternoon if I have time, probably start splitting the tasks into multiple user stories and estimating when it can be done.
+
+
+
+### Proof of concept
+poc-v3, the design is nice I believe the colors is a bit wrong.
+
+
+### external ideas, something to generate and plan poc's easily.
